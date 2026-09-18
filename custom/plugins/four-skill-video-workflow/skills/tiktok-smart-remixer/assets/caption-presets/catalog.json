@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "catalog_id": "tiktok_caption_minimal_v1",
+  "presets": [
+    {"preset_id": "word_focus", "roles": ["Hook", "Product"], "fonts": ["Arial Black"], "palettes": [{"fill": "#FFFFFF", "outline": "#000000", "accent": "#FFEA00"}], "edge_styles": ["outline"], "motion_family": "word_pop", "layout_family": "lower_safe", "size_scale": {"min": 0.96, "max": 1.08}, "max_lines": 2, "max_words": 4},
+    {"preset_id": "stable_phrase_highlight", "roles": ["Product", "Demo", "Proof"], "fonts": ["Noto Sans CJK SC", "Arial"], "palettes": [{"fill": "#FFFFFF", "outline": "#000000", "accent": "#FF3B30"}], "edge_styles": ["outline", "underline"], "motion_family": "phrase_sweep", "layout_family": "lower_safe", "size_scale": {"min": 0.94, "max": 1.04}, "max_lines": 2, "max_words": 7},
+    {"preset_id": "full_sentence", "roles": ["Demo", "Result", "Proof"], "fonts": ["Noto Sans CJK SC"], "palettes": [{"fill": "#FFFFFF", "outline": "#000000", "accent": "#00C853"}], "edge_styles": ["shadow"], "motion_family": "sentence_fade", "layout_family": "lower_safe", "size_scale": {"min": 0.92, "max": 1.00}, "max_lines": 2, "max_words": 12},
+    {"preset_id": "split_hook_body", "roles": ["Hook", "Problem", "Risk"], "fonts": ["Arial Black", "Noto Sans CJK SC"], "palettes": [{"fill": "#FFFFFF", "outline": "#000000", "accent": "#FF3B30"}], "edge_styles": ["outline", "shadow"], "motion_family": "hook_body_stagger", "layout_family": "center_safe", "size_scale": {"min": 0.98, "max": 1.08}, "max_lines": 2, "max_words": 8},
+    {"preset_id": "semantic_keyword", "roles": ["Product", "Offer", "CTA"], "fonts": ["Arial", "Noto Sans CJK SC"], "palettes": [{"fill": "#FFFFFF", "outline": "#000000", "accent": "#FFEA00"}], "edge_styles": ["outline", "underline"], "motion_family": "keyword_pulse", "layout_family": "top_safe", "size_scale": {"min": 0.95, "max": 1.05}, "max_lines": 2, "max_words": 6}
+  ]
+}

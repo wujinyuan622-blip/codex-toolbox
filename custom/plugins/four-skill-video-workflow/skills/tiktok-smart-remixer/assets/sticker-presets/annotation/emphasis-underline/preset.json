@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "preset_id": "annotation.emphasis_underline",
+  "display_name": "黄红粗笔刷动态下划线",
+  "status": "approved",
+  "approved_at": "2026-08-11",
+  "category": "annotation",
+  "provenance": {
+    "kind": "programmatic_tk_packaging_design",
+    "design": "yellow_brush_underline_orange_shadow_endpoint_sparkle",
+    "reference_video_usage": "review_composite_only"
+  },
+  "canvas": {
+    "width": 760,
+    "height": 220,
+    "fps": 30,
+    "duration_us": 1200000
+  },
+  "assets": {
+    "static": "sticker.png",
+    "alpha_video": "preview-alpha.mov",
+    "review_video": "preview.mp4",
+    "layers": [
+      {"id": "underline", "file": "underline.png", "x": 0, "y": 0, "width": 760, "height": 220, "z": 0},
+      {"id": "endpoint-sparkle", "file": "sparkle.png", "x": 0, "y": 0, "width": 760, "height": 220, "z": 1}
+    ]
+  },
+  "text_slots": [],
+  "motion": {
+    "enter": {"kind": "left_to_right_brush_draw", "duration_us": 900000},
+    "loop": {
+      "kind": "single_draw_endpoint_sparkle",
+      "repeat": 1,
+      "frame_count": 36,
+      "sparkle_range_us": {"start_us": 780000, "end_us": 1080000},
+      "targets": ["underline", "endpoint-sparkle"]
+    },
+    "exit": {"kind": "hold_last_frame", "duration_us": 300000}
+  },
+  "duration_policy": {
+    "mode": "one_shot",
+    "min_duration_us": 1000000,
+    "preferred_duration_us": 1200000,
+    "max_duration_us": 1500000,
+    "anchor": "highlight",
+    "speed_range": [0.9, 1.1]
+  },
+  "placement": {
+    "anchor": "bottom_center",
+    "fallback_anchors": ["center", "top_center"],
+    "reference_canvas": {"width": 1080, "height": 1920},
+    "default_x": 160,
+    "default_y": 1350,
+    "default_width": 760,
+    "safe_area": {"top": 100, "right": 80, "bottom": 320, "left": 80}
+  },
+  "scene_rules": {
+    "allow_roles": ["Hook", "Product", "Offer", "CTA"],
+    "deny_roles": ["Problem", "Risk"],
+    "semantic_tags": ["subtitle_emphasis", "price_emphasis", "selling_point_highlight"],
+    "max_simultaneous": 1
+  },
+  "integration": {
+    "catalog_lookup": "available",
+    "manual_overlay": "preview-alpha.mov",
+    "automatic_timeline_expansion": "not_implemented",
+    "native_editability": "unverified"
+  },
+  "review_reference": {
+    "sha256": "5ed6b3d9dd2f1fdd2abb2e63e223e1763cb9384f448730dac0ae6e430cc7cb92",
+    "clip_start_us": 3000000,
+    "clip_duration_us": 3000000
+  },
+  "sha256": {
+    "underline.png": "b8b234063c197ac57560b02f2b8b62f0313cf556ef9495860db931d3808566e5",
+    "sparkle.png": "cf28a08679b323bbee496a0bedcda36b538e2a1979380a96b7569aa87b3782b8",
+    "sticker.png": "e77422a370af9ad5554ab8278a14ea1c44b84beb6802f77bf00d2b416bc79460",
+    "preview-alpha.mov": "e263cd72fff90fc6feb4debd3cb193d7a53c9e9701ef29db1a4f40289411b5ea",
+    "preview.mp4": "1ede3eba172dfebd73f133d938107fec9436c707a0329037aafa6e82dc4d9929"
+  }
+}

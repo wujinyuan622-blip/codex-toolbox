@@ -1,0 +1,19 @@
+{
+  "date": "2026-09-18",
+  "files": [
+    "skills/deploy-proxy-network/references/type-a-commercial-socks5.md",
+    "plugins/four-skill-video-workflow/skills/tiktok-smart-remixer/assets/sfx-presets/catalog.json",
+    "plugins/four-skill-video-workflow/skills/tiktok-smart-remixer/assets/sticker-presets/recommend/winking-double-down/preset.json",
+    "plugins/four-skill-video-workflow/skills/tiktok-smart-remixer/assets/sticker-presets/recommend/sun-thumbs-up/preset.json",
+    "plugins/four-skill-video-workflow/skills/tiktok-smart-remixer/assets/sticker-presets/recommend/cat-double-point/preset.json",
+    "plugins/four-skill-video-workflow/skills/tiktok-smart-remixer/assets/sticker-presets/recommend/cat-thumbs-up/preset.json",
+    "plugins/four-skill-video-workflow/skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/highlight-sparkle/preset.json",
+    "plugins/four-skill-video-workflow/skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/bubble-hearts/preset.json",
+    "plugins/four-skill-video-workflow/skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/champagne-firework/preset.json",
+    "plugins/four-skill-video-workflow/skills/tiktok-smart-remixer/assets/sticker-presets/interaction/heart-like-counter/preset.json",
+    "plugins/four-skill-video-workflow/tests/fixtures/shampoo-baseline.json",
+    "plugins/four-skill-video-workflow/tests/fixtures/w1_03_calibration_v2.json",
+    "plugins/four-skill-video-workflow/schemas/sfx-preset-catalog.schema.json"
+  ],
+  "note": "Only archived copies changed; originals untouched. No credential values are recorded."
+}

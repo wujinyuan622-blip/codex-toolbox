@@ -1,0 +1,55 @@
+# 我的 Codex 工具箱
+
+从 Mac 换到 Windows，或两台电脑同时使用时，按需要恢复工具。**选用途 → 检查已有 → 补装 → 登录 → 验证**。
+
+盘点日期：2026-09-18。仓库为私有。版本是本机快照，不代表最新版本；Windows 尚未实机验收。
+
+## 新电脑从这里开始
+
+1. 安装 [Windows 原生 Codex App](https://learn.chatgpt.com/docs/windows/windows-app)，登录自己的账号。
+2. 登录自己的 GitHub 账号，获取本仓库。在安装好 Git 和 GitHub CLI 的 PowerShell 中运行：
+
+   ```powershell
+   gh auth login
+   gh repo clone wujinyuan622-blip/codex-toolbox
+   ```
+
+   也可以登录 GitHub 后下载 ZIP 并解压。**已有仓库时直接在该目录打开 Codex**，不要覆盖已有目录。
+3. 在 Codex 中打开这个文件夹，复制下面的话，把工具包改成你需要的：
+
+   > 读取 README.md、AGENTS.md、TOOLBOX.md 和 WINDOWS.md。我要在这台 Windows 电脑安装“基础工具、飞书办公、网页与调研”。先检测操作系统、原生/WSL 环境、已有插件与 CLI，跳过可用项，按清单逐项补装。遇到账号登录由我完成；同名工具有多个来源时采用清单推荐来源。完成后做最小可用性验证，把结果写到 local/INSTALL-RESULT-日期.md。不要安装未选择的工具包。
+
+4. 安装结果以 `local/` 的报告为准。缺登录、缺依赖和平台不支持要分别列出。
+
+完整步骤见 [Windows 换机指南](WINDOWS.md)。同一账号的安装/授权状态以新电脑实际显示为准，不假定全部自动同步或全部需要重装。
+
+## 选择工具包
+
+| 工具包 | 用途 | 选择入口 |
+|---|---|---|
+| 基础工具 | GitHub、运行环境、基本操作 | [基础 CLI](inventory/TOOLS.md#基础环境) |
+| 网页与调研 | 搜索、网页、浏览器、社媒读取 | [CLI 安装明细](inventory/TOOLS.md#网页与调研) |
+| 飞书办公 | 文档、表格、日历、审批、消息等 | [飞书 CLI](inventory/TOOLS.md#飞书办公) + [Skills](inventory/SKILLS.md) |
+| 文档与数据 | Word、Excel、PPT、PDF | [插件明细](inventory/PLUGINS.md) |
+| 开发与设计 | 编码、测试、Figma、部署、开发工作流 | [插件](inventory/PLUGINS.md) + [Skills](inventory/SKILLS.md) |
+| 视频制作 | 四阶段视频工作流、混剪、音视频工具 | [定制资源](custom/README.md) + [媒体 CLI](inventory/TOOLS.md#视频与音频) |
+| 专业 Agents | 按工作领域选择专业角色 | [角色指南](inventory/AGENTS.md) + [270 项 CSV](inventory/agents.csv) |
+
+工具包是推荐组合，不会自动全选。同样可以只说“安装 agent-browser”或“只恢复视频工作流”。
+
+## 报告与资源
+
+- [工具箱总报告](TOOLBOX.md)：盘点口径、迁移重点与推荐组合。
+- [79 项本地 Skills](inventory/SKILLS.md) / [机器可读明细](inventory/skills.json)：包含 6 项系统自带，系统项通常不需要自行安装。
+- [插件明细](inventory/PLUGINS.md)：配置显式启用与会话可见能力分开记录。
+- [CLI 与运行环境](inventory/TOOLS.md)、[MCP 与账号连接](inventory/MCP.md)。
+- [通用安装方法](docs/INSTALLATION.md)、[配置模板](config-examples/)、[定制资源](custom/README.md)。
+- [验收记录](docs/VERIFICATION.md)：此次在 Mac 上真正检查了什么，以及哪些仍需 Windows 验证。
+
+## 更新与两机共用
+
+工具发生变化时，把名称、来源、版本、依赖和新的验证日期更新到对应清单；定制脚本变化时更新归档及校验。常规更新先 `git status`，确认没有未提交修改后再 `git pull --ff-only`。
+
+项目代码仍在各项目仓库中同步。个人记忆库单独同步，本仓库只提供接入模板。日报、采集等定时任务指定一台电脑运行；插件 Hook 的信任和账号登录在每台电脑分别检查。
+
+本仓库不存密码、密钥、Cookie、认证缓存、聊天历史、业务数据库、模型、业务原素材和正式输出视频。插件必需的通用贴纸与音效见 `custom/`；`local/` 的新机安装结果不提交 Git。

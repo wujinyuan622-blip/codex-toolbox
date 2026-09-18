@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "catalog_id", "effects"],
+  "properties": {
+    "version": {"const": "1.0"},
+    "catalog_id": {"const": "tiktok_dynamic_packaging_v1"},
+    "effects": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {"anyOf": [{"$ref": "#/$defs/product_effect"}, {"$ref": "#/$defs/cta_effect"}]}
+    }
+  },
+  "$defs": {
+    "duration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "preferred", "max"],
+      "properties": {
+        "min": {"type": "integer", "exclusiveMinimum": 0},
+        "preferred": {"type": "integer", "exclusiveMinimum": 0},
+        "max": {"type": "integer", "exclusiveMinimum": 0}
+      }
+    },
+    "product_effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["effect_id", "renderer", "allow_roles", "semantic_tags", "requires", "duration_us", "fallback_ids", "intensity"],
+      "properties": {
+        "effect_id": {"enum": ["product.tracked_marker", "product.outline", "product.surface_sweep", "product.local_magnifier"]},
+        "renderer": {"enum": ["product_tracked_marker", "product_outline", "product_surface_sweep", "product_local_magnifier"]},
+        "allow_roles": {"type": "array", "minItems": 1, "items": {"enum": ["Product", "Demo", "Result", "Proof"]}},
+        "semantic_tags": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "requires": {"type": "array", "minItems": 1, "items": {"enum": ["bbox", "mask"]}},
+        "duration_us": {"$ref": "#/$defs/duration"},
+        "fallback_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "intensity": {"enum": ["low", "medium", "high"]}
+      }
+    },
+    "cta_effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["effect_id", "renderer", "allow_roles", "semantic_tags", "requires", "duration_us", "fallback_ids", "intensity", "allowed_copy"],
+      "properties": {
+        "effect_id": {"const": "cta.generic_prompt"},
+        "renderer": {"const": "cta_generic_prompt"},
+        "allow_roles": {"type": "array", "minItems": 1, "items": {"enum": ["Offer", "CTA"]}},
+        "semantic_tags": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "requires": {"type": "array", "minItems": 1, "items": {"const": "approved_cta"}},
+        "duration_us": {"$ref": "#/$defs/duration"},
+        "fallback_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "intensity": {"enum": ["low", "medium", "high"]},
+        "allowed_copy": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"enum": ["点击查看", "查看商品", "了解更多", "点击商品链接"]}}
+      }
+    }
+  }
+}

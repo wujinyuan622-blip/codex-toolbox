@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage 4 Scene Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_id", "job_id", "revision", "generated_at", "produced_by", "input_refs", "extensions", "version", "scene_plan_id", "script_id", "script_revision", "target_duration_us", "scenes"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "artifact_id": {"const": "scene_plan"}, "job_id": {"type": "string", "minLength": 1}, "revision": {"type": "integer", "minimum": 1}, "generated_at": {"type": "string", "format": "date-time"},
+    "produced_by": {"type": "object", "additionalProperties": false, "required": ["stage", "module", "version"], "properties": {"stage": {"const": "04_scene_plan"}, "module": {"const": "tiktok-script-builder"}, "version": {"type": "string", "minLength": 1}}},
+    "input_refs": {"type": "array", "minItems": 2, "items": {"type": "object", "additionalProperties": false, "required": ["ref_type", "ref_id", "revision"], "properties": {"ref_type": {"const": "artifact"}, "ref_id": {"enum": ["materials", "script"]}, "revision": {"type": "integer", "minimum": 1}}}}, "extensions": {"type": "object", "additionalProperties": false},
+    "version": {"const": "1.0"}, "scene_plan_id": {"type": "string", "pattern": "^scene_plan_[0-9]{3}$"}, "script_id": {"type": "string", "pattern": "^script_[0-9]{3}$"}, "script_revision": {"type": "integer", "minimum": 1}, "target_duration_us": {"type": "integer", "minimum": 1},
+    "scenes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/scene"}}
+  },
+  "$defs": {
+    "range": {"type": "object", "additionalProperties": false, "required": ["start_us", "end_us"], "properties": {"start_us": {"type": "integer", "minimum": 0}, "end_us": {"type": "integer", "minimum": 1}}},
+    "scene": {"type": "object", "additionalProperties": false, "required": ["scene_id", "segment_id", "fact_refs", "candidate_id", "source_id", "source_range", "timeline_range", "visible_action", "sound_anchor", "transition", "keyframes", "effects", "stickers", "voice_delivery", "compliance_risks", "emotional_rhythm"], "properties": {
+      "scene_id": {"type": "string", "pattern": "^scene_[0-9]{3}$"}, "segment_id": {"type": "string", "pattern": "^seg_[0-9]{3}$"}, "fact_refs": {"type": "array", "items": {"type": "string", "minLength": 1}}, "candidate_id": {"type": "string", "pattern": "^candidate_[0-9a-f]{16}$"}, "source_id": {"type": "string", "minLength": 1},
+      "source_range": {"$ref": "#/$defs/range"}, "timeline_range": {"$ref": "#/$defs/range"}, "visible_action": {"type": "string", "minLength": 1},
+      "sound_anchor": {"type": "object", "additionalProperties": false, "required": ["kind", "cue", "at_us"], "properties": {"kind": {"enum": ["BGM", "SFX", "AMBIENCE", "VOICE"]}, "cue": {"type": "string", "minLength": 1}, "at_us": {"type": "integer", "minimum": 0}}},
+      "transition": {"type": "object", "additionalProperties": false, "required": ["in", "out"], "properties": {"in": {"type": "string", "minLength": 1}, "out": {"type": "string", "minLength": 1}}},
+      "keyframes": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["at_us", "property", "value"], "properties": {"at_us": {"type": "integer", "minimum": 0}, "property": {"type": "string", "minLength": 1}, "value": {"type": "string", "minLength": 1}}}},
+      "effects": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["name", "purpose"], "properties": {"name": {"type": "string", "minLength": 1}, "purpose": {"type": "string", "minLength": 1}}}},
+      "stickers": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["text", "at_us", "duration_us"], "properties": {"text": {"type": "string", "minLength": 1}, "at_us": {"type": "integer", "minimum": 0}, "duration_us": {"type": "integer", "minimum": 1}}}},
+      "voice_delivery": {"type": "object", "additionalProperties": false, "required": ["pace", "emotion", "emphasis"], "properties": {"pace": {"type": "string", "minLength": 1}, "emotion": {"type": "string", "minLength": 1}, "emphasis": {"type": "string", "minLength": 1}}}, "compliance_risks": {"type": "array", "items": {"type": "string", "minLength": 1}}, "emotional_rhythm": {"type": "string", "minLength": 1},
+      "speed": {"type": "object", "additionalProperties": false, "required": ["mode", "rate", "reason"], "properties": {"mode": {"enum": ["original", "retime"]}, "rate": {"type": "number", "exclusiveMinimum": 0}, "reason": {"type": "string", "minLength": 1}}}
+    }}
+  }
+}

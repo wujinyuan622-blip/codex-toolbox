@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skill 1 Formal Handoff",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_id", "job_id", "revision", "generated_at", "product_intake_ref", "artifacts", "extensions"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "artifact_id": {"const": "skill1_handoff"},
+    "job_id": {"$ref": "#/$defs/id"},
+    "revision": {"type": "integer", "minimum": 1},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "product_intake_ref": {"$ref": "#/$defs/artifact_ref"},
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["artifact_id", "revision", "path", "sha256", "schema_path", "schema_sha256"],
+        "properties": {
+          "artifact_id": {"$ref": "#/$defs/id"},
+          "revision": {"type": "integer", "minimum": 1},
+          "path": {"$ref": "#/$defs/path"},
+          "sha256": {"$ref": "#/$defs/sha256"},
+          "schema_path": {"$ref": "#/$defs/path"},
+          "schema_sha256": {"$ref": "#/$defs/sha256"}
+        }
+      }
+    },
+    "extensions": {"type": "object"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+    "path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*(?:^|/)\\.(?:/|$)).+"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "revision", "sha256", "schema_path", "schema_sha256"],
+      "properties": {
+        "path": {"$ref": "#/$defs/path"},
+        "revision": {"type": "integer", "minimum": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "schema_path": {"$ref": "#/$defs/path"},
+        "schema_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  }
+}

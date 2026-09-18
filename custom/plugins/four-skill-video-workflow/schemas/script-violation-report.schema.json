@@ -1,0 +1,5 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Script Violation Report", "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "artifact_id", "job_id", "revision", "generated_at", "produced_by", "input_refs", "extensions", "version", "status", "violations", "checks"],
+  "properties": {"schema_version": {"const": "1.0.0"}, "artifact_id": {"const": "script_violation_report"}, "job_id": {"type": "string"}, "revision": {"type": "integer", "minimum": 1}, "generated_at": {"type": "string"}, "produced_by": {"type": "object"}, "input_refs": {"type": "array", "minItems": 1}, "extensions": {"type": "object"}, "version": {"const": "1.0"}, "status": {"enum": ["passed", "failed"]}, "violations": {"type": "array"}, "checks": {"type": "array", "minItems": 1, "items": {"type": "string"}}}
+}

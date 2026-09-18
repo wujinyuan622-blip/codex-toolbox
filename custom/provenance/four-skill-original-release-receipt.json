@@ -1,0 +1,1251 @@
+{
+  "version": "1.0",
+  "release_id": "linyuan-remix-v1.0.2",
+  "file_count": 311,
+  "files": [
+    {
+      "path": ".codex-plugin/plugin.json",
+      "sha256": "b7c3a301416691831f3cd82d95c3479f9c0547fa10dcd8e5773e85efb310d51d"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "72da83fda962abdc0f0edccee50d653637041df9ee344aba5476b031b194e7b2"
+    },
+    {
+      "path": "docs/friendly-gate0.md",
+      "sha256": "e5fffff0b2e25964654f32b6d137e8faec3d1dbad1c38589ef23d4922ed55650"
+    },
+    {
+      "path": "docs/安装与使用.md",
+      "sha256": "686418fd40e9f024f7b00e689e90b2fb5364f6272a3b71f71f14703d887cf5c6"
+    },
+    {
+      "path": "docs/版本说明.md",
+      "sha256": "c98223722663dfc33e4e837b4269b837fd5ec7fd58ade1a26226276a5fd17dac"
+    },
+    {
+      "path": "docs/运行环境基线.md",
+      "sha256": "7826f3a3776a044fda223df19231ebc5ba69c4dd0f49e83bd74a417c5a398fa2"
+    },
+    {
+      "path": "docs/项目总览.md",
+      "sha256": "a6acc0f871cb953f97b81a361ba944ad47d9b03b7a4fa400bf1560901d2fa495"
+    },
+    {
+      "path": "examples/minimal/README.md",
+      "sha256": "6e7cf7d5bb234624d4652d207f5f26d29e48b19b4c9c77737799283fa40087b5"
+    },
+    {
+      "path": "release/v1-manifest.json",
+      "sha256": "a4729b60e67fad970fb1d474b0dc9204b881c1cc97b911e1e99d2f601a0a79fa"
+    },
+    {
+      "path": "schemas/README.md",
+      "sha256": "e3dc4935e8d6f802752bb64c9c50985403264b650579bb9b68f274a4e84ad832"
+    },
+    {
+      "path": "schemas/approval.schema.json",
+      "sha256": "1b097f3c37af81fb9db2b9d6b9836a065eeaef236df38dcff451ca77041937e8"
+    },
+    {
+      "path": "schemas/artifact-base.schema.json",
+      "sha256": "742a7b74e8a33b34eff1dd4c83177531f05b9161521a7bc0d11e48112784e6ee"
+    },
+    {
+      "path": "schemas/asset-classification.schema.json",
+      "sha256": "089b5080a8fb00c14690ecaf4f0e02431d553962761f2f57e40aa3e065016e6d"
+    },
+    {
+      "path": "schemas/asset-manifest.schema.json",
+      "sha256": "1ce44fbe3740258517ab2f98b6c4120e1150a5a10ca4ed47ce07cbc81de4de4d"
+    },
+    {
+      "path": "schemas/audio-handoff.schema.json",
+      "sha256": "2a33190dfe60b597349791c168da762f6784e9bef85facf51169a34d684bc072"
+    },
+    {
+      "path": "schemas/audio-plan.schema.json",
+      "sha256": "dc2bbd65d701634d432f8c6e6f679ae8aaa7007ea416b424799e709ea1cf5fff"
+    },
+    {
+      "path": "schemas/batch-state.schema.json",
+      "sha256": "d76b1912745522b097ebbf533816acc4cceeaa81a6a92ed0e8bed17375dcaf75"
+    },
+    {
+      "path": "schemas/candidate-voices.schema.json",
+      "sha256": "b0bd42d40003799e56777b77f27f4eff1fcf4f84aa987f94636eb57b1220bb68"
+    },
+    {
+      "path": "schemas/capcut-gui-evidence.schema.json",
+      "sha256": "99a367bb30d648f790b255d0270d09a695c39bd6827d7c8ab4c63441c0e822ad"
+    },
+    {
+      "path": "schemas/capcut-handoff.schema.json",
+      "sha256": "a9aa17534d0fcb03f683cb6b915607932ad6a074df0d2b72189ddff16a5ff3b5"
+    },
+    {
+      "path": "schemas/caption-preset-catalog.schema.json",
+      "sha256": "58fd1be201efd307aaa118520e4f80012a3251c23d0c689edad063bebf1ef1e2"
+    },
+    {
+      "path": "schemas/checkpoint.schema.json",
+      "sha256": "4b82e5d5b6b4784b3db1f2a0df7b39436be915d2504294b8c9284830dec2b37c"
+    },
+    {
+      "path": "schemas/claim-policy.schema.json",
+      "sha256": "4055d9398d4f8f5d28772254864c2dbc4206e2aa68cb88c448ec562190d251c5"
+    },
+    {
+      "path": "schemas/classified-library.schema.json",
+      "sha256": "053dd2a7f17ad591940f9d74da7c34164b3a27b37e4d2391614920f28e06fcc9"
+    },
+    {
+      "path": "schemas/creative-intent.schema.json",
+      "sha256": "b022bcb43e33b81f2161e2292756e1124a2a0291778275ee5dac3bb522cc1817"
+    },
+    {
+      "path": "schemas/delivery-manifest.schema.json",
+      "sha256": "4b33d8710b40d6b8a901f8a78bb50b735a79403b8c1924871fe9161356f103d9"
+    },
+    {
+      "path": "schemas/dynamic-packaging-observations.schema.json",
+      "sha256": "7d0454d5375a20c717cad89baf4105c096f93b42dcdc4b8feb3d9f8f5305972e"
+    },
+    {
+      "path": "schemas/dynamic-packaging-preset-catalog.schema.json",
+      "sha256": "4aec73bf80e3a190e160260bf0f062979ba7025f8d29c5b0bd41ae72324ec555"
+    },
+    {
+      "path": "schemas/edit-decisions.schema.json",
+      "sha256": "8fd4059eee29d970a58bfa629546225b61976cb2db9c41a0fac4541aac44dd7c"
+    },
+    {
+      "path": "schemas/error.schema.json",
+      "sha256": "daf52297fba714488143fff969fe0398d9c66d504a7d91134352b57c31d93d6c"
+    },
+    {
+      "path": "schemas/fact-ledger.schema.json",
+      "sha256": "740c6256eeb8de19af8fbc1e1eb05031374f42a4bbcc9dba0efc35999335eba1"
+    },
+    {
+      "path": "schemas/final-review.schema.json",
+      "sha256": "a1890da865bff1f47b4252e5052af7f89eedf1774845e5957372f3bc330b67b7"
+    },
+    {
+      "path": "schemas/hyperframes-verification.schema.json",
+      "sha256": "faac4ac191c6456900d5af254d74c6d2fe5a2252620f1515394fc7853bec39f2"
+    },
+    {
+      "path": "schemas/input-manifest.schema.json",
+      "sha256": "d4b4bf51d7024f4618f909815bf583549d670b420895c53dc88a32386aa11870"
+    },
+    {
+      "path": "schemas/job.schema.json",
+      "sha256": "8bc88ac7aeb11f501eaa40c0479af0c407c6b57f612d7ff5b61d2fb6307ba104"
+    },
+    {
+      "path": "schemas/material-capability-summary.schema.json",
+      "sha256": "dab814b0a03544b30f68bf22ff7775f6d86461b348ec6118d527c5b05954d090"
+    },
+    {
+      "path": "schemas/material-coverage.schema.json",
+      "sha256": "3273f84d84d9ce044e2469c1a75b8e5c1a18b979aec209a844dac059f24d262a"
+    },
+    {
+      "path": "schemas/material-gap-report.schema.json",
+      "sha256": "667c76ec0e24940e85b67542939ab2f20760b53b1748265b308abe114d512399"
+    },
+    {
+      "path": "schemas/material-matching.schema.json",
+      "sha256": "31415739a6435187b77d8d815d554e5f435d93d41cc9a08a4c962a4a5cfeb6e6"
+    },
+    {
+      "path": "schemas/materials-v2.schema.json",
+      "sha256": "11cab0dcdfc9a9cb368a86a9646e87b89bb4652e15becb4475f44f4ab3f087da"
+    },
+    {
+      "path": "schemas/materials.schema.json",
+      "sha256": "3a3025dde024c7612b7b58ac91e0c90f9dc6ed8c3a0552815d5f478dabe5cbe8"
+    },
+    {
+      "path": "schemas/multi-voice-gate4-decision.schema.json",
+      "sha256": "e0d9106994bc0d011aca80955304ab0c88a7b773f0dcd53339542468f24d3331"
+    },
+    {
+      "path": "schemas/multi-voice-plan.schema.json",
+      "sha256": "52e89e310be4b7e772e88e0acb6ffe109f148337d0634721f03940ae1493e61a"
+    },
+    {
+      "path": "schemas/music-plan.schema.json",
+      "sha256": "de8a1f9dd5b71b009d0d6f2a89c60377e579c87737d578e12ff6cef633776108"
+    },
+    {
+      "path": "schemas/packaged-timeline.schema.json",
+      "sha256": "2bcb8b35613fbce4b1c2145c353293c3dc92b749770d6bd1404aa4c4bc631739"
+    },
+    {
+      "path": "schemas/packaging-template.schema.json",
+      "sha256": "ea73d3313ab99491501fdc6c5c053dbbe1992e51e591e5137e11226cd88205ab"
+    },
+    {
+      "path": "schemas/packaging.schema.json",
+      "sha256": "2fc4f6a90010fe395bc97d25ab03a7c118d49704b621113345d7b58743427126"
+    },
+    {
+      "path": "schemas/preflight.schema.json",
+      "sha256": "ad2cefba784697e1440f0e362b372fa7c1787447aea98077dc23af1034575849"
+    },
+    {
+      "path": "schemas/product-facts-intake.schema.json",
+      "sha256": "5a9914d82497fdf78c8ac3140033f5ae931af3baaf51914e6a96836894b2c41d"
+    },
+    {
+      "path": "schemas/product-facts-ref.schema.json",
+      "sha256": "efe0da441c82ecf5fa7f60ed35a292f6662cafec15b6ce949e03cee735de21ae"
+    },
+    {
+      "path": "schemas/product-facts.schema.json",
+      "sha256": "a0e6f22fafec7a4a2410c0e7796484dd304285c3153ffe56b1b2142fe87c2273"
+    },
+    {
+      "path": "schemas/product-intake.schema.json",
+      "sha256": "da6baedad7d39372c430872fadbc5248ca6b21a01094989247fdc23a32431efa"
+    },
+    {
+      "path": "schemas/production-lock.schema.json",
+      "sha256": "4840a8328e71b66a1acef6c6ca8c65a21ef00b4063daf0c827f78bd9d4b96a66"
+    },
+    {
+      "path": "schemas/proposal.schema.json",
+      "sha256": "9aa0fedc6e4db3c08ae14f958f16660f275ac49dfe40b56e125c7c5c47db34c6"
+    },
+    {
+      "path": "schemas/purpose-match-index.schema.json",
+      "sha256": "6ff16c480ea95cea770ec6582cdc6b9242a7e2e95edc3dfc45d80589aaf055da"
+    },
+    {
+      "path": "schemas/reference-manifest.schema.json",
+      "sha256": "937e8cefed270dfd12c5d08de78d3140fe074724d87dd28048d2c1beecab71d8"
+    },
+    {
+      "path": "schemas/remix-batch.schema.json",
+      "sha256": "e3b92ea097fae93edad1317b4b3e552152b3e525951614dfc3e44b689970d852"
+    },
+    {
+      "path": "schemas/render-report.schema.json",
+      "sha256": "2068385d0217354428c712b96b3945937244a69da8a6a060881ee3ed8303d137"
+    },
+    {
+      "path": "schemas/replacement-pools.schema.json",
+      "sha256": "2256fa52a6dd28a9584aeca6024496220ba07669aa4969f4ba41be972314e46e"
+    },
+    {
+      "path": "schemas/reuse-report.schema.json",
+      "sha256": "248fef90162bf9ba502079fcf6bd713493e1a35cd4a2e7370b5db0c2520a8b70"
+    },
+    {
+      "path": "schemas/scene-plan.schema.json",
+      "sha256": "4d2c08f2b7f0964a1acb01d549f909c40d7f0df61443bf565171b01afadec927"
+    },
+    {
+      "path": "schemas/script-violation-report.schema.json",
+      "sha256": "22ff1fe2423d2cc352ee0138d57aef1059ab37118d93c98b7cb384b261ed5567"
+    },
+    {
+      "path": "schemas/script.schema.json",
+      "sha256": "1f35fd0ae44e4bab3e45b3cc64ccee9456ed6ca9f7194428f7a47180fc73f0d0"
+    },
+    {
+      "path": "schemas/selection-v3.schema.json",
+      "sha256": "b4845707376252a25c518591f5b3e4b920960466e9347f2714a878e9a174bde7"
+    },
+    {
+      "path": "schemas/sfx-preset-catalog.schema.json",
+      "sha256": "1a441015697dd21ea45f3711e0f8356d727cf8fa138444335e03ffbb6165f487"
+    },
+    {
+      "path": "schemas/shot-manifest.schema.json",
+      "sha256": "c18fe40a7e08235e6f2929aacb022ba7701c1be17057c5330255c5ba9b8f0c00"
+    },
+    {
+      "path": "schemas/skill1-feedback.schema.json",
+      "sha256": "335803522d44ab6f1047122711097562a350c33074dc49abe2eb6d5a0fc0a34a"
+    },
+    {
+      "path": "schemas/skill1-handoff.schema.json",
+      "sha256": "6cad631fc91e3a4d7826b26ebdd724ab028dbc2990408987380d8a489360bd2f"
+    },
+    {
+      "path": "schemas/skill1-input.schema.json",
+      "sha256": "c5d0ae77934204a61e6d67e1a2b9c635e346dc428952f683228d2bc666028735"
+    },
+    {
+      "path": "schemas/skill1-subgate-approval.schema.json",
+      "sha256": "af84d40f408709e3db58dcf0c0774c9af85a75983f06cd8224d76e591e2b241b"
+    },
+    {
+      "path": "schemas/source-integrity.schema.json",
+      "sha256": "8c585aa219644c4c08e7152de4b842330745e95aabf918ea32230b2bf74c9314"
+    },
+    {
+      "path": "schemas/source-manifest-v3.schema.json",
+      "sha256": "b06f4fdc8039c78421c7da7fc5e40fe6fdf7f46c32cd614aedbf84e57af2b383"
+    },
+    {
+      "path": "schemas/structure-routes.schema.json",
+      "sha256": "ec2bbda13573533e0e57f2ffca30e3ee7c15a32dd1b3d9a70400ed579fec2384"
+    },
+    {
+      "path": "schemas/technical-matrix.schema.json",
+      "sha256": "866f96efccc010a71af687f76177958a3c0688982082d9f4130b329f9fa267cb"
+    },
+    {
+      "path": "schemas/timeline.schema.json",
+      "sha256": "5b59bf8d5e931f1ba84ba4263b56c19e785978a52c762509f835d98893285745"
+    },
+    {
+      "path": "schemas/timings-v2.schema.json",
+      "sha256": "13b76e1b015588505c15b7912bfe290883efa1c88430e28bfa4465c00bfdd430"
+    },
+    {
+      "path": "schemas/timings.schema.json",
+      "sha256": "c5fa43833005000862641350b493f3f7ff0a31d3c303369a6f6dacfdb55ef3d1"
+    },
+    {
+      "path": "schemas/transition-observations.schema.json",
+      "sha256": "c33f4ac6af435720c9c400157e74a6abd13f6698f255bd1ef879b857706ee736"
+    },
+    {
+      "path": "schemas/transition-preset-catalog.schema.json",
+      "sha256": "a7be2cf46a38b6105097c24acdd4630d3a6a5ee7d50014b169c9b41aaff91623"
+    },
+    {
+      "path": "schemas/variant-scene-plans.schema.json",
+      "sha256": "118f43338cb2df643d6f4ac924a25c660fc94b0d11ad317a00ae98563fe66f81"
+    },
+    {
+      "path": "schemas/visual-style.schema.json",
+      "sha256": "3666d2f305005deee8b63de20fafed1ed5066aaae8bc364577484a84fc5c49fd"
+    },
+    {
+      "path": "schemas/voice-catalog.schema.json",
+      "sha256": "0a43b9d221d41b5b5902ee75497ac18789194cbbdbc18a4cfdbe2381270bad09"
+    },
+    {
+      "path": "schemas/voice-reference.schema.json",
+      "sha256": "d5eb0f3e14ecf9ce64ca04169b9b2c364631ffd704d7327eeb427186894b1e47"
+    },
+    {
+      "path": "schemas/word-timings.schema.json",
+      "sha256": "b9c2c40b90063c3681b2054d477f093af000d37f23becad8e594f644e49595a2"
+    },
+    {
+      "path": "scripts/tiktok-remix.py",
+      "sha256": "a913b231315e37ec9e13d7ed63fe27d3d539f1ee337a49137315cdb44713e3ff"
+    },
+    {
+      "path": "skills/tiktok-audio-builder/SKILL.md",
+      "sha256": "48714e2b1cc16b39fe12ce5a930911a09fa7716bd91e9d7718d195826f0c3557"
+    },
+    {
+      "path": "skills/tiktok-audio-builder/agents/openai.yaml",
+      "sha256": "84de9f5af0c04913188578ced994e96793503b746d6a1493a3e9947cbab98466"
+    },
+    {
+      "path": "skills/tiktok-audio-builder/code/README.md",
+      "sha256": "4daccfa00aca9f3e372a6656d35229e4b1ac8782f5723556db4da7822a3dc421"
+    },
+    {
+      "path": "skills/tiktok-audio-builder/code/audio.py",
+      "sha256": "9f5951236e1b1f0a17530dabd8b0b66660055b42bbfe6ad1ba3fa49c5a10eff9"
+    },
+    {
+      "path": "skills/tiktok-audio-builder/code/multi_voice.py",
+      "sha256": "99963aba196c434479afc90b3ea72b7c3001ff851932689bc455a5d61b0a1f10"
+    },
+    {
+      "path": "skills/tiktok-audio-builder/code/voice_catalog.py",
+      "sha256": "410155aab3953cad722cde6652836a7072651f7047a4e78f91a87dbd405a83ec"
+    },
+    {
+      "path": "skills/tiktok-audio-builder/code/whisperx_align.py",
+      "sha256": "f569c6164506dbb3d655096fb2f8d793c88dc6156eb81e187ce2b5d71ad1831b"
+    },
+    {
+      "path": "skills/tiktok-audio-builder/implementation.md",
+      "sha256": "c10cbf0fc913578047769d09ae824c89e487155c065c91eb120aeb659934846d"
+    },
+    {
+      "path": "skills/tiktok-audio-builder/references/input-output.md",
+      "sha256": "2c79cd210b2b68611b806920ecb9807ea994b870471364b14acbc734171e8325"
+    },
+    {
+      "path": "skills/tiktok-audio-builder/references/licensing.md",
+      "sha256": "9813cb56624f0495d361ebb8981b4e55a34cf4856a0c511ce252283167748862"
+    },
+    {
+      "path": "skills/tiktok-audio-builder/references/music-matching.md",
+      "sha256": "6a6eec1866eeec9848f9f14cfca23f4c0ee24f3ec601cab421d93f89e34fa131"
+    },
+    {
+      "path": "skills/tiktok-audio-builder/references/voice_catalog.json",
+      "sha256": "8cdc45dac4662770111807c3900592dfb41f9339677a63cc70ccb2a634acd1b0"
+    },
+    {
+      "path": "skills/tiktok-audio-builder/references/voice_reference.json",
+      "sha256": "f3a24dc7dd3b61b192f1b085f0bbc59a28a74d714164c38bb997357b3fc40ab4"
+    },
+    {
+      "path": "skills/tiktok-material-standardizer/SKILL.md",
+      "sha256": "f0081255f15783bba6831552d5043cd55018955f76aac81c1ec91c966626b0cb"
+    },
+    {
+      "path": "skills/tiktok-material-standardizer/agents/openai.yaml",
+      "sha256": "8d4e7267a7942bbe010fe5b62b4133686c043b80b333842c03458348db126a8e"
+    },
+    {
+      "path": "skills/tiktok-material-standardizer/code/README.md",
+      "sha256": "3971b440436ecbd359c1b3559e0eb8560f6550fd0220d333ecaa0bcf3659b8d9"
+    },
+    {
+      "path": "skills/tiktok-material-standardizer/code/materials.py",
+      "sha256": "c6475ad614f0db380848be78d5b012092d381d5206d0b413a3ab027152bc4f87"
+    },
+    {
+      "path": "skills/tiktok-material-standardizer/implementation.md",
+      "sha256": "13ad3c52d6fddd4d51fd449d8f4e5c43d2afa2f8b64088b334d3ce6c0a92ac16"
+    },
+    {
+      "path": "skills/tiktok-material-standardizer/references/categories.md",
+      "sha256": "d827498638db98bc0d324afc57bf341479a700810f50712e8e053023d2847acc"
+    },
+    {
+      "path": "skills/tiktok-material-standardizer/references/input-output.md",
+      "sha256": "6a8082052179b61bb5b17e82c04744f61ac9982a8b05de42d7b8f4e53b59403c"
+    },
+    {
+      "path": "skills/tiktok-script-builder/SKILL.md",
+      "sha256": "63c2d43404764eabb9f8ff5ef26864d5ec0a259eb13880f26e3b97bfe46f619a"
+    },
+    {
+      "path": "skills/tiktok-script-builder/agents/openai.yaml",
+      "sha256": "5439fabf937165f241654cc05ce8bced5ddbb4009691411a1eec5c35f23f76d8"
+    },
+    {
+      "path": "skills/tiktok-script-builder/code/README.md",
+      "sha256": "7169d7012afc7d62960680b71e71bdfb72e22decac38cf4b14154bf8e38d91cd"
+    },
+    {
+      "path": "skills/tiktok-script-builder/code/scripts.py",
+      "sha256": "4b5075d9e54f82bf6dc79ccf9d032b6c9107199cf2ca67839f38605a00768f33"
+    },
+    {
+      "path": "skills/tiktok-script-builder/implementation.md",
+      "sha256": "5ba573bfedf6b827e97e4961d859f575fec6a4fe9b001a77cccf1d177b8f55d3"
+    },
+    {
+      "path": "skills/tiktok-script-builder/references/input-output.md",
+      "sha256": "c70c1c21a17d532c7d8a19dc6aa3956343e1b0b2e32d7bd07937bf1cc3d7d7eb"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/SKILL.md",
+      "sha256": "c8cf9e2c9d2dfd282c36a661e1ed5fea62b8804f83320da312aa7df17feff299"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/agents/openai.yaml",
+      "sha256": "0e5c04e6392d2371bef6d3fde623b42bf4426335bea1b07743b9501be6098dce"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/caption-presets/catalog.json",
+      "sha256": "3e13bfcc0e1a51bd8831736be2a073130e3f6440dfc5a942f65d92829f081ed3"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/dynamic-packaging-presets/catalog.json",
+      "sha256": "080ddf450a2b9bf12a01ce8d9cc6d020ab9dd7908d8a3854206ea8373ca2d9d4"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sfx-presets/catalog.json",
+      "sha256": "6d7f42af5b9af49d88900a56ae300e81deb4653c8492dd718e4d0dab360c1814"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sfx-presets/crowd/sfx_crowd_applause_cheer_0540.mp3",
+      "sha256": "79904f5e4fa846d6d60121ba8e8624816bf531bab78b9b956bb85198ffbe9fcd"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sfx-presets/music/sfx_music_comic_transition_0541.mp3",
+      "sha256": "a56a1504ebd464a7d3dc44fee6e35c7aeb8e5567c6eb9ccf6fb83ca37dd71290"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sfx-presets/music/sfx_music_negative_trombone_0542.mp3",
+      "sha256": "927b4929fff317ee27648125bdab41c0c2ccde96f8c875354ed8e0e53066c580"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sfx-presets/music/sfx_music_soft_keyboard_0555.mp3",
+      "sha256": "d716534aa5a584e3c50eb04d1a499d49479c2ced2c508c75f305cb6bf60171ef"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sfx-presets/ui/sfx_ui_bright_chime_0547.mp3",
+      "sha256": "9e3b5168b20c8a93835e5d0297c98a53db4eda74f1e6979ecab5cde1219b8de1"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sfx-presets/ui/sfx_ui_electronic_notification_0556.mp3",
+      "sha256": "6cfb4a852c4196fb29cdb8a655f5912f02a662ad4e4733a29104761001aee247"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sfx-presets/ui/sfx_ui_notification_chime_0554.mp3",
+      "sha256": "21f6fd673b99e573c65dc91c0a729d6b020d5e2ba2f0bc6fa06218c2178c6d75"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sfx-presets/vocal/sfx_vocal_comic_reaction_male_0550.mp3",
+      "sha256": "79f317390a1327065ce1faa1960f2b6ceed4754329a55356e8d093dabad1044c"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sfx-presets/vocal/sfx_vocal_gasp_female_0552.mp3",
+      "sha256": "08c5355f147360ab317ea6c22e2e49552c28c2f90d9c339b64fd82f95c0c3e4f"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sfx-presets/vocal/sfx_vocal_pain_scream_male_0548.mp3",
+      "sha256": "df3215f1634625a0dc950580ba3c5996615de60f4b1c94c2f47a41ff0b7427b5"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sfx-presets/vocal/sfx_vocal_sigh_female_0553.mp3",
+      "sha256": "e0d3b335d0351c54bbfb0626a77bb12cd74a8ee2f23d07c367966a876cf75ea9"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sfx-presets/vocal/sfx_vocal_sigh_male_0549.mp3",
+      "sha256": "b6c60b61447b299a15a398b6a9bf5285082e232b493a138c3f5644a70eae8110"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/README.md",
+      "sha256": "78dfda8450114b237d2610190598542ed1c91d88bef41c5e767aaecd5b7263af"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/checkmark-confirm/checkmark.png",
+      "sha256": "fa413c7875d35a5e07a581fa9c7bd32d4098c5508b30867b6c1c1d4ce711852d"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/checkmark-confirm/gloss.png",
+      "sha256": "f7451c700ecafbf95d62c8b6375f2226cab8f0887960a5f4203ca2e17e8575c2"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/checkmark-confirm/preset.json",
+      "sha256": "947b424d4d0eab963a5becccaeae67f769ad0ff94e4c21c89d96d8b13634a926"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/checkmark-confirm/preview-alpha.mov",
+      "sha256": "8a32d2d85dd276aaae49f0dafda1520cf731ec86a573fe4e68c19af972f2890f"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/checkmark-confirm/preview.mp4",
+      "sha256": "4ffa1641c0f45c4a10e2b72ff3297dbe74fa26ddc4c26ac1a765c30432a7e24a"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/checkmark-confirm/render.py",
+      "sha256": "c2804b9793f276bc71f1290c675c0a821111245b74fb2a5a45d24df56aaab207"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/checkmark-confirm/sticker.png",
+      "sha256": "1ecd789785dd2a61077100ca24a45559f992ebc745990e2de92231c571296d23"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/direction-arrow/arrow.png",
+      "sha256": "225f3067f09e018177b290d6480bf65ef5d03cd68d950d8ac8809660d08ca9e1"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/direction-arrow/preset.json",
+      "sha256": "7dc17bd367a263e580097071fa0e3a24040e40b08a8cbd67ecf6938b054dc3fc"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/direction-arrow/preview-alpha.mov",
+      "sha256": "1e179a40190d7d21795a882ce349b91d2d6744667f9e4ce38c25891ab88b207b"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/direction-arrow/preview.mp4",
+      "sha256": "a17fd8915e3d55c48697e51a706e013d091326c518a4e97abd155da66270bf31"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/direction-arrow/render.py",
+      "sha256": "141e60db330cbfafd6eed3c5829cee43b33e2ef628219b562862a28a30ade821"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/direction-arrow/sticker.png",
+      "sha256": "da3e23cc234b804d74853e2035140eacd0018bb34d86d68eabe7ac755e08e3b5"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/emphasis-underline/preset.json",
+      "sha256": "d465ac1ae00eaa064ed6f9b23cd117b03662596cf541929427cf6d6764a9e0b3"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/emphasis-underline/preview-alpha.mov",
+      "sha256": "e263cd72fff90fc6feb4debd3cb193d7a53c9e9701ef29db1a4f40289411b5ea"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/emphasis-underline/preview.mp4",
+      "sha256": "1ede3eba172dfebd73f133d938107fec9436c707a0329037aafa6e82dc4d9929"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/emphasis-underline/render.py",
+      "sha256": "d565b5f904c4d53dac74ed73e15e4f991ab579e4241a125b264b3cfc294de8ca"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/emphasis-underline/sparkle.png",
+      "sha256": "cf28a08679b323bbee496a0bedcda36b538e2a1979380a96b7569aa87b3782b8"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/emphasis-underline/sticker.png",
+      "sha256": "e77422a370af9ad5554ab8278a14ea1c44b84beb6802f77bf00d2b416bc79460"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/emphasis-underline/underline.png",
+      "sha256": "b8b234063c197ac57560b02f2b8b62f0313cf556ef9495860db931d3808566e5"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/focus-circle/focus-ring.png",
+      "sha256": "7158aefc43653ba59b7cb55727463aa65f111abcc7ffffdb0c5d3c9c15c8a131"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/focus-circle/preset.json",
+      "sha256": "e88b2efcf33ede643e4c7de943ddab4a56fa91a5754182774225844852aa306e"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/focus-circle/preview-alpha.mov",
+      "sha256": "2a23a4ee1aaaf382df90cf334c384ec6c14b6257fc87e2f8d12780a763f45c9c"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/focus-circle/preview.mp4",
+      "sha256": "d37b68115502261758dc733499c9f4181e345dbf55011e709cd4fd8175357155"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/focus-circle/render.py",
+      "sha256": "0d6733461d1845afca2c93e94e30e72d222a00385897542f4bfe56cbd2cedeac"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/focus-circle/sparkle.png",
+      "sha256": "fc9e257430e70de9563fd3491968dfea08b5060f053d84a49680f55b36773728"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/focus-circle/sticker.png",
+      "sha256": "ab124a60d57317fb9865e4b1d0e44a7ae19cec6aec6a15fd66775e59243d0311"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/warning-alert/preset.json",
+      "sha256": "9e232da5e7ed5bfd6f3335af81f548108a19e792d628dac70fee9e8217232918"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/warning-alert/preview-alpha.mov",
+      "sha256": "fdd7a986612b0d7c9700f7260620a22009055953181740417aa1938ef4690143"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/warning-alert/preview.mp4",
+      "sha256": "71e1ea42646db3e856a18a3d463f9fc98a5460a20e608e0e5b08f06d0f0c2063"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/warning-alert/red-alert-flash.png",
+      "sha256": "c5b77d4a590a3f4636d6b5a58ea01d291b8c0bb10f424ed67011612a57358696"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/warning-alert/render.py",
+      "sha256": "543dd41ba0ebe42cc924fa311fecd249489a95fbe67ba0dce5e7a2fa8a5ea8b9"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/warning-alert/sticker.png",
+      "sha256": "ea16e4c47f70f75c23fe8d87daeabd9aafdf2a16a204c8f99a4ac1c634d5f283"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/warning-alert/warning-triangle.png",
+      "sha256": "ea16e4c47f70f75c23fe8d87daeabd9aafdf2a16a204c8f99a4ac1c634d5f283"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/bubble-hearts/heart-light.png",
+      "sha256": "54e64653d3d19fc749613393794930fc2b5106d2a44c9f29266ac16a499096f0"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/bubble-hearts/heart-pink.png",
+      "sha256": "46d07ddcd07f435f3f7ac0e9b3f67b42e283473022944dcf465ad75185e6ec4f"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/bubble-hearts/heart-red.png",
+      "sha256": "cf27deb4d4eb57cb43d47c6cbdff483cf6dd18bae119ab4fbf31274cd94765a3"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/bubble-hearts/preset.json",
+      "sha256": "acd2811a22c8026e4df8e41a3cece4a5fafe410918ad21ac7bb5c1cab861c3b5"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/bubble-hearts/preview-alpha.mov",
+      "sha256": "831d95b4daba4fee2be338561ca0f5f1114d9e893de6d9363676b1d48d3f5b19"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/bubble-hearts/preview.mp4",
+      "sha256": "fdaf22780b004cc0af476d32940188344033d4f42d3eb966b49d2792bc1c4c3d"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/bubble-hearts/sticker.png",
+      "sha256": "6f54848108200d26f7e7e98bbc4fb70271a0271ff8a7ae7ad98d9deb6f9b9059"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/champagne-firework/preset.json",
+      "sha256": "3c3cba4f3a5e64d7ccf83f3aeab44a2a8682d2ed62e51c8ba1e5bc738ffb1d7c"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/champagne-firework/preview-alpha.mov",
+      "sha256": "88c4b28b02cabd0010181b5fe66788df7701b81a854cd4b7ddd1183f998bc918"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/champagne-firework/preview.mp4",
+      "sha256": "a986bb85b6997db4550be9739ca267fb738a982da42c0d1434e9b881482f21f2"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/champagne-firework/spark-gold.png",
+      "sha256": "0b117cf0645c7d3765fd8ebf67722725ffc5ce1d0faf00614ad0bc47b7ec0f3d"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/champagne-firework/spark-ivory.png",
+      "sha256": "8bff89dcd396710396db9a4124e2e14412c7d3ebcd6aaf5fdf81d4ad0a2edeec"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/champagne-firework/sticker.png",
+      "sha256": "db526cb212297cd176edd546c0ca86c2e9e1ac42b5e13403f1fa8dfd4914a34b"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/highlight-sparkle/preset.json",
+      "sha256": "e8744bc3c7d60a2005b5bad98bd7f40f8af66cc5732a30a63c97049632372ac1"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/highlight-sparkle/preview-alpha.mov",
+      "sha256": "1482343253a3fc4e6bd081650566e4a519243a51e46580d223170c130ba58c0e"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/highlight-sparkle/preview.mp4",
+      "sha256": "eaeb63fa921ca71614de5b48e1094a528fdec2698869648c0e70902b35c9af65"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/highlight-sparkle/sparkle-primary.png",
+      "sha256": "da52c45b9c642987e146f233e7a7c93e06d8351273568377e34680d371849a47"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/highlight-sparkle/sparkle-small.png",
+      "sha256": "9df4f424edb161ba367f64bd2a1f4c0fc0a81236981035c911dd4721ac823bd0"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/highlight-sparkle/sticker.png",
+      "sha256": "d25ceafbe7f3ebe1f4e3493271001becdbc142d8a78c02cbf085f52e7694c2b8"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/catalog.json",
+      "sha256": "2e7bbb2d70fdaa66e9f46cbcf2cc1098d0280a8f4071be204a34e85b356260a3"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/cta/discount-tag/preset.json",
+      "sha256": "bdb4f2a8a88ef5dd4bc77f39813e2118a651e2967e9076102bdb52d02022dc54"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/cta/discount-tag/preview-alpha.mov",
+      "sha256": "c0fa072e8ef4b59faf095a8932d1d4772c35219ffb1a13023b0b351dd082dea2"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/cta/discount-tag/preview.mp4",
+      "sha256": "43cb52ed4c1e6b17fe4c50790e4e772d79bfd57eb89b9bcef81c180fd55f1f41"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/cta/discount-tag/render.py",
+      "sha256": "94ef7efcd140206327db2c33d356652e54fde16a40d0eeca7d4b7883c769d48b"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/cta/discount-tag/sticker.png",
+      "sha256": "19c21fabafdc66284ba174a1500274219e4a9ba9d56ac9fcc3aa406e8d4a7305"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/cta/discount-tag/tag-background.png",
+      "sha256": "d1bdbbbfbe3e955bd0dd95d1c410e2741c807e3bac5ac1b686ed9da1acd39220"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/cta/tap-hand-guide/hand.png",
+      "sha256": "abde0b0c0fc5d9c541ed126759da1765253a837533acb197a0d9350430f4d910"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/cta/tap-hand-guide/preset.json",
+      "sha256": "2bc35a9e9803aeee9caedf5856818fca6ca95a059e9fa240893691bca9699f29"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/cta/tap-hand-guide/preview-alpha.mov",
+      "sha256": "9b68a03f2faabb876a99ffba2e7c5b5546118fd14e2a7158f2b51b520d65d392"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/cta/tap-hand-guide/preview.mp4",
+      "sha256": "caff8a81d043f4fedbe20139da8afb154e00309aeadfceb89536f87b6d8d5697"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/cta/tap-hand-guide/render.py",
+      "sha256": "947417715374c261b8e5aef561c773f82dbddbeab5cb12d65fc93075ec93e293"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/cta/tap-hand-guide/sticker.png",
+      "sha256": "1f16582b79f43f5d20a7ff02164203b8afaaaa4877229f5790ce0047ddb45996"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/cta/tap-hand-guide/tap-ring.png",
+      "sha256": "09adca081bd6a1871826ffe62efeb297efca0ca7c99a414f28c0377b985dd3be"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/interaction/heart-like-counter/preset.json",
+      "sha256": "2b02c0ab0e62f534fd62014517d354aa615bc80ac253bb34d848f6abf2e77c11"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/interaction/heart-like-counter/preview-alpha.mov",
+      "sha256": "c9892a4a9374829aa01da8d5e559a4ae3c66e80f6e8c9ca55395a3694cc9e2e8"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/interaction/heart-like-counter/preview.mp4",
+      "sha256": "d175faac3b24ae9b3756ebfa45d9eb719a065c0e3321e1d5bfd375eb2f567cb3"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/interaction/heart-like-counter/reconstruct.py",
+      "sha256": "070732f10f6a5789f2226ef7945bff8d8c9fb0efc18f6e5bca9873dff4948251"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/interaction/heart-like-counter/sticker.png",
+      "sha256": "5b36d3476a729fac2c79797b464037de6522fccd2c2cfa7cef8fdedbaef44ed6"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/cat-double-point/cat.png",
+      "sha256": "e70031688adb3e1ef556b603c1970c57424100573a5fb01caab0596f1dcf4fbf"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/cat-double-point/hand-left.png",
+      "sha256": "be74872f9a865c8e245887abc43dbde7bc31bd7a2dc15be26e703885f18f80f0"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/cat-double-point/hand-right.png",
+      "sha256": "20341aba7b4224f073eb6b4603cca3d1541695bf37ed275d56d5e4d46fedaf26"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/cat-double-point/preset.json",
+      "sha256": "ed5d27f14a77222cf8451686f8566af0ab42d28d75c64486a270681b401704f2"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/cat-double-point/preview-alpha.mov",
+      "sha256": "377a2bc111e1f49f4ce0846c6f7f1cbae4eafbb3ea918c3e050953033c397799"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/cat-double-point/preview.mp4",
+      "sha256": "36578980b816017e4a1cb1d4374fc94a0e0278442e24b57624fa49ad94244ff5"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/cat-double-point/reconstruct.py",
+      "sha256": "956f0483e477e1b13dca23229bd1f97653bd7ccaa00edd971bb96f8d2323c085"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/cat-double-point/sticker.png",
+      "sha256": "6ac70f7865dbbd04f578495f252a10d42fd4bba2587c3bd002b8ceaac66449d1"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/cat-thumbs-up/preset.json",
+      "sha256": "85003ffcf40e0dba1eef33f0d60fa9664182b64f7ba8f36ed17f31d330bbd7be"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/cat-thumbs-up/preview-alpha.mov",
+      "sha256": "b2ca1b99b83a77a3f41431a658b6f1ef42db023afeae51cf0daf748a3ef2ced3"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/cat-thumbs-up/preview.mp4",
+      "sha256": "0dbe6b162ae61a934f043d9fda7c628d141b7a77861b6c066d205ca437144d0a"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/cat-thumbs-up/reconstruct.py",
+      "sha256": "0da494faa0fad555745b65186ff08b8ac1cc6fdc004fe6ab34a264ef3f9a3c11"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/cat-thumbs-up/sticker.png",
+      "sha256": "d5f366df047dce41cccd67ce67315810a08965ff5d458c6413c03739a8d1f488"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/sun-thumbs-up/preset.json",
+      "sha256": "9f29114cb1bfc68dfb31732477a3b53a772023e399213af1ec85cb5067e71515"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/sun-thumbs-up/preview-alpha.mov",
+      "sha256": "69ff3b0ae75ec7d5bbc2059f4b25416b5e14e900578c32d20a95bbde96245a8b"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/sun-thumbs-up/preview.mp4",
+      "sha256": "e977bd614479dd5e4cd07370d19c6dce94e33e80977c17f008b879904c89f20c"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/sun-thumbs-up/reconstruct.py",
+      "sha256": "1c51cae8f6eeddc3e4e0cc20cde6ca0a04a3625b5bede5d50f1cc3668978e398"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/sun-thumbs-up/sticker.png",
+      "sha256": "c070df5680da5a79eb8078d082e39c0eccd685699c3e9ec2300123e3ef736930"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/winking-double-down/face.png",
+      "sha256": "4c7bef1b9f16a3cd71156f4cca359149486bee2de920eedfb367e6dc2c9cf106"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/winking-double-down/hand-left.png",
+      "sha256": "8ad367fec6c1fe93274ef0f059d02f7e4663c21765796978618455b1282e7af2"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/winking-double-down/hand-right.png",
+      "sha256": "52e85ce1e017b2577d3a0e01b94ea758d13f98e15ef3ef11319c3fd808a60603"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/winking-double-down/preset.json",
+      "sha256": "bdea6d7d169e90b045b59fff742f3b5f1ce09ab6ecc9d14ba2ce99d84269b423"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/winking-double-down/preview-alpha.mov",
+      "sha256": "2a03dc07d1f9126387f6ed9b8bc7f62f68f2937fbe2c83be23d69bcbbb4dbfbd"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/winking-double-down/preview.mp4",
+      "sha256": "273f2c5db2eb114704089c193ab7f5a1822728c2984731726ca04c725a331723"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/winking-double-down/sticker.png",
+      "sha256": "1560ad8db92c2f1d76cbf0da9ac81ffb308473c52d2ced5c3f052a4f4f722bbb"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/transition-presets/catalog.json",
+      "sha256": "d383b3ebe3b61faf8f78fa7afd81bbab9a160ef9a4de406324520ec0e9b7ab5e"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/code/README.md",
+      "sha256": "41e1584f4c0275b5e99703dc4b288de406c7bd6fb65351bb959c4129911b7363"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/code/editor_handoff.py",
+      "sha256": "c9b413688c74b8121a002f2e4fa5b2b889d72e974cab1a1c9ea1fa74d0ed6f0e"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/code/jianying_ui.py",
+      "sha256": "f962dafba60d533e721b4aba551938fe08532c06190aadb24e817c66aa2e27c7"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/code/packaging.py",
+      "sha256": "45e8723db230c68b4b22ddbc1122e31482d3a39e3d36d1aa6e24ff4e4961f703"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/code/remixer.py",
+      "sha256": "26dd7804e604f3b734720ca40780546ccb14fa6775c7ef205c5ccfd8683091d8"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/code/render.py",
+      "sha256": "9da3aba094dcfd1b148aa74ec8ec94be1cd2e9850dcd89a47ccfa378b6e0e302"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/code/sfx_packaging.py",
+      "sha256": "8be078169f1245b73474224902732c9f015e9cfef88b7ac4cf08c5723a739ce4"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/implementation.md",
+      "sha256": "1abb898264a888d1162dd451503d3d59efcb40ba4889467dbdc24d9bac2d964c"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/references/input-output.md",
+      "sha256": "22b9bf64fe4e575c8f68397e12f18942ce2b64960c6538550215e821f0080cef"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/references/jianying-profile.example.json",
+      "sha256": "63da918d29ba64472d08cd5f7791e9773bdc3650ab7dead228f6e99830d4aadf"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/references/native-capability-profile.example.json",
+      "sha256": "741f5f6f32fff43889f79ea6df85b25b29f2e3e70992e05e53cf0c359a7326a2"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/references/native-capability-registry.json",
+      "sha256": "b3911ed86be5bb3904c8357e3b74fb2a04cd1ba53c9d8b40bfa319b9893e7a2e"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/scripts/quick_validate.py",
+      "sha256": "16c0d5fc843dee7ffe287e60de0db01173bf00a6f4edb484c17d2ec04962c33f"
+    },
+    {
+      "path": "tests/fixtures/shampoo-baseline.json",
+      "sha256": "42163d2330948af547b9a4818ef658a055d4652ea3109c111b21cf2bfb0759d6"
+    },
+    {
+      "path": "tests/fixtures/w1_03_calibration_v2.json",
+      "sha256": "70da767cc25e2ab68b23cb004a1e91ca1b862331328372158661c8b301834c82"
+    },
+    {
+      "path": "tests/test_assets.py",
+      "sha256": "6a37feb34e5b50128bf4ff145dad3a62e366aed2603cdb0d39812a09c66a0ac5"
+    },
+    {
+      "path": "tests/test_audio.py",
+      "sha256": "566329784dd8c0f29141358225ad166b286eb46d5ec946eb32f8f3bc243d43aa"
+    },
+    {
+      "path": "tests/test_audio_manual_review.py",
+      "sha256": "0054050817496a754b2a664a8689772971ce8419927eb424d1e04480811dacfd"
+    },
+    {
+      "path": "tests/test_capcut_adapter.py",
+      "sha256": "e8c5d24fdb4667046abdcadabb555fc58ed4b8c577bdcc73bc969fccfc5e788e"
+    },
+    {
+      "path": "tests/test_capcut_ui.py",
+      "sha256": "60f88e9d063489a92b022c1d53286058a0e4a9f44ec908dd00ff5079f31ad523"
+    },
+    {
+      "path": "tests/test_caption_motion.py",
+      "sha256": "61c015650b3c58ff317f3f62c5fc54521b646b57d21bc6f0517de0b3a1bf1edd"
+    },
+    {
+      "path": "tests/test_closed_loop.py",
+      "sha256": "f1084127ebfdaa18fe38dc09e6f5dfaa48d258f719972f0520d793152d2e7981"
+    },
+    {
+      "path": "tests/test_compose.py",
+      "sha256": "b8bc440425916685e60b24ff4f6dd5eb36b9c2416a85fdc82703cb734c3180a4"
+    },
+    {
+      "path": "tests/test_direction_arrow_renderer.py",
+      "sha256": "2f1ffc42afac6181d5b83ba2b779fec18f5478a58003af5489c58114ee6984f0"
+    },
+    {
+      "path": "tests/test_dynamic_packaging.py",
+      "sha256": "217985bf06d4b4d6977a539b1801f851b46af2f3bedd876c5a7980665b58e126"
+    },
+    {
+      "path": "tests/test_framework.py",
+      "sha256": "aa8e02527f9babc349d4128aecb167527c3cb82570c90c5956d5c8b3523e5683"
+    },
+    {
+      "path": "tests/test_friendly.py",
+      "sha256": "09e29cd5f1f665f4307afd39c43f016edaf64a1c2e0ccac73d8a683f52a60143"
+    },
+    {
+      "path": "tests/test_hyperframes_adapter.py",
+      "sha256": "69381f11223e3c23515f01ae96b8612c7ce4a4feb7d79d2db82d49ecebd61585"
+    },
+    {
+      "path": "tests/test_jianying_adapter.py",
+      "sha256": "fb76db3fe2829491870bee523329d3944184dbdbb8038b3f06b564ee57ddbdd2"
+    },
+    {
+      "path": "tests/test_material_standardizer_v2.py",
+      "sha256": "0c1b89e430d0a40d95f0ad9a3ed5dc167f2564ea79ffbdfdea32d7e11894e81c"
+    },
+    {
+      "path": "tests/test_materials.py",
+      "sha256": "f4fdf0c7cb52775b87f95a8c0b426814e76f8babd1120ec039910c5621350cd3"
+    },
+    {
+      "path": "tests/test_multi_voice_manual_review.py",
+      "sha256": "9a8de2c0e31f8ea5a452d9ebd30b6aaa5786531a56e7dad4832274a8284a4637"
+    },
+    {
+      "path": "tests/test_packaging_contract.py",
+      "sha256": "ae463a81dd1ad87f5361c79c93e2657eb3ab4e31b9ac4f40353dd6c4d9a69959"
+    },
+    {
+      "path": "tests/test_packaging_planner.py",
+      "sha256": "363b21a68d169c80783e33fd2aca74c7a32efe11f68c83a98ee2609ac49235c2"
+    },
+    {
+      "path": "tests/test_packaging_workflow.py",
+      "sha256": "8e1ba91f07a740eda610eeb117f4cef772260acbd8b9e6054e0c22ea1e20b41b"
+    },
+    {
+      "path": "tests/test_production_locks.py",
+      "sha256": "99c1294295abdf30745de025f7b6802ce7e82534ad650dd02b2638ea8deca5a0"
+    },
+    {
+      "path": "tests/test_proposal.py",
+      "sha256": "2b674d41bfd9e1b73eb0a4e37f511d60ad1ab609d720ed85994d407106fc7ef1"
+    },
+    {
+      "path": "tests/test_release.py",
+      "sha256": "8a09487b063cefe53a1ee13344289372ca15aba5614f238d8c6b0a280827dd91"
+    },
+    {
+      "path": "tests/test_remixer.py",
+      "sha256": "44356407826e135769b8b6b73884da9eb045cad06a9d5ab14ce0d87f8771b4ca"
+    },
+    {
+      "path": "tests/test_review.py",
+      "sha256": "604607971a492b15d5b81e58193e484ac02106114d2977144fea92a16a4d6609"
+    },
+    {
+      "path": "tests/test_scene_plan.py",
+      "sha256": "68defc0e7845e7ba95a5e7f6f86dff24b2031527b59110aae28c52c77c4e3399"
+    },
+    {
+      "path": "tests/test_scripts.py",
+      "sha256": "31b42638ecf29fc2cdac07b0e179f346edc760aa7489a46b3c787e3d8e4e4362"
+    },
+    {
+      "path": "tests/test_sfx_packaging.py",
+      "sha256": "4c4d7a8215339cc3c9ebc7116279fe6d65080f3ce3056d9ff73fec3acf3bee4b"
+    },
+    {
+      "path": "tests/test_skill1_contracts.py",
+      "sha256": "00746d01e8ea6ce8be758dfb2654fe215f5a21d53a081aa8dd4630b8288390b7"
+    },
+    {
+      "path": "tests/test_skill2_scene_package.py",
+      "sha256": "8ba6509f3d876a1cdf7b4b84bc50db526ecee0888ad30bc2260403e0540a5925"
+    },
+    {
+      "path": "tests/test_skill_layout.py",
+      "sha256": "9368749c321b87fb06eded3ecb9c3c862f3e1bce79a436f5aca53b66d4a58614"
+    },
+    {
+      "path": "tests/test_state.py",
+      "sha256": "6ea0eeb0d9de420fb8293d18d2fbf86a45503c73737f9950efa528d25e4da623"
+    },
+    {
+      "path": "tests/test_sticker_matching.py",
+      "sha256": "059278154e1dea8283785a4d3cfd11c4a0b2312c0469cc57bec6f53a5f273434"
+    },
+    {
+      "path": "tests/test_sticker_preset_library.py",
+      "sha256": "1d0429e5a62a8e24a4f72f4f750e9c5889a7ed248ffba1fb2ad6eae262676e17"
+    },
+    {
+      "path": "tests/test_transition_motion.py",
+      "sha256": "6748ce4292647a7505fa04de96522e151b88c1faf35cdcf5e3c21ac4ad1abd97"
+    },
+    {
+      "path": "tests/test_workflow.py",
+      "sha256": "0f170506c1fa2ff72f7dd0a50576d8a7cccad1e92cd619a8ca496dc2ba45d24a"
+    },
+    {
+      "path": "tiktok_remix/__init__.py",
+      "sha256": "95c5ec5a5d3c968069787b6ed4a36fd8d52185e1fac2b1505dc027c9514bbc00"
+    },
+    {
+      "path": "tiktok_remix/__main__.py",
+      "sha256": "bedb61229ef72b324b2a43caa95f53ca1cabcda27e15c2adf9d85deec9b4fae2"
+    },
+    {
+      "path": "tiktok_remix/assets.py",
+      "sha256": "a589a9db1c5d29d6a0afe6d654aab19faf596b75339001ec4ee3e8d7f8ac0e8a"
+    },
+    {
+      "path": "tiktok_remix/audio.py",
+      "sha256": "5e673527909ae587f0629dab28658945923b3a87b1d1fb3a8afdbb4c11bfaf87"
+    },
+    {
+      "path": "tiktok_remix/capcut_adapter.py",
+      "sha256": "6fc68aff915f38463f9f9a77bde18eb15602673055c5e4a27c39f5d23dfc545a"
+    },
+    {
+      "path": "tiktok_remix/capcut_ui.py",
+      "sha256": "4492e0c31f842ed9f156c26af1f4950d15de3496b69e8b05944fe74bc7f181fe"
+    },
+    {
+      "path": "tiktok_remix/caption_motion.py",
+      "sha256": "0f6636e47503db587b7ff5a998d180c213ed47324a4e8530fe2c6546c9c4a59a"
+    },
+    {
+      "path": "tiktok_remix/compose.py",
+      "sha256": "11128b07c13f81de14b02d2b9a71214c4d4c0bf161d8425206f3c1ecd4768b1e"
+    },
+    {
+      "path": "tiktok_remix/editor_handoff.py",
+      "sha256": "c9d320f36b5c0cd7d3d975a614055f3467fe78890738b4ee7adb2648e246e4be"
+    },
+    {
+      "path": "tiktok_remix/framework.py",
+      "sha256": "3ea6c8e1d906416ffecb9c04f4fd6bf3b25c15d6d1b059285cf079c3d9f8b404"
+    },
+    {
+      "path": "tiktok_remix/friendly.py",
+      "sha256": "7aacb850cada3cf08b7b92e421497a6b604a0a7f12109b6ab054122f07c5ba4f"
+    },
+    {
+      "path": "tiktok_remix/hyperframes_adapter.py",
+      "sha256": "10c627e9e762721fad41d7e644b7ae36205c4175ca02df6508ee4547171bfdd5"
+    },
+    {
+      "path": "tiktok_remix/io.py",
+      "sha256": "831b6a1b94e4cb61a5a7199ffc63900419827881b5f9b1f504b8b3f7c6ecd42c"
+    },
+    {
+      "path": "tiktok_remix/jianying_adapter.py",
+      "sha256": "2c542c8fa993682bc719efdd6427fa846cf5ec5315c953f2738bac6740aa1f25"
+    },
+    {
+      "path": "tiktok_remix/jianying_ui.py",
+      "sha256": "5b9a473528fe9a5e234fba6c23152e341d31cc95c46fb3ffec98767816b71db7"
+    },
+    {
+      "path": "tiktok_remix/locks.py",
+      "sha256": "b57ecdd9d88cd1ec13dc1f38111196a6f7b385b041147743604fb2778989fa50"
+    },
+    {
+      "path": "tiktok_remix/material_standardizer_v2.py",
+      "sha256": "d8b30d217a4849ee684dec3ff7df4d9ef38a1cd55459653e01268ed87c613fc9"
+    },
+    {
+      "path": "tiktok_remix/materials.py",
+      "sha256": "c7a2520d67376490d0c60af5149d8294edc823750d40e91b3fab7835bd9c78f4"
+    },
+    {
+      "path": "tiktok_remix/multi_voice.py",
+      "sha256": "dbdf769cab089a0d782956a7b1ece72737887974de951233674271df55b52760"
+    },
+    {
+      "path": "tiktok_remix/packaging.py",
+      "sha256": "2ab39afa25f2c59db5d81a33c063dd745bc89871e069cd9e66321ddba4c87e83"
+    },
+    {
+      "path": "tiktok_remix/packaging_contract.py",
+      "sha256": "6d7370ee80d5d0bfa1e3c9980ecf37af56bba1dbd81b4a75e79bfda21fc63c56"
+    },
+    {
+      "path": "tiktok_remix/proposal.py",
+      "sha256": "4c042b7cba44391d89aba346c817909e65569697e7fa1921f09c8e254c2330ea"
+    },
+    {
+      "path": "tiktok_remix/release.py",
+      "sha256": "81da10684b8631a2765a3d96bebbd5e3408f26985e37c81c65231fb166f9f366"
+    },
+    {
+      "path": "tiktok_remix/remixer.py",
+      "sha256": "5188c58671a46a88d657902fb301bfc1b7b4e18a2eace99271e200ed081ac1cf"
+    },
+    {
+      "path": "tiktok_remix/render.py",
+      "sha256": "7637feccc754244a10db760f7b34e0c521f0790f67eeda98335f67bcd990f3d7"
+    },
+    {
+      "path": "tiktok_remix/review.py",
+      "sha256": "d0d71ae96e3d01b7e71f11a1dcb524348a2cdc4e6fc19c2c3a920c0f7ff75480"
+    },
+    {
+      "path": "tiktok_remix/scene_plan.py",
+      "sha256": "9c2bba604b3026d712a544aa72465d6d2006beccd159bfbb4bee2005f98aa5ea"
+    },
+    {
+      "path": "tiktok_remix/scripts.py",
+      "sha256": "f1a5b986d2c572d99a17056b9c0dfa74bf0977d82ab855138ee9edeea225fd6b"
+    },
+    {
+      "path": "tiktok_remix/sfx_packaging.py",
+      "sha256": "114e662db936eea68018f86297adb6086aa7b5158140470ab4b328fefa6bb0a7"
+    },
+    {
+      "path": "tiktok_remix/state.py",
+      "sha256": "383fbb4a0b88bf6dac79745f87c1272a556671fa8d6352e1c950daf1a6cc8487"
+    },
+    {
+      "path": "tiktok_remix/testing.py",
+      "sha256": "7b3acff50bea33ff02d9884b471c0b2964f1383b492e58dda225c40765c9bfb6"
+    },
+    {
+      "path": "tiktok_remix/transition_motion.py",
+      "sha256": "b1f5de89ffdbd2c3f60ce68f99e0cdd0b88ebe5535e341dcdf64ef9a6c077051"
+    },
+    {
+      "path": "tiktok_remix/workflow.py",
+      "sha256": "ce1fccc6e71f0fa4acbb3c5b70e8648e405eabd8ccfeae3aa34fa9af5b0406ef"
+    }
+  ]
+}

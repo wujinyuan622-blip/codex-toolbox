@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "catalog_id", "presets"],
+  "properties": {
+    "version": {"const": "1.0"},
+    "catalog_id": {"const": "tiktok_caption_minimal_v1"},
+    "presets": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {"$ref": "#/$defs/preset"}
+    }
+  },
+  "$defs": {
+    "preset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preset_id", "roles", "fonts", "palettes", "edge_styles", "motion_family", "layout_family", "size_scale", "max_lines", "max_words"],
+      "properties": {
+        "preset_id": {"enum": ["word_focus", "stable_phrase_highlight", "full_sentence", "split_hook_body", "semantic_keyword"]},
+        "roles": {"type": "array", "minItems": 1, "items": {"enum": ["Hook", "Product", "Demo", "Result", "Proof", "Offer", "CTA", "Problem", "Risk"]}},
+        "fonts": {"type": "array", "minItems": 1, "items": {"enum": ["Arial", "Arial Black", "Noto Sans CJK SC"]}},
+        "palettes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/palette"}},
+        "edge_styles": {"type": "array", "minItems": 1, "items": {"enum": ["outline", "shadow", "underline"]}},
+        "motion_family": {"enum": ["word_pop", "phrase_sweep", "sentence_fade", "hook_body_stagger", "keyword_pulse"]},
+        "layout_family": {"enum": ["top_safe", "center_safe", "lower_safe"]},
+        "size_scale": {"$ref": "#/$defs/size_scale"},
+        "max_lines": {"type": "integer", "minimum": 1, "maximum": 2},
+        "max_words": {"type": "integer", "minimum": 1, "maximum": 12}
+      }
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fill", "outline", "accent"],
+      "properties": {
+        "fill": {"enum": ["#FFFFFF", "#000000", "#FFEA00", "#FF3B30", "#00C853"]},
+        "outline": {"enum": ["#FFFFFF", "#000000", "#FFEA00", "#FF3B30", "#00C853"]},
+        "accent": {"enum": ["#FFFFFF", "#000000", "#FFEA00", "#FF3B30", "#00C853"]}
+      }
+    },
+    "size_scale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": {
+        "min": {"type": "number", "minimum": 0.92, "maximum": 1.08},
+        "max": {"type": "number", "minimum": 0.92, "maximum": 1.08}
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage 5 Asset Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_id", "job_id", "revision", "generated_at", "produced_by", "input_refs", "extensions", "version", "assets"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "artifact_id": {"const": "asset_manifest"}, "job_id": {"type": "string", "minLength": 1}, "revision": {"type": "integer", "minimum": 1}, "generated_at": {"type": "string", "format": "date-time"},
+    "produced_by": {"type": "object", "additionalProperties": false, "required": ["stage", "module", "version"], "properties": {"stage": {"const": "05_assets_audio"}, "module": {"const": "tiktok-audio-builder"}, "version": {"type": "string", "minLength": 1}}},
+    "input_refs": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["ref_type", "ref_id", "revision"], "properties": {"ref_type": {"const": "artifact"}, "ref_id": {"const": "audio_plan"}, "revision": {"type": "integer", "minimum": 1}}}}, "extensions": {"type": "object", "additionalProperties": false},
+    "version": {"const": "1.0"},
+    "assets": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["asset_id", "kind", "file", "sha256", "size_bytes"], "properties": {"asset_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"}, "kind": {"enum": ["voice", "voice_segment", "caption", "word_timings", "music", "sfx", "file"]}, "file": {"type": "string", "minLength": 1}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "size_bytes": {"type": "integer", "minimum": 1}, "duration_us": {"type": "integer", "minimum": 0}, "segment_id": {"type": "string", "pattern": "^seg_[0-9]{3}$"}, "loudness_lufs": {"type": "number"}, "true_peak_db": {"type": "number"}, "licensed": {"type": "boolean"}, "instrumental": {"type": "boolean"}, "license": {"type": "string"}, "license_url": {"type": "string"}, "title": {"type": "string"}, "author": {"type": "string"}, "attribution": {"type": ["string", "null"]}, "source": {"type": "string", "minLength": 1}, "source_page": {"type": "string"}, "direct_download_url": {"type": "string"}, "retrieved_at": {"type": "string", "format": "date-time"}, "source_start_us": {"type": "integer", "minimum": 0}}}}
+  }
+}

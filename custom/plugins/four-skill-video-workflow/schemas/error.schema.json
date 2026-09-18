@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workflow Error",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "error_id", "job_id", "stage_id", "occurred_at", "command", "exit_code", "stdout_path", "stderr_path", "screenshot_paths", "diagnosis", "retry_of"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "error_id": {"$ref": "#/$defs/id"}, "job_id": {"$ref": "#/$defs/id"}, "stage_id": {"$ref": "#/$defs/id"}, "occurred_at": {"type": "string", "format": "date-time"},
+    "command": {"type": "array", "items": {"type": "string"}}, "exit_code": {"type": "integer"}, "stdout_path": {"$ref": "#/$defs/path"}, "stderr_path": {"$ref": "#/$defs/path"}, "screenshot_paths": {"type": "array", "items": {"$ref": "#/$defs/path"}},
+    "diagnosis": {"type": ["string", "null"]}, "retry_of": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]}
+  },
+  "$defs": {"id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"}, "path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*(?:^|/)\\.(?:/|$)).+"}}
+}

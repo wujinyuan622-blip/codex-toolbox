@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workflow Checkpoint",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "checkpoint_id", "job_id", "stage_id", "revision", "status", "started_at", "finished_at", "input_fingerprint", "inputs", "outputs", "validation", "error_ref"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "checkpoint_id": {"$ref": "#/$defs/id"}, "job_id": {"$ref": "#/$defs/id"}, "stage_id": {"$ref": "#/$defs/id"},
+    "revision": {"type": "integer", "minimum": 1}, "status": {"enum": ["pending", "running", "completed", "awaiting_approval", "approved", "stale", "failed"]},
+    "started_at": {"type": "string", "format": "date-time"}, "finished_at": {"type": "string", "format": "date-time"}, "input_fingerprint": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "inputs": {"type": "array", "items": {"$ref": "#/$defs/input_ref"}}, "outputs": {"type": "array", "items": {"$ref": "#/$defs/output_ref"}},
+    "validation": {"type": "object", "additionalProperties": false, "required": ["status", "report_path", "report_sha256"], "properties": {"status": {"enum": ["passed", "failed"]}, "report_path": {"$ref": "#/$defs/path"}, "report_sha256": {"$ref": "#/$defs/sha256"}}},
+    "error_ref": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"}, "path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*(?:^|/)\\.(?:/|$)).+"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "input_ref": {"type": "object", "additionalProperties": false, "required": ["artifact_id", "revision", "sha256"], "properties": {"artifact_id": {"$ref": "#/$defs/id"}, "revision": {"type": "integer", "minimum": 1}, "sha256": {"$ref": "#/$defs/sha256"}}},
+    "output_ref": {"type": "object", "additionalProperties": false, "required": ["artifact_id", "revision", "path", "sha256"], "properties": {"artifact_id": {"$ref": "#/$defs/id"}, "revision": {"type": "integer", "minimum": 1}, "path": {"$ref": "#/$defs/path"}, "sha256": {"$ref": "#/$defs/sha256"}}}
+  }
+}

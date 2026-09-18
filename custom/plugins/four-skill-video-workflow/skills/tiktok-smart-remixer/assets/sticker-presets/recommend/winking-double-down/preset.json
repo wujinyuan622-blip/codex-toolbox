@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0",
+  "preset_id": "recommend.winking_double_down",
+  "display_name": "眨眼双手下指推荐",
+  "status": "approved",
+  "category": "recommend",
+  "approved_at": "2026-08-07",
+  "provenance": {
+    "kind": "user_reference_reconstruction",
+    "reference_name": "<PRIVATE_REFERENCE_NAME>",
+    "reference_range_us": {
+      "start_us": 11400000,
+      "end_us": 13800000
+    }
+  },
+  "canvas": {
+    "width": 360,
+    "height": 430,
+    "fps": 30,
+    "duration_us": 3000000
+  },
+  "assets": {
+    "static": "sticker.png",
+    "alpha_video": "preview-alpha.mov",
+    "review_video": "preview.mp4",
+    "layers": [
+      {
+        "id": "face",
+        "file": "face.png",
+        "x": 35,
+        "y": 10,
+        "width": 300,
+        "height": 300,
+        "z": 0
+      },
+      {
+        "id": "hand-left",
+        "file": "hand-left.png",
+        "x": 10,
+        "y": 210,
+        "width": 180,
+        "height": 180,
+        "z": 1
+      },
+      {
+        "id": "hand-right",
+        "file": "hand-right.png",
+        "x": 170,
+        "y": 210,
+        "width": 180,
+        "height": 180,
+        "z": 1
+      }
+    ]
+  },
+  "motion": {
+    "enter": {
+      "kind": "fade",
+      "duration_us": 120000
+    },
+    "loop": {
+      "kind": "hands_push_down",
+      "start_us": 180000,
+      "period_us": 800000,
+      "distance_y_px": 26,
+      "easing": "cosine",
+      "targets": [
+        "hand-left",
+        "hand-right"
+      ]
+    },
+    "exit": {
+      "kind": "fade",
+      "start_us": 2760000,
+      "duration_us": 180000
+    }
+  },
+  "duration_policy": {
+    "mode": "loopable",
+    "min_duration_us": 1600000,
+    "preferred_duration_us": 3200000,
+    "max_duration_us": 4800000,
+    "cycle_us": 800000,
+    "anchor": "scene_start"
+  },
+  "placement": {
+    "anchor": "top_left",
+    "fallback_anchors": [
+      "top_right",
+      "left_center"
+    ],
+    "reference_canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "default_x": 80,
+    "default_y": 140,
+    "safe_area": {
+      "top": 120,
+      "right": 80,
+      "bottom": 320,
+      "left": 80
+    }
+  },
+  "scene_rules": {
+    "allow_roles": [
+      "Product",
+      "Demo",
+      "Proof"
+    ],
+    "deny_roles": [
+      "Problem",
+      "Risk",
+      "Offer",
+      "CTA"
+    ],
+    "semantic_tags": [
+      "product_showcase",
+      "recommendation",
+      "selling_point"
+    ],
+    "max_simultaneous": 1
+  },
+  "integration": {
+    "catalog_lookup": "available",
+    "manual_overlay": "preview-alpha.mov",
+    "automatic_timeline_expansion": "not_implemented",
+    "native_editability": "unverified"
+  },
+  "sha256": {
+    "face.png": "4c7bef1b9f16a3cd71156f4cca359149486bee2de920eedfb367e6dc2c9cf106",
+    "hand-left.png": "8ad367fec6c1fe93274ef0f059d02f7e4663c21765796978618455b1282e7af2",
+    "hand-right.png": "52e85ce1e017b2577d3a0e01b94ea758d13f98e15ef3ef11319c3fd808a60603",
+    "sticker.png": "1560ad8db92c2f1d76cbf0da9ac81ffb308473c52d2ced5c3f052a4f4f722bbb",
+    "preview.mp4": "273f2c5db2eb114704089c193ab7f5a1822728c2984731726ca04c725a331723",
+    "preview-alpha.mov": "2a03dc07d1f9126387f6ed9b8bc7f62f68f2937fbe2c83be23d69bcbbb4dbfbd"
+  }
+}

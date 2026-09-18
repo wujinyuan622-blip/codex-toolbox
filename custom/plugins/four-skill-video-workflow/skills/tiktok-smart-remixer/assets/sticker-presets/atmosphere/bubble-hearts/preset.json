@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "preset_id": "atmosphere.bubble_hearts",
+  "display_name": "冒泡爱心",
+  "status": "approved",
+  "category": "atmosphere",
+  "approved_at": "2026-08-10",
+  "provenance": {
+    "kind": "user_reference_reconstruction",
+    "reference_name": "<PRIVATE_REFERENCE_NAME>",
+    "reference_range_us": {
+      "start_us": 0,
+      "end_us": 3000000
+    }
+  },
+  "canvas": {
+    "width": 320,
+    "height": 560,
+    "fps": 30,
+    "duration_us": 3000000
+  },
+  "assets": {
+    "static": "sticker.png",
+    "alpha_video": "preview-alpha.mov",
+    "review_video": "preview.mp4",
+    "layers": [
+      {
+        "id": "heart-red",
+        "file": "heart-red.png",
+        "x": 0,
+        "y": 0,
+        "width": 128,
+        "height": 128,
+        "z": 0
+      },
+      {
+        "id": "heart-pink",
+        "file": "heart-pink.png",
+        "x": 0,
+        "y": 0,
+        "width": 128,
+        "height": 128,
+        "z": 0
+      },
+      {
+        "id": "heart-light",
+        "file": "heart-light.png",
+        "x": 0,
+        "y": 0,
+        "width": 128,
+        "height": 128,
+        "z": 0
+      }
+    ]
+  },
+  "motion": {
+    "enter": {
+      "kind": "particle_fade_in",
+      "duration_us": 180000
+    },
+    "loop": {
+      "kind": "bubble_hearts_float",
+      "period_us": 1500000,
+      "particle_count": 9,
+      "travel_y_px": [
+        330,
+        380
+      ],
+      "drift_x_px": [
+        -28,
+        30
+      ],
+      "scale": [
+        0.72,
+        1.04
+      ],
+      "easing": "ease_out_cubic"
+    },
+    "exit": {
+      "kind": "particle_fade_out",
+      "duration_us": 360000
+    }
+  },
+  "duration_policy": {
+    "mode": "loopable",
+    "min_duration_us": 1500000,
+    "preferred_duration_us": 3000000,
+    "max_duration_us": 6000000,
+    "cycle_us": 1500000,
+    "anchor": "scene_start"
+  },
+  "placement": {
+    "anchor": "bottom_left",
+    "fallback_anchors": [
+      "left_center",
+      "bottom_right"
+    ],
+    "reference_canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "default_x": 28,
+    "default_y": 1240,
+    "safe_area": {
+      "top": 120,
+      "right": 80,
+      "bottom": 240,
+      "left": 28
+    }
+  },
+  "scene_rules": {
+    "allow_roles": [
+      "Hook",
+      "Product",
+      "Result",
+      "Proof"
+    ],
+    "deny_roles": [
+      "Problem",
+      "Risk",
+      "Offer",
+      "CTA"
+    ],
+    "semantic_tags": [
+      "opening_emotion",
+      "positive_sentiment",
+      "affinity"
+    ],
+    "max_simultaneous": 1
+  },
+  "integration": {
+    "catalog_lookup": "available",
+    "manual_overlay": "preview-alpha.mov",
+    "automatic_timeline_expansion": "not_implemented",
+    "native_editability": "unverified"
+  },
+  "sha256": {
+    "heart-red.png": "cf27deb4d4eb57cb43d47c6cbdff483cf6dd18bae119ab4fbf31274cd94765a3",
+    "heart-pink.png": "46d07ddcd07f435f3f7ac0e9b3f67b42e283473022944dcf465ad75185e6ec4f",
+    "heart-light.png": "54e64653d3d19fc749613393794930fc2b5106d2a44c9f29266ac16a499096f0",
+    "sticker.png": "6f54848108200d26f7e7e98bbc4fb70271a0271ff8a7ae7ad98d9deb6f9b9059",
+    "preview-alpha.mov": "831d95b4daba4fee2be338561ca0f5f1114d9e893de6d9363676b1d48d3f5b19",
+    "preview.mp4": "fdaf22780b004cc0af476d32940188344033d4f42d3eb966b49d2792bc1c4c3d"
+  }
+}

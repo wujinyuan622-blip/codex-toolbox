@@ -1,0 +1,2532 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-09-18",
+  "scope": "本机两个独立 Skill 根目录的 79 个 SKILL.md；不含插件附带 Skill",
+  "counts": {
+    "files": 79,
+    "system_files": 6,
+    "non_system_files": 73,
+    "codex_root_files": 37,
+    "agents_root_files": 42,
+    "unique_names": 78
+  },
+  "recipes": {
+    "S0": "系统内置，不迁移旧 .system",
+    "S1": "官方 skill-installer + 仓库/path/固定 ref，统一安装到所选 SkillRoot",
+    "S2": "本仓 custom/skills 脱敏快照，先检查目标不存在再复制"
+  },
+  "skills": [
+    {
+      "id": "codex-system-imagegen",
+      "name": "imagegen",
+      "directory": "imagegen",
+      "local_path": "~/.codex/skills/.system/imagegen/SKILL.md",
+      "category": "系统内置",
+      "purpose_zh": "生成或编辑图片、插画和产品视觉素材",
+      "local_version": null,
+      "source": {
+        "kind": "builtin",
+        "repository": null,
+        "path": null,
+        "ref": null,
+        "url": null,
+        "evidence": "Codex .system 内置目录；由安装或更新 Codex 提供，保持系统管理",
+        "upstream_check": "not_needed"
+      },
+      "install": {
+        "recipe": "S0",
+        "command_powershell": null,
+        "instructions_zh": "不单独安装。安装 / 更新 Windows Codex 后查看当前会话；不要复制旧 .system 目录。"
+      },
+      "dependencies": [
+        "当前会话可调用图片生成工具；按账户能力提供"
+      ],
+      "windows_status": "依赖 Windows 会话是否提供图片工具；未做 Windows 实测",
+      "verification": "确认图片工具可用；需要验证时生成一张测试图",
+      "duplicate_note": "",
+      "sha256": "681ddb4ad6d06a2acc78a3535b583f8d0c1ea800ecda3d56370d3310fd2cd4ba"
+    },
+    {
+      "id": "codex-system-openai-docs",
+      "name": "openai-docs",
+      "directory": "openai-docs",
+      "local_path": "~/.codex/skills/.system/openai-docs/SKILL.md",
+      "category": "系统内置",
+      "purpose_zh": "核对 Codex / OpenAI 产品与 API 官方资料",
+      "local_version": null,
+      "source": {
+        "kind": "builtin",
+        "repository": null,
+        "path": null,
+        "ref": null,
+        "url": null,
+        "evidence": "Codex .system 内置目录；由安装或更新 Codex 提供，保持系统管理",
+        "upstream_check": "not_needed"
+      },
+      "install": {
+        "recipe": "S0",
+        "command_powershell": null,
+        "instructions_zh": "不单独安装。安装 / 更新 Windows Codex 后查看当前会话；不要复制旧 .system 目录。"
+      },
+      "dependencies": [
+        "联网访问官方文档；手册辅助脚本需要 Node.js"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "查询一个 Codex 设置问题，返回可访问的官方来源链接",
+      "duplicate_note": "系统内置和独立版同名且内容不同；新机优先系统版，避免同时安装独立版。",
+      "sha256": "aa6829e21df2223167c85d2e49b6337a7345c84c1033f1ec10182c7882b36d45"
+    },
+    {
+      "id": "codex-system-plugin-creator",
+      "name": "plugin-creator",
+      "directory": "plugin-creator",
+      "local_path": "~/.codex/skills/.system/plugin-creator/SKILL.md",
+      "category": "系统内置",
+      "purpose_zh": "创建 Codex 插件与个人 Marketplace",
+      "local_version": null,
+      "source": {
+        "kind": "builtin",
+        "repository": null,
+        "path": null,
+        "ref": null,
+        "url": null,
+        "evidence": "Codex .system 内置目录；由安装或更新 Codex 提供，保持系统管理",
+        "upstream_check": "not_needed"
+      },
+      "install": {
+        "recipe": "S0",
+        "command_powershell": null,
+        "instructions_zh": "不单独安装。安装 / 更新 Windows Codex 后查看当前会话；不要复制旧 .system 目录。"
+      },
+      "dependencies": [
+        "当前版本 Codex 插件 CLI；按模板选择脚本运行时"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "在临时目录生成插件模板，检查 manifest，可不安装",
+      "duplicate_note": "",
+      "sha256": "71b95b8219644f95d633721e7f7cd3c469edfc8fe50f8415d400dfb2d74bc7b9"
+    },
+    {
+      "id": "codex-system-review-agent",
+      "name": "review-agent",
+      "directory": "review-agent",
+      "local_path": "~/.codex/skills/.system/review-agent/SKILL.md",
+      "category": "系统内置",
+      "purpose_zh": "只读代码缺陷审查",
+      "local_version": null,
+      "source": {
+        "kind": "builtin",
+        "repository": null,
+        "path": null,
+        "ref": null,
+        "url": null,
+        "evidence": "Codex .system 内置目录；由安装或更新 Codex 提供，保持系统管理",
+        "upstream_check": "not_needed"
+      },
+      "install": {
+        "recipe": "S0",
+        "command_powershell": null,
+        "instructions_zh": "不单独安装。安装 / 更新 Windows Codex 后查看当前会话；不要复制旧 .system 目录。"
+      },
+      "dependencies": [
+        "Git（审查差异时）；无额外必需服务"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "对一份小型 Git diff 做只读审查，结果可定位到文件行",
+      "duplicate_note": "磁盘中存在，但盘点会话的 Skills 列表未显式展示；按新机会话实际暴露判断。",
+      "sha256": "07079efd0dc76f05fade424e5dfb048dce1de2df7626e1a4f56292a4f3f92228"
+    },
+    {
+      "id": "codex-system-skill-creator",
+      "name": "skill-creator",
+      "directory": "skill-creator",
+      "local_path": "~/.codex/skills/.system/skill-creator/SKILL.md",
+      "category": "系统内置",
+      "purpose_zh": "创建或维护 Skill",
+      "local_version": null,
+      "source": {
+        "kind": "builtin",
+        "repository": null,
+        "path": null,
+        "ref": null,
+        "url": null,
+        "evidence": "Codex .system 内置目录；由安装或更新 Codex 提供，保持系统管理",
+        "upstream_check": "not_needed"
+      },
+      "install": {
+        "recipe": "S0",
+        "command_powershell": null,
+        "instructions_zh": "不单独安装。安装 / 更新 Windows Codex 后查看当前会话；不要复制旧 .system 目录。"
+      },
+      "dependencies": [
+        "Python（使用辅助校验脚本时）"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "创建临时 Skill 并运行其校验入口",
+      "duplicate_note": "",
+      "sha256": "6656e54755638e8efcf275a472b9672eaa8a9a1b9e59dc210e275b03b59e1e66"
+    },
+    {
+      "id": "codex-system-skill-installer",
+      "name": "skill-installer",
+      "directory": "skill-installer",
+      "local_path": "~/.codex/skills/.system/skill-installer/SKILL.md",
+      "category": "系统内置",
+      "purpose_zh": "从可信 GitHub 仓库按需安装 Skill",
+      "local_version": null,
+      "source": {
+        "kind": "builtin",
+        "repository": null,
+        "path": null,
+        "ref": null,
+        "url": null,
+        "evidence": "Codex .system 内置目录；由安装或更新 Codex 提供，保持系统管理",
+        "upstream_check": "not_needed"
+      },
+      "install": {
+        "recipe": "S0",
+        "command_powershell": null,
+        "instructions_zh": "不单独安装。安装 / 更新 Windows Codex 后查看当前会话；不要复制旧 .system 目录。"
+      },
+      "dependencies": [
+        "Python 3；Git（下载失败时回退）；私有源需 GitHub 授权"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "运行安装器 --help；试装一个所选 Skill 后确认新会话可见",
+      "duplicate_note": "",
+      "sha256": "d68b77e5bbb34dedab89d134da52855f140fc4b4299b80104f534e3b9e98f8ee"
+    },
+    {
+      "id": "codex-agent-browser",
+      "name": "agent-browser",
+      "directory": "agent-browser",
+      "local_path": "~/.codex/skills/agent-browser/SKILL.md",
+      "category": "业务与研究",
+      "purpose_zh": "浏览器导航、填表、截图与页面验收",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "vercel-labs/agent-browser",
+        "path": "skills/agent-browser",
+        "ref": "aff6125c023b810ea3f2e5deec5379e9a4270bdc",
+        "url": "https://github.com/vercel-labs/agent-browser/tree/aff6125c023b810ea3f2e5deec5379e9a4270bdc/skills/agent-browser",
+        "evidence": "任务记忆记录官方安装；2026-09-18 核对上游文件",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "3a7520e64de2dfaa516b6721c001e84e06e3c06a187b82af029ae721540ebfac",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo vercel-labs/agent-browser --path skills/agent-browser --ref aff6125c023b810ea3f2e5deec5379e9a4270bdc --name agent-browser --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Node.js / npm；agent-browser CLI；其管理的 Chromium"
+      ],
+      "windows_status": "需要 Windows 版 CLI / 浏览器重新安装；未做 Windows 实测",
+      "verification": "agent-browser --version；打开 example.com，读标题后关闭",
+      "duplicate_note": "",
+      "sha256": "243eeaa5e9a42bb12d94d6af29a51b2c956546a16b1862282db1e5bd27315f8a"
+    },
+    {
+      "id": "codex-batch-video-remix",
+      "name": "batch-video-remix",
+      "directory": "batch-video-remix",
+      "local_path": "~/.codex/skills/batch-video-remix/SKILL.md",
+      "category": "文档与视频",
+      "purpose_zh": "按音轨与开头素材批量生成竖屏商品视频",
+      "local_version": null,
+      "source": {
+        "kind": "local_snapshot",
+        "repository": null,
+        "path": "custom/skills/batch-video-remix",
+        "ref": null,
+        "url": null,
+        "evidence": "任务记忆确认本机创建；本仓保存脱敏快照",
+        "upstream_check": "not_applicable"
+      },
+      "install": {
+        "recipe": "S2",
+        "command_powershell": "$dest = Join-Path $SkillRoot \"batch-video-remix\"; $legacy = Join-Path $env:USERPROFILE \".codex/skills/batch-video-remix\"; if ((Test-Path -LiteralPath $dest) -or (Test-Path -LiteralPath $legacy)) { throw \"目标或旧路径已存在，请先比较，不覆盖\" }; Copy-Item -LiteralPath (Join-Path $ToolboxRoot \"custom/skills/batch-video-remix\") -Destination $dest -Recurse -ErrorAction Stop; if (-not (Test-Path -LiteralPath (Join-Path $dest \"SKILL.md\"))) { throw \"复制未通过 SKILL.md 检查\" }",
+        "instructions_zh": "使用本仓脱敏快照，先读 custom/README.md；目标或旧 .codex/skills 同名目录已存在时停止；复制报错即停并检查 SKILL.md。"
+      },
+      "dependencies": [
+        "Python 3；FFmpeg / FFprobe；素材与可写输出目录"
+      ],
+      "windows_status": "Python / FFmpeg 可移植；生成的 shell 启动片段需在 Windows 调整；未实测",
+      "verification": "运行随附 unittest；用少量素材产出 1 条视频并运行 verify",
+      "duplicate_note": "",
+      "sha256": "2a471accf6d49431f2fa5240c12ef402e58610c054ecaa42d0eeccb45ee54821"
+    },
+    {
+      "id": "codex-cloudflare-deploy",
+      "name": "cloudflare-deploy",
+      "directory": "cloudflare-deploy",
+      "local_path": "~/.codex/skills/cloudflare-deploy/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "部署 Cloudflare Workers / Pages 项目",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/cloudflare-deploy",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/cloudflare-deploy",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "d7632537cf19be17cf33d2c696b9d9c2ea3ee51026030e9b203d5b9255e75b15",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/cloudflare-deploy --ref 49f948faa9258a0c61caceaf225e179651397431 --name cloudflare-deploy --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Node.js / npm；Wrangler CLI；Cloudflare 重新登录或本机令牌"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "Wrangler 身份检查；只在另行要求部署时创建预览",
+      "duplicate_note": "",
+      "sha256": "d7632537cf19be17cf33d2c696b9d9c2ea3ee51026030e9b203d5b9255e75b15"
+    },
+    {
+      "id": "codex-cross-border-ecommerce",
+      "name": "cross-border-ecommerce",
+      "directory": "cross-border-ecommerce",
+      "local_path": "~/.codex/skills/cross-border-ecommerce/SKILL.md",
+      "category": "业务与研究",
+      "purpose_zh": "评估跨境电商市场、履约与进入策略",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "nexscope-ai/eCommerce-Skills",
+        "path": "cross-border-ecommerce",
+        "ref": "ee0fb29433d02ccc22e3e6cea9ab4586d49fd42e",
+        "url": "https://github.com/nexscope-ai/eCommerce-Skills/tree/ee0fb29433d02ccc22e3e6cea9ab4586d49fd42e/cross-border-ecommerce",
+        "evidence": "任务记忆记录来源；SKILL.md 链接同仓库",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "6fbc4da4bf3260624882888391d59c8a67dc616459772a31ca12dbabeded304e",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo nexscope-ai/eCommerce-Skills --path cross-border-ecommerce --ref ee0fb29433d02ccc22e3e6cea9ab4586d49fd42e --name cross-border-ecommerce --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "联网核对市场与税费资料；无内置必需 API Key"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "输出一个目标市场评估，当前税费与法规有新近来源",
+      "duplicate_note": "",
+      "sha256": "6fbc4da4bf3260624882888391d59c8a67dc616459772a31ca12dbabeded304e"
+    },
+    {
+      "id": "codex-define-goal",
+      "name": "define-goal",
+      "directory": "define-goal",
+      "local_path": "~/.codex/skills/define-goal/SKILL.md",
+      "category": "系统与工作流",
+      "purpose_zh": "把任务整理成明确目标和验收条件",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/define-goal",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/define-goal",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "708df89ff19cbae82a762efae036735d1914b5c7e44df1832e0b723f6cd9ee30",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/define-goal --ref 49f948faa9258a0c61caceaf225e179651397431 --name define-goal --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Codex goal 工具（如当前版本提供）；无第三方服务"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "将示例任务整理成明确目标、范围和验收条件",
+      "duplicate_note": "",
+      "sha256": "708df89ff19cbae82a762efae036735d1914b5c7e44df1832e0b723f6cd9ee30"
+    },
+    {
+      "id": "codex-deploy-proxy-network",
+      "name": "deploy-proxy-network",
+      "directory": "deploy-proxy-network",
+      "local_path": "~/.codex/skills/deploy-proxy-network/SKILL.md",
+      "category": "业务与研究",
+      "purpose_zh": "规划和交付电商代理网络",
+      "local_version": null,
+      "source": {
+        "kind": "local_snapshot",
+        "repository": null,
+        "path": "custom/skills/deploy-proxy-network",
+        "ref": null,
+        "url": null,
+        "evidence": "本机副本经脱敏归档；原始 Skill 来源或改写范围见 custom/README.md",
+        "upstream_check": "not_applicable"
+      },
+      "install": {
+        "recipe": "S2",
+        "command_powershell": "$dest = Join-Path $SkillRoot \"deploy-proxy-network\"; $legacy = Join-Path $env:USERPROFILE \".codex/skills/deploy-proxy-network\"; if ((Test-Path -LiteralPath $dest) -or (Test-Path -LiteralPath $legacy)) { throw \"目标或旧路径已存在，请先比较，不覆盖\" }; Copy-Item -LiteralPath (Join-Path $ToolboxRoot \"custom/skills/deploy-proxy-network\") -Destination $dest -Recurse -ErrorAction Stop; if (-not (Test-Path -LiteralPath (Join-Path $dest \"SKILL.md\"))) { throw \"复制未通过 SKILL.md 检查\" }",
+        "instructions_zh": "使用本仓脱敏快照，先读 custom/README.md；目标或旧 .codex/skills 同名目录已存在时停止；复制报错即停并检查 SKILL.md。"
+      },
+      "dependencies": [
+        "SSH 客户端；授权服务器；具体网络组件按方案选装"
+      ],
+      "windows_status": "客户端可迁移；服务器脚本仍在目标 Linux 执行；未做 Windows 实测",
+      "verification": "先生成脱敏方案；实际连接与出口检查在授权测试服务器上执行",
+      "duplicate_note": "",
+      "sha256": "cbdbf5bae6827a1bba0226b9dc79bf6e4cd7428d35d8fbd4709f82afaf6a0c62"
+    },
+    {
+      "id": "codex-figma-implement-design",
+      "name": "figma-implement-design",
+      "directory": "figma-implement-design",
+      "local_path": "~/.codex/skills/figma-implement-design/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "将 Figma 设计实现为前端代码",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/figma-implement-design",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-implement-design",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "63f3d12d444547bbf68c10a12982b1f42e0f6e26fc074324564a13184d4b15ad",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/figma-implement-design --ref 49f948faa9258a0c61caceaf225e179651397431 --name figma-implement-design --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Figma 插件 / MCP；Figma 账户和目标文件权限；项目运行时"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "读取一个有权限的设计节点并取到尺寸 / 组件信息",
+      "duplicate_note": "与 Figma 插件的设计转代码工作流重叠；选定一个主要入口。",
+      "sha256": "63f3d12d444547bbf68c10a12982b1f42e0f6e26fc074324564a13184d4b15ad"
+    },
+    {
+      "id": "codex-figma-use",
+      "name": "figma-use",
+      "directory": "figma-use",
+      "local_path": "~/.codex/skills/figma-use/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "通过 Figma 工具读取或修改设计文件",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/figma-use",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-use",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "afa9c4ae068a18b93e4914b2d224180ace113db7713dd66f4df397f16ba9c4b4",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/figma-use --ref 49f948faa9258a0c61caceaf225e179651397431 --name figma-use --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Figma 插件 / MCP；Figma 账户和目标文件权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "只读查询一个有权限文件的节点信息",
+      "duplicate_note": "与 Figma 插件的 figma-use 重叠；优先随插件版本使用。",
+      "sha256": "afa9c4ae068a18b93e4914b2d224180ace113db7713dd66f4df397f16ba9c4b4"
+    },
+    {
+      "id": "codex-find-skills",
+      "name": "find-skills",
+      "directory": "find-skills",
+      "local_path": "~/.codex/skills/find-skills/SKILL.md",
+      "category": "系统与工作流",
+      "purpose_zh": "搜索和挑选适用的 Skill",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "vercel-labs/skills",
+        "path": "skills/find-skills",
+        "ref": "7407f3893ad4dceab546ac002c3ef806e4000c73",
+        "url": "https://github.com/vercel-labs/skills/tree/7407f3893ad4dceab546ac002c3ef806e4000c73/skills/find-skills",
+        "evidence": "2026-09-18 核对上游同名 Skill；本机原安装记录缺失",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo vercel-labs/skills --path skills/find-skills --ref 7407f3893ad4dceab546ac002c3ef806e4000c73 --name find-skills --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Node.js / npx；联网查阅可信 Skill 来源"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "查找一个指定能力，返回源仓库和选装项而不批量安装",
+      "duplicate_note": "",
+      "sha256": "c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f"
+    },
+    {
+      "id": "codex-gh-address-comments",
+      "name": "gh-address-comments",
+      "directory": "gh-address-comments",
+      "local_path": "~/.codex/skills/gh-address-comments/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "读取并处理 GitHub PR 审查意见",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/gh-address-comments",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-address-comments",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "77389eefd3fb6584210668ca8e43f4b8de87e7722ddd953474bc9e24cdfaaedd",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/gh-address-comments --ref 49f948faa9258a0c61caceaf225e179651397431 --name gh-address-comments --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Git；GitHub CLI；新机 gh auth login；Python（附带脚本）"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "gh auth status；只读列出一个已有 PR 的审查意见",
+      "duplicate_note": "",
+      "sha256": "77389eefd3fb6584210668ca8e43f4b8de87e7722ddd953474bc9e24cdfaaedd"
+    },
+    {
+      "id": "codex-gh-fix-ci",
+      "name": "gh-fix-ci",
+      "directory": "gh-fix-ci",
+      "local_path": "~/.codex/skills/gh-fix-ci/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "定位 GitHub Actions 检查失败",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/gh-fix-ci",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-fix-ci",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "7b326b4a2f0f5f85122144628ec02077e48841e0e0e82efce88b3415bcfb7c26",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/gh-fix-ci --ref 49f948faa9258a0c61caceaf225e179651397431 --name gh-fix-ci --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Git；GitHub CLI；仓库读取权限；Python（附带脚本）"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "gh auth status；只读查询一次指定 PR 的检查结果",
+      "duplicate_note": "",
+      "sha256": "7b326b4a2f0f5f85122144628ec02077e48841e0e0e82efce88b3415bcfb7c26"
+    },
+    {
+      "id": "codex-humanizer",
+      "name": "humanizer",
+      "directory": "humanizer",
+      "local_path": "~/.codex/skills/humanizer/SKILL.md",
+      "category": "文档与视频",
+      "purpose_zh": "改写文案，减少模板化与机械表达",
+      "local_version": "2.8.2",
+      "source": {
+        "kind": "public_repository",
+        "repository": "blader/humanizer",
+        "path": ".",
+        "ref": "9862685f575c65a8247f90369951df1b3416e3d6",
+        "url": "https://github.com/blader/humanizer/tree/9862685f575c65a8247f90369951df1b3416e3d6",
+        "evidence": "本机 README 明确给出该仓库安装指令",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "e8269e236bed06ed0fe4824c274112e54950b0cb46b0bafe5e1576ef7c9f93d5",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo blader/humanizer --path . --ref 9862685f575c65a8247f90369951df1b3416e3d6 --name humanizer --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "无额外必需 CLI / 服务"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "改写一段测试文案，保留原有事实",
+      "duplicate_note": "",
+      "sha256": "243aecdafecb5e11c2d45e2e088b7876e3f6eee34aa50c53f624d8468039afa8"
+    },
+    {
+      "id": "codex-jupyter-notebook",
+      "name": "jupyter-notebook",
+      "directory": "jupyter-notebook",
+      "local_path": "~/.codex/skills/jupyter-notebook/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "创建和维护 Jupyter 笔记本",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/jupyter-notebook",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/jupyter-notebook",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "62f102e8554b25716dccef0ffab4572d4e3eaf05ccc76562d33a065bc9c521fb",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/jupyter-notebook --ref 49f948faa9258a0c61caceaf225e179651397431 --name jupyter-notebook --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Python；Jupyter（实际运行 notebook 时）"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "生成临时 notebook，能在 Jupyter 中打开并执行一个单元格",
+      "duplicate_note": "",
+      "sha256": "62f102e8554b25716dccef0ffab4572d4e3eaf05ccc76562d33a065bc9c521fb"
+    },
+    {
+      "id": "codex-karpathy-guidelines",
+      "name": "karpathy-guidelines",
+      "directory": "karpathy-guidelines",
+      "local_path": "~/.codex/skills/karpathy-guidelines/SKILL.md",
+      "category": "系统与工作流",
+      "purpose_zh": "控制代码改动范围并落实验证",
+      "local_version": null,
+      "source": {
+        "kind": "local_snapshot",
+        "repository": null,
+        "path": "custom/skills/karpathy-guidelines",
+        "ref": null,
+        "url": null,
+        "evidence": "本机 Codex 适配版本脱敏归档；归属 Forrest Chang + Andrej，保留原说明，详见 custom/README.md",
+        "upstream_check": "not_applicable"
+      },
+      "install": {
+        "recipe": "S2",
+        "command_powershell": "$dest = Join-Path $SkillRoot \"karpathy-guidelines\"; $legacy = Join-Path $env:USERPROFILE \".codex/skills/karpathy-guidelines\"; if ((Test-Path -LiteralPath $dest) -or (Test-Path -LiteralPath $legacy)) { throw \"目标或旧路径已存在，请先比较，不覆盖\" }; Copy-Item -LiteralPath (Join-Path $ToolboxRoot \"custom/skills/karpathy-guidelines\") -Destination $dest -Recurse -ErrorAction Stop; if (-not (Test-Path -LiteralPath (Join-Path $dest \"SKILL.md\"))) { throw \"复制未通过 SKILL.md 检查\" }",
+        "instructions_zh": "使用本仓脱敏快照，先读 custom/README.md；目标或旧 .codex/skills 同名目录已存在时停止；复制报错即停并检查 SKILL.md。"
+      },
+      "dependencies": [
+        "无额外必需 CLI / 服务"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "审查一个小改动，列出必要修改和可运行验证",
+      "duplicate_note": "",
+      "sha256": "33f74eb5c5b5bd2a8d2b82729366dbcd75153627ece55f2388d6bd49e2e80e07"
+    },
+    {
+      "id": "codex-linear",
+      "name": "linear",
+      "directory": "linear",
+      "local_path": "~/.codex/skills/linear/SKILL.md",
+      "category": "业务与研究",
+      "purpose_zh": "管理 Linear 事项与项目",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/linear",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/linear",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "ce0f39c95b6c9190f8ea33614393cdb556b2684dd8388ded394e9cb915f42601",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/linear --ref 49f948faa9258a0c61caceaf225e179651397431 --name linear --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Linear MCP / App；新机确认账户授权和项目权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "只读列出一个已授权项目或指定 issue",
+      "duplicate_note": "",
+      "sha256": "ce0f39c95b6c9190f8ea33614393cdb556b2684dd8388ded394e9cb915f42601"
+    },
+    {
+      "id": "codex-mediacrawler",
+      "name": "mediacrawler",
+      "directory": "mediacrawler",
+      "local_path": "~/.codex/skills/mediacrawler/SKILL.md",
+      "category": "业务与研究",
+      "purpose_zh": "使用 MediaCrawler 获取公开平台内容",
+      "local_version": null,
+      "source": {
+        "kind": "local_snapshot",
+        "repository": null,
+        "path": "custom/skills/mediacrawler",
+        "ref": null,
+        "url": null,
+        "evidence": "本机副本经脱敏归档；原始 Skill 来源或改写范围见 custom/README.md",
+        "upstream_check": "not_applicable"
+      },
+      "install": {
+        "recipe": "S2",
+        "command_powershell": "$dest = Join-Path $SkillRoot \"mediacrawler\"; $legacy = Join-Path $env:USERPROFILE \".codex/skills/mediacrawler\"; if ((Test-Path -LiteralPath $dest) -or (Test-Path -LiteralPath $legacy)) { throw \"目标或旧路径已存在，请先比较，不覆盖\" }; Copy-Item -LiteralPath (Join-Path $ToolboxRoot \"custom/skills/mediacrawler\") -Destination $dest -Recurse -ErrorAction Stop; if (-not (Test-Path -LiteralPath (Join-Path $dest \"SKILL.md\"))) { throw \"复制未通过 SKILL.md 检查\" }",
+        "instructions_zh": "使用本仓脱敏快照，先读 custom/README.md；目标或旧 .codex/skills 同名目录已存在时停止；复制报错即停并检查 SKILL.md。"
+      },
+      "dependencies": [
+        "MediaCrawler 源码与其依赖；uv / Python；浏览器；平台登录按需配置"
+      ],
+      "windows_status": "重新创建 Windows Python / 浏览器环境；不复制 Mac venv 或登录态；未实测",
+      "verification": "先运行所装版本的 --help；在允许的测试内容上做最小抓取",
+      "duplicate_note": "",
+      "sha256": "b8fed211ce813e413580c1421dce7b23799dca2c1dd9aea561ab402c76dac991"
+    },
+    {
+      "id": "codex-netlify-deploy",
+      "name": "netlify-deploy",
+      "directory": "netlify-deploy",
+      "local_path": "~/.codex/skills/netlify-deploy/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "部署和检查 Netlify 网站",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/netlify-deploy",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/netlify-deploy",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "bb2c29bf599a043cade932f60cc64f632ca100e8767ccdfa2ba1a42c8d43958f",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/netlify-deploy --ref 49f948faa9258a0c61caceaf225e179651397431 --name netlify-deploy --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Node.js / npm；Netlify CLI；Netlify 重新授权"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "netlify status；只在要求时执行预览部署",
+      "duplicate_note": "",
+      "sha256": "bb2c29bf599a043cade932f60cc64f632ca100e8767ccdfa2ba1a42c8d43958f"
+    },
+    {
+      "id": "codex-notion-research-documentation",
+      "name": "notion-research-documentation",
+      "directory": "notion-research-documentation",
+      "local_path": "~/.codex/skills/notion-research-documentation/SKILL.md",
+      "category": "业务与研究",
+      "purpose_zh": "检索 Notion 内容并生成带来源文档",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/notion-research-documentation",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/notion-research-documentation",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "e88a46da978cf6f088a788fa92ee736df699a355a72f41f14bdc258bf3ef57e7",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/notion-research-documentation --ref 49f948faa9258a0c61caceaf225e179651397431 --name notion-research-documentation --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Notion MCP / App；目标 workspace 和页面权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "只读检索一篇可访问页面并返回引用链接",
+      "duplicate_note": "",
+      "sha256": "e88a46da978cf6f088a788fa92ee736df699a355a72f41f14bdc258bf3ef57e7"
+    },
+    {
+      "id": "codex-openai-docs",
+      "name": "openai-docs",
+      "directory": "openai-docs",
+      "local_path": "~/.codex/skills/openai-docs/SKILL.md",
+      "category": "系统与工作流",
+      "purpose_zh": "核对 Codex / OpenAI 产品与 API 官方资料",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/openai-docs",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/openai-docs",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "057d24b4f36dab38299857777e4c0ca5bcce65d8cf89d917c174c1a0ae23d9f8",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/openai-docs --ref 49f948faa9258a0c61caceaf225e179651397431 --name openai-docs --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "联网访问官方文档；手册辅助脚本需要 Node.js"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "查询一个 Codex 设置问题，返回可访问的官方来源链接",
+      "duplicate_note": "系统内置和独立版同名且内容不同；新机优先系统版，避免同时安装独立版。",
+      "sha256": "057d24b4f36dab38299857777e4c0ca5bcce65d8cf89d917c174c1a0ae23d9f8"
+    },
+    {
+      "id": "codex-pdf",
+      "name": "pdf",
+      "directory": "pdf",
+      "local_path": "~/.codex/skills/pdf/SKILL.md",
+      "category": "文档与视频",
+      "purpose_zh": "读取、生成并检查 PDF 版式",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/pdf",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/pdf",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "d108cf2b36355ab37eb5962933f4d09785ec002f3105c506129320209306b9d2",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/pdf --ref 49f948faa9258a0c61caceaf225e179651397431 --name pdf --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Python；reportlab / pdfplumber / pypdf；Poppler（渲染）"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "生成一页测试 PDF 并渲染预览，检查字体和分页",
+      "duplicate_note": "与 PDF 官方插件用途重叠；通常先选插件，独立版供自管 Python 工具链时选择。",
+      "sha256": "d108cf2b36355ab37eb5962933f4d09785ec002f3105c506129320209306b9d2"
+    },
+    {
+      "id": "codex-playwright",
+      "name": "playwright",
+      "directory": "playwright",
+      "local_path": "~/.codex/skills/playwright/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "用 Playwright 自动化浏览器流程",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/playwright",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "0ffaabcc8e0990627c4725f18bf1c7955534a796c1c199e872909de2013ce6a8",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/playwright --ref 49f948faa9258a0c61caceaf225e179651397431 --name playwright --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Node.js / npm；Playwright CLI；浏览器二进制；附带 .sh 包装器另需 Bash"
+      ],
+      "windows_status": "CLI 可重新安装；.sh 包装器用 Git Bash / WSL 或改用原生命令；未实测",
+      "verification": "运行 CLI --help；打开 example.com 并读取标题",
+      "duplicate_note": "",
+      "sha256": "0ffaabcc8e0990627c4725f18bf1c7955534a796c1c199e872909de2013ce6a8"
+    },
+    {
+      "id": "codex-remotion-video-skill",
+      "name": "remotion-video",
+      "directory": "remotion-video-skill",
+      "local_path": "~/.codex/skills/remotion-video-skill/SKILL.md",
+      "category": "文档与视频",
+      "purpose_zh": "用 React / Remotion 编程制作视频",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "wshuyi/remotion-video-skill",
+        "path": ".",
+        "ref": "d16ebd9ca330d636cf82bfd33d48ae12df74fadd",
+        "url": "https://github.com/wshuyi/remotion-video-skill/tree/d16ebd9ca330d636cf82bfd33d48ae12df74fadd",
+        "evidence": "本机 README_CN.md 明确给出该仓库安装指令",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "4cb28d17ab81efdfe4effc991bc291393b36414253558d1c2420a7ec272600d2",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo wshuyi/remotion-video-skill --path . --ref d16ebd9ca330d636cf82bfd33d48ae12df74fadd --name remotion-video-skill --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Node.js；Remotion / React 项目；FFmpeg；所选配音服务或 Python 包"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "渲染 3 秒测试视频，确认帧数、画面和音频",
+      "duplicate_note": "",
+      "sha256": "4cb28d17ab81efdfe4effc991bc291393b36414253558d1c2420a7ec272600d2"
+    },
+    {
+      "id": "codex-screenshot",
+      "name": "screenshot",
+      "directory": "screenshot",
+      "local_path": "~/.codex/skills/screenshot/SKILL.md",
+      "category": "文档与视频",
+      "purpose_zh": "截取桌面、窗口或局部画面",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/screenshot",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/screenshot",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "081935a6a163277537d46365f49d6b4a3cb40b4748347e7e88759c5927fa8cf5",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/screenshot --ref 49f948faa9258a0c61caceaf225e179651397431 --name screenshot --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Windows PowerShell 截图脚本；桌面会话及系统截图权限"
+      ],
+      "windows_status": "本机包含 take_screenshot.ps1；需 Windows 桌面实测",
+      "verification": "调用附带 take_screenshot.ps1，确认截图文件可打开",
+      "duplicate_note": "",
+      "sha256": "081935a6a163277537d46365f49d6b4a3cb40b4748347e7e88759c5927fa8cf5"
+    },
+    {
+      "id": "codex-security-best-practices",
+      "name": "security-best-practices",
+      "directory": "security-best-practices",
+      "local_path": "~/.codex/skills/security-best-practices/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "检查 Python / JS / TS / Go 安全实践",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/security-best-practices",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "7b3dae1ffc5434d890f3c65c8f552af52d0307fab3b35dec13013c9ca3844c4f",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/security-best-practices --ref 49f948faa9258a0c61caceaf225e179651397431 --name security-best-practices --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "目标代码库；无额外必需服务"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "审查一段测试代码，给出与语言匹配的可定位发现",
+      "duplicate_note": "",
+      "sha256": "7b3dae1ffc5434d890f3c65c8f552af52d0307fab3b35dec13013c9ca3844c4f"
+    },
+    {
+      "id": "codex-security-threat-model",
+      "name": "security-threat-model",
+      "directory": "security-threat-model",
+      "local_path": "~/.codex/skills/security-threat-model/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "梳理代码库资产、信任边界与威胁",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/security-threat-model",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-threat-model",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "1283c0dd62a8104d9edda4583569b5d8510b4ddaa45120687c999250fd96bad2",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/security-threat-model --ref 49f948faa9258a0c61caceaf225e179651397431 --name security-threat-model --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "目标代码库与部署上下文；无额外必需服务"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "为一个小模块输出资产、边界、攻击路径和对应证据",
+      "duplicate_note": "",
+      "sha256": "1283c0dd62a8104d9edda4583569b5d8510b4ddaa45120687c999250fd96bad2"
+    },
+    {
+      "id": "codex-sentry",
+      "name": "sentry",
+      "directory": "sentry",
+      "local_path": "~/.codex/skills/sentry/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "只读查询 Sentry 错误与事件",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/sentry",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/sentry",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "508c6f5c100586c81a34397d30f00f4b8771b66d698a7ac1836998df925dd007",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/sentry --ref 49f948faa9258a0c61caceaf225e179651397431 --name sentry --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Sentry CLI；Sentry 本机登录 / 令牌和项目读取权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "运行 CLI --help 和身份检查；只读查询一个授权项目",
+      "duplicate_note": "",
+      "sha256": "508c6f5c100586c81a34397d30f00f4b8771b66d698a7ac1836998df925dd007"
+    },
+    {
+      "id": "codex-seo-audit",
+      "name": "seo-audit",
+      "directory": "seo-audit",
+      "local_path": "~/.codex/skills/seo-audit/SKILL.md",
+      "category": "业务与研究",
+      "purpose_zh": "审查网站技术与内容 SEO",
+      "local_version": "2.0.1",
+      "source": {
+        "kind": "public_repository",
+        "repository": "coreyhaines31/marketingskills",
+        "path": "skills/seo-audit",
+        "ref": "5b2c0007766c6a1cf1d53fd8fc73e979e0821022",
+        "url": "https://github.com/coreyhaines31/marketingskills/tree/5b2c0007766c6a1cf1d53fd8fc73e979e0821022/skills/seo-audit",
+        "evidence": "任务记忆记录来源；本机 frontmatter 版本 2.0.1",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "9420a6c1ffcf7212766bcb618c28766ecb084631bed8045f3115d42b1230d368",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo coreyhaines31/marketingskills --path skills/seo-audit --ref 5b2c0007766c6a1cf1d53fd8fc73e979e0821022 --name seo-audit --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "网页读取或浏览器；网站地址；需要时再授权分析平台"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "读取目标测试页面并列出可复核的 SEO 发现",
+      "duplicate_note": "",
+      "sha256": "9420a6c1ffcf7212766bcb618c28766ecb084631bed8045f3115d42b1230d368"
+    },
+    {
+      "id": "codex-speech",
+      "name": "speech",
+      "directory": "speech",
+      "local_path": "~/.codex/skills/speech/SKILL.md",
+      "category": "文档与视频",
+      "purpose_zh": "调用 OpenAI 语音 API 生成配音",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/speech",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/speech",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "d6120efc03ea0e80204f687801cfaec8efc4519a3430b68e13e4ebd8e1c69b52",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/speech --ref 49f948faa9258a0c61caceaf225e179651397431 --name speech --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Python；openai Python 包；本机 OPENAI_API_KEY；API 账户配额"
+      ],
+      "windows_status": "Python 工作流可迁移；需重新配置 API 授权；未做 Windows 实测",
+      "verification": "先运行附带 CLI --help；需要真实验收时合成短句并试听",
+      "duplicate_note": "",
+      "sha256": "d6120efc03ea0e80204f687801cfaec8efc4519a3430b68e13e4ebd8e1c69b52"
+    },
+    {
+      "id": "codex-transcribe",
+      "name": "transcribe",
+      "directory": "transcribe",
+      "local_path": "~/.codex/skills/transcribe/SKILL.md",
+      "category": "文档与视频",
+      "purpose_zh": "音视频转写与说话人区分",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/transcribe",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/transcribe",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "f530021da9f377362ee4214e0bc689cbb5404640d2eb88ee272d51d61f530a09",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/transcribe --ref 49f948faa9258a0c61caceaf225e179651397431 --name transcribe --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Python；openai Python 包；本机 OPENAI_API_KEY；API 账户配额"
+      ],
+      "windows_status": "Python 工作流可迁移；需重新配置 API 授权；未做 Windows 实测",
+      "verification": "先运行附带 CLI --help；需要真实验收时转写一小段测试音频",
+      "duplicate_note": "",
+      "sha256": "f530021da9f377362ee4214e0bc689cbb5404640d2eb88ee272d51d61f530a09"
+    },
+    {
+      "id": "codex-vercel-deploy",
+      "name": "vercel-deploy",
+      "directory": "vercel-deploy",
+      "local_path": "~/.codex/skills/vercel-deploy/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "创建 Vercel 网站部署",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/vercel-deploy",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/vercel-deploy",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "f4a6cbfbb378a320fae179a79f727a881d19677e9b3db96ed49d2dc02a74fa46",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/vercel-deploy --ref 49f948faa9258a0c61caceaf225e179651397431 --name vercel-deploy --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Node.js / npm；Vercel CLI；账户授权；备用 deploy.sh 需要 Bash"
+      ],
+      "windows_status": "优先 Windows CLI；备用 .sh 脚本需 Git Bash / WSL；未实测",
+      "verification": "vercel whoami；只在要求时创建预览部署",
+      "duplicate_note": "",
+      "sha256": "f4a6cbfbb378a320fae179a79f727a881d19677e9b3db96ed49d2dc02a74fa46"
+    },
+    {
+      "id": "codex-yeet",
+      "name": "yeet",
+      "directory": "yeet",
+      "local_path": "~/.codex/skills/yeet/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "按用户指令提交、推送并创建 GitHub PR",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "openai/skills",
+        "path": "skills/.curated/yeet",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/yeet",
+        "evidence": "2026-09-18 GitHub 官方 curated 目录确认同名安装源；本机原安装记录缺失，是否同版另见哈希比对",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "4829d4909081e1abf91507fb581e6f566ce7064001892414f32191895b08a595",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo openai/skills --path skills/.curated/yeet --ref 49f948faa9258a0c61caceaf225e179651397431 --name yeet --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Git；GitHub CLI；仓库写入权限；用户明确提交 / 推送授权"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "gh auth status；git status；仅做只读准备检查，不用真实推送验收",
+      "duplicate_note": "",
+      "sha256": "4829d4909081e1abf91507fb581e6f566ce7064001892414f32191895b08a595"
+    },
+    {
+      "id": "agents-ad-creative",
+      "name": "ad-creative",
+      "directory": "ad-creative",
+      "local_path": "~/.agents/skills/ad-creative/SKILL.md",
+      "category": "业务与研究",
+      "purpose_zh": "生成和迭代广告创意文案",
+      "local_version": "2.8.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "coreyhaines31/marketingskills",
+        "path": "skills/ad-creative",
+        "ref": "5b2c0007766c6a1cf1d53fd8fc73e979e0821022",
+        "url": "https://github.com/coreyhaines31/marketingskills/tree/5b2c0007766c6a1cf1d53fd8fc73e979e0821022/skills/ad-creative",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-07-29",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "e5b0cd0bc6bf55ab2abd02ca399fa996b67324cbda0dd1a719689e9322ba6808",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo coreyhaines31/marketingskills --path skills/ad-creative --ref 5b2c0007766c6a1cf1d53fd8fc73e979e0821022 --name ad-creative --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "无额外必需 CLI；实时研究或实际项目运行时按任务需要提供"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "用虚构产品生成 3 条广告，不自动发布",
+      "duplicate_note": "",
+      "sha256": "e874d7bde2f55a5f0687c938ea9d3c1f210a73ff948d58ba3ee0e08631587702"
+    },
+    {
+      "id": "agents-agent-reach",
+      "name": "agent-reach",
+      "directory": "agent-reach",
+      "local_path": "~/.agents/skills/agent-reach/SKILL.md",
+      "category": "业务与研究",
+      "purpose_zh": "选择并探活互联网搜索与平台读取后端",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "Panniantong/Agent-Reach",
+        "path": "agent_reach/skill",
+        "ref": "a19a171fa980a0785849596492e0af4db800c82f",
+        "url": "https://github.com/Panniantong/Agent-Reach/tree/a19a171fa980a0785849596492e0af4db800c82f/agent_reach/skill",
+        "evidence": "本机 SKILL.md 指向该仓库；当前项目自带 Skill",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "eff66a9ddd717aa9d6e93d918191ee904f50f8aec5958517fb094e5e1726d665",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo Panniantong/Agent-Reach --path agent_reach/skill --ref a19a171fa980a0785849596492e0af4db800c82f --name agent-reach --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Python；Agent Reach CLI；各渠道 CLI / MCP 和授权按需安装"
+      ],
+      "windows_status": "各渠道平台支持不同；以 Windows doctor 和实际读操作为准，未实测",
+      "verification": "agent-reach doctor；再对准备使用的单一渠道做最小读操作",
+      "duplicate_note": "",
+      "sha256": "e6b1cfd553132933feed966acbd9e2f8f65d17f9fcbeeaf452dc5d7ef7d77c39"
+    },
+    {
+      "id": "agents-backtesting-frameworks",
+      "name": "backtesting-frameworks",
+      "directory": "backtesting-frameworks",
+      "local_path": "~/.agents/skills/backtesting-frameworks/SKILL.md",
+      "category": "业务与研究",
+      "purpose_zh": "设计避免前视偏差的交易回测",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "wshobson/agents",
+        "path": "plugins/quantitative-trading/skills/backtesting-frameworks",
+        "ref": "4236bb91f8395b0435f1d8b8baf9e8e4c69a8620",
+        "url": "https://github.com/wshobson/agents/tree/4236bb91f8395b0435f1d8b8baf9e8e4c69a8620/plugins/quantitative-trading/skills/backtesting-frameworks",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-07-29",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "42342d1dc30596384fb31de81364dbc17c1084610b89b8ab945e26729a57d0bf",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo wshobson/agents --path plugins/quantitative-trading/skills/backtesting-frameworks --ref 4236bb91f8395b0435f1d8b8baf9e8e4c69a8620 --name backtesting-frameworks --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Python；数据源与项目所选科学计算依赖"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "用小型固定数据运行一次回测，检查时间切分与前视偏差",
+      "duplicate_note": "",
+      "sha256": "42342d1dc30596384fb31de81364dbc17c1084610b89b8ab945e26729a57d0bf"
+    },
+    {
+      "id": "agents-codebase-design",
+      "name": "codebase-design",
+      "directory": "codebase-design",
+      "local_path": "~/.agents/skills/codebase-design/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "分析模块边界和代码架构",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "mattpocock/skills",
+        "path": "skills/engineering/codebase-design",
+        "ref": "74ca5fe077456a0b3b2f5310cf9430999fd0b5fd",
+        "url": "https://github.com/mattpocock/skills/tree/74ca5fe077456a0b3b2f5310cf9430999fd0b5fd/skills/engineering/codebase-design",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-07-29",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo mattpocock/skills --path skills/engineering/codebase-design --ref 74ca5fe077456a0b3b2f5310cf9430999fd0b5fd --name codebase-design --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "无额外必需 CLI；实时研究或实际项目运行时按任务需要提供"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "对一个小模块识别边界和依赖",
+      "duplicate_note": "",
+      "sha256": "a8d50abac5a4018f60e1d911d4b6f4e36454ca14d6c390c0695a578c7de65dad"
+    },
+    {
+      "id": "agents-domain-modeling",
+      "name": "domain-modeling",
+      "directory": "domain-modeling",
+      "local_path": "~/.agents/skills/domain-modeling/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "梳理业务概念和领域模型",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "mattpocock/skills",
+        "path": "skills/engineering/domain-modeling",
+        "ref": "74ca5fe077456a0b3b2f5310cf9430999fd0b5fd",
+        "url": "https://github.com/mattpocock/skills/tree/74ca5fe077456a0b3b2f5310cf9430999fd0b5fd/skills/engineering/domain-modeling",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-07-29",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "327a2b50620e2fd70abc6893cd6965e76b20f8d0adb0dc2c8d5eb3845efb643e",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo mattpocock/skills --path skills/engineering/domain-modeling --ref 74ca5fe077456a0b3b2f5310cf9430999fd0b5fd --name domain-modeling --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "无额外必需 CLI；实时研究或实际项目运行时按任务需要提供"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "对一个示例业务形成术语和实体关系",
+      "duplicate_note": "",
+      "sha256": "152e2c97239affb12a60c5f4a7e74ab546a49ae169688c81f4e2ccc42dafa579"
+    },
+    {
+      "id": "agents-frontend-design",
+      "name": "frontend-design",
+      "directory": "frontend-design",
+      "local_path": "~/.agents/skills/frontend-design/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "设计并实现有明确视觉风格的页面",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "anthropics/skills",
+        "path": "skills/frontend-design",
+        "ref": "34040c9c568585f6929bedeaad110ad08f079624",
+        "url": "https://github.com/anthropics/skills/tree/34040c9c568585f6929bedeaad110ad08f079624/skills/frontend-design",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-07-29",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo anthropics/skills --path skills/frontend-design --ref 34040c9c568585f6929bedeaad110ad08f079624 --name frontend-design --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "无额外必需 CLI；实时研究或实际项目运行时按任务需要提供"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "渲染一个测试页面并检查键盘和窄屏",
+      "duplicate_note": "",
+      "sha256": "1608ea77fbb6fc30d13a97d12cfa8ebf31358d40f0dd97beed24829d6b3f45dd"
+    },
+    {
+      "id": "agents-grilling",
+      "name": "grilling",
+      "directory": "grilling",
+      "local_path": "~/.agents/skills/grilling/SKILL.md",
+      "category": "系统与工作流",
+      "purpose_zh": "逐层检验计划与关键假设",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "mattpocock/skills",
+        "path": "skills/productivity/grilling",
+        "ref": "74ca5fe077456a0b3b2f5310cf9430999fd0b5fd",
+        "url": "https://github.com/mattpocock/skills/tree/74ca5fe077456a0b3b2f5310cf9430999fd0b5fd/skills/productivity/grilling",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-07-29",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "10ff989e7498b23b5acb49d5048f11dcd906757d2f79c5cdf8a00001381296f2",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo mattpocock/skills --path skills/productivity/grilling --ref 74ca5fe077456a0b3b2f5310cf9430999fd0b5fd --name grilling --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "无额外必需 CLI；实时研究或实际项目运行时按任务需要提供"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "对示例方案找出待验证假设",
+      "duplicate_note": "",
+      "sha256": "44331dda57f461db4fec3f2efb6ddabe7aaaa0a57ae0f88a883bc61aed8a0587"
+    },
+    {
+      "id": "agents-improve-codebase-architecture",
+      "name": "improve-codebase-architecture",
+      "directory": "improve-codebase-architecture",
+      "local_path": "~/.agents/skills/improve-codebase-architecture/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "评估并改进代码库架构",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "mattpocock/skills",
+        "path": "skills/engineering/improve-codebase-architecture",
+        "ref": "74ca5fe077456a0b3b2f5310cf9430999fd0b5fd",
+        "url": "https://github.com/mattpocock/skills/tree/74ca5fe077456a0b3b2f5310cf9430999fd0b5fd/skills/engineering/improve-codebase-architecture",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-07-29",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "d1ac25511a936ff4250a48dbcefda363837d6bb9321b3cba73df99fa37270a75",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo mattpocock/skills --path skills/engineering/improve-codebase-architecture --ref 74ca5fe077456a0b3b2f5310cf9430999fd0b5fd --name improve-codebase-architecture --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "无额外必需 CLI；实时研究或实际项目运行时按任务需要提供"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "只读检查一个模块，给出最小改进点",
+      "duplicate_note": "磁盘中存在，但盘点会话的 Skills 列表未显式展示；按新机会话实际暴露判断。",
+      "sha256": "4b4cb798c3863d5b6f5c0b4604af1ecb5beb6df82553c972898a91ba38bcf289"
+    },
+    {
+      "id": "agents-influencer-marketing",
+      "name": "influencer-marketing",
+      "directory": "influencer-marketing",
+      "local_path": "~/.agents/skills/influencer-marketing/SKILL.md",
+      "category": "业务与研究",
+      "purpose_zh": "设计达人合作与效果评估流程",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "coreyhaines31/marketingskills",
+        "path": "skills/influencer-marketing",
+        "ref": "5b2c0007766c6a1cf1d53fd8fc73e979e0821022",
+        "url": "https://github.com/coreyhaines31/marketingskills/tree/5b2c0007766c6a1cf1d53fd8fc73e979e0821022/skills/influencer-marketing",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-07-29",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "45d0d36d8c418f16fa25b59c9b392c9cb9b850f764357023b2d7b4f4cd08adc1",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo coreyhaines31/marketingskills --path skills/influencer-marketing --ref 5b2c0007766c6a1cf1d53fd8fc73e979e0821022 --name influencer-marketing --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "无额外必需 CLI；实时研究或实际项目运行时按任务需要提供"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "用虚构产品给出达人筛选条件和合作验收方式",
+      "duplicate_note": "",
+      "sha256": "18820787500ad23177d753ce9c9db3954644a31b9afd7e751cafba04eadd3255"
+    },
+    {
+      "id": "agents-lark-approval",
+      "name": "lark-approval",
+      "directory": "lark-approval",
+      "local_path": "~/.agents/skills/lark-approval/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "查询和处理本人飞书审批",
+      "local_version": "1.1.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-approval",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-approval",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "2ac464c970291bf38e9a5ce7e2fb013c13abaf03d736ad75f64dd93a635aa5f7",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-approval --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-approval --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "9e36ab914f1bba22564562c4fbae8094052181677dd345cd11b653a075521cb3"
+    },
+    {
+      "id": "agents-lark-apps",
+      "name": "lark-apps",
+      "directory": "lark-apps",
+      "local_path": "~/.agents/skills/lark-apps/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "创建和托管妙搭应用",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-apps",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-apps",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "7df9e70e9a4e763786b31bda95e080ce4ec27ce7adbf47094e6608330bab66c6",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-apps --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-apps --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限",
+        "所选应用的 Node.js / 其他运行时"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "426e004fc8c7eba77dda59554e7397d2b3a6bb2eee6424a9776b103171cd6b7d"
+    },
+    {
+      "id": "agents-lark-attendance",
+      "name": "lark-attendance",
+      "directory": "lark-attendance",
+      "local_path": "~/.agents/skills/lark-attendance/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "查询本人考勤记录",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-attendance",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-attendance",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "a0ea5f3fa176496dda31d912f7e55ad7cfed5243b30567d16e7f9dc96eebbe8b",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-attendance --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-attendance --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "a0ea5f3fa176496dda31d912f7e55ad7cfed5243b30567d16e7f9dc96eebbe8b"
+    },
+    {
+      "id": "agents-lark-base",
+      "name": "lark-base",
+      "directory": "lark-base",
+      "local_path": "~/.agents/skills/lark-base/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "管理多维表格字段、记录、视图和流程",
+      "local_version": "1.2.2",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-base",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-base",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "356b708cda34beb6574a533ae1ef6b981ee8dbddc703923c1fadde0307663e9a",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-base --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-base --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "63bdc08252bed2eceb0687ff2e32993f04f2132380087591c2048d71e66bc789"
+    },
+    {
+      "id": "agents-lark-calendar",
+      "name": "lark-calendar",
+      "directory": "lark-calendar",
+      "local_path": "~/.agents/skills/lark-calendar/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "管理日程、忙闲与会议室",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-calendar",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-calendar",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "d5d0ebd02b68d90e3bd8c1992a05696c3ad9900f4dcb2c86ff95edeac840355f",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-calendar --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-calendar --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "4e739cf89030aaea3e5085f3d758971967729f9899746ff5f8f4931b36f3e049"
+    },
+    {
+      "id": "agents-lark-contact",
+      "name": "lark-contact",
+      "directory": "lark-contact",
+      "local_path": "~/.agents/skills/lark-contact/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "按姓名或邮箱解析飞书通讯录成员",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-contact",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-contact",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "79041173aad9df428f51adc0435a9bdec2b45366b2003447c18af1ea1f55e7b6",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-contact --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-contact --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "94c3a645131c08dd9d72247d775788d1cadae0bad406e329e7207d9ca0c96ab4"
+    },
+    {
+      "id": "agents-lark-doc",
+      "name": "lark-doc",
+      "directory": "lark-doc",
+      "local_path": "~/.agents/skills/lark-doc/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "读取和编辑飞书云文档",
+      "local_version": "2.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-doc",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-doc",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "2786f910370662069b1b52b98508033c84baaf0bd7b0bae177426ece4ceafacc",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-doc --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-doc --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "6863885e1c61e995df08a3904432e361edd96b1ec651b50d2c5d2c3703f7265b"
+    },
+    {
+      "id": "agents-lark-drive",
+      "name": "lark-drive",
+      "directory": "lark-drive",
+      "local_path": "~/.agents/skills/lark-drive/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "管理飞书云盘文件和目录",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-drive",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-drive",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "b140cd55b62be7f001384fb47627dc269ef08db3b943d0eb8c6aa4ef1bc9b685",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-drive --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-drive --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "324c3694cff5c892902239273b5b65267dc39ab5a109f1e084a506ba33804a17"
+    },
+    {
+      "id": "agents-lark-event",
+      "name": "lark-event",
+      "directory": "lark-event",
+      "local_path": "~/.agents/skills/lark-event/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "监听和消费飞书实时事件",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-event",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-event",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "e82b31451938a5c6bc5e65c1bc1ea241c75d0097d7deb1406f2ca3876c9802e3",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-event --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-event --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限",
+        "事件 / 会议应用能力须现场确认"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "确认订阅配置后监听测试事件，验证事件可读并可停止",
+      "duplicate_note": "",
+      "sha256": "bd25ce44c5451ce9cab0140f4d35f708b86b996858041f3407924ba4a333a8e8"
+    },
+    {
+      "id": "agents-lark-im",
+      "name": "lark-im",
+      "directory": "lark-im",
+      "local_path": "~/.agents/skills/lark-im/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "读取或按指令发送飞书消息并管理群聊",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-im",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-im",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "b880737bd5a6cfebf38a33493f3f37c492133d12e673016097a12a04dd7d2f9c",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-im --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-im --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "8df44114cb1a7e55b9d2577ea34cd2fc9fefb7970feb635064c65148afbd50b9"
+    },
+    {
+      "id": "agents-lark-mail",
+      "name": "lark-mail",
+      "directory": "lark-mail",
+      "local_path": "~/.agents/skills/lark-mail/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "查询、起草和按指令发送飞书邮件",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-mail",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-mail",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "3bc941ebcb7b83bfa6e61f773b0a6c3b405b291ae7bfb5842d62310230df5a97",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-mail --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-mail --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "3f7022e08dc5e1d1b73319471109333887a99d32c48f42bff157371cb9335bff"
+    },
+    {
+      "id": "agents-lark-markdown",
+      "name": "lark-markdown",
+      "directory": "lark-markdown",
+      "local_path": "~/.agents/skills/lark-markdown/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "管理飞书 Markdown 文件",
+      "local_version": "1.2.1",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-markdown",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-markdown",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "dd533844109c1b46e23c84171da7ea2ad2faa9f75999c27d7c7cc1fe8ec32709",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-markdown --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-markdown --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "c240e243d84b7869a53b4a42608a6a57097c21402ee6633eff48493a0dfddb94"
+    },
+    {
+      "id": "agents-lark-minutes",
+      "name": "lark-minutes",
+      "directory": "lark-minutes",
+      "local_path": "~/.agents/skills/lark-minutes/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "检索与处理飞书妙记",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-minutes",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-minutes",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "1058e122bb7d3f8d857fa9af7470082c2ce59673455bdaf5305f912dd3b9920f",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-minutes --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-minutes --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "a0fe4404afccf3a75d93e0d4f23fb3b6d6f6a581e101643e7ccdcb5e7f0ea66d"
+    },
+    {
+      "id": "agents-lark-note",
+      "name": "lark-note",
+      "directory": "lark-note",
+      "local_path": "~/.agents/skills/lark-note/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "按 ID 读取会议纪要详情",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-note",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-note",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "4d55ad009f7475e55240ad9f6be7b25b73f2974553325be84db372dd3c08248b",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-note --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-note --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "d6b2e162acbcf6c4d573dceeafa5c4041c4cf0ff0c955c8d4a3dbdaacfdf9661"
+    },
+    {
+      "id": "agents-lark-okr",
+      "name": "lark-okr",
+      "directory": "lark-okr",
+      "local_path": "~/.agents/skills/lark-okr/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "管理目标、关键结果与进展",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-okr",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-okr",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "898fc8886d9c095a1a690e6606860d6073b76d374a0343993ab632813d81b187",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-okr --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-okr --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "c32d662a754b4d48cc117dbbf05113de4b3fadf6987b4459a4463211af8b25b8"
+    },
+    {
+      "id": "agents-lark-openapi-explorer",
+      "name": "lark-openapi-explorer",
+      "directory": "lark-openapi-explorer",
+      "local_path": "~/.agents/skills/lark-openapi-explorer/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "查找尚未封装的飞书原生 API",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-openapi-explorer",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-openapi-explorer",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "ae89debc3f807f9947831b4525e1c118bc14544877c14c14aaa47298b1e863b4",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-openapi-explorer --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-openapi-explorer --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "查到一个官方 API 的方法、路径与所需 scope",
+      "duplicate_note": "",
+      "sha256": "ae89debc3f807f9947831b4525e1c118bc14544877c14c14aaa47298b1e863b4"
+    },
+    {
+      "id": "agents-lark-shared",
+      "name": "lark-shared",
+      "directory": "lark-shared",
+      "local_path": "~/.agents/skills/lark-shared/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "配置飞书 CLI 与本机身份认证",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-shared",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-shared",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "9fa68bb1f3ce564602c6df6c303ea4d2759de02442772f332fe5041d65720a1f",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-shared --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-shared --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli auth --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "47eb16beb85cec95738ae8b9053793ef24baa65a11a0b94e7de451b8349ada24"
+    },
+    {
+      "id": "agents-lark-sheets",
+      "name": "lark-sheets",
+      "directory": "lark-sheets",
+      "local_path": "~/.agents/skills/lark-sheets/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "读写飞书电子表格",
+      "local_version": "2.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-sheets",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-sheets",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "dfbf915c719cf45bc599a38986e856cb07199c7b1a35c6d9cf26ee55aa3cf843",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-sheets --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-sheets --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "7b1f0de266147e6e5ae8626ded360f67044282b475dda76dc63d426bb9c3fb0b"
+    },
+    {
+      "id": "agents-lark-skill-maker",
+      "name": "lark-skill-maker",
+      "directory": "lark-skill-maker",
+      "local_path": "~/.agents/skills/lark-skill-maker/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "将飞书 CLI 操作封装成自定义 Skill",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-skill-maker",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-skill-maker",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "8591158289a3cb003c7ac18001ce6b42837c780d2567492cea87bf98982b3678",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-skill-maker --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-skill-maker --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "生成临时 Skill，检查 CLI 命令与所需 scope，不调用写 API",
+      "duplicate_note": "",
+      "sha256": "8591158289a3cb003c7ac18001ce6b42837c780d2567492cea87bf98982b3678"
+    },
+    {
+      "id": "agents-lark-slides",
+      "name": "lark-slides",
+      "directory": "lark-slides",
+      "local_path": "~/.agents/skills/lark-slides/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "创建和编辑飞书幻灯片",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-slides",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-slides",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "2b2b912438270cc52c61211c9886f9648f6b81b94a896ab68b409daabcdb9701",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-slides --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-slides --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限",
+        "Python（附带模板 / 图标检查脚本）"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "43d3af00dd41ff10b58c0371f768ceb2c93d4034316dcaec7bdcf7dca6c96a36"
+    },
+    {
+      "id": "agents-lark-task",
+      "name": "lark-task",
+      "directory": "lark-task",
+      "local_path": "~/.agents/skills/lark-task/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "管理飞书任务与任务清单",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-task",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-task",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "f69e7f68432723240710a90ad390d97f777f5511868743d00a8478180a6a0d7a",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-task --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-task --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "66ad1e523c25f5350540b81776775d1b00f59a17ae1d66c904e257a2433c6dd7"
+    },
+    {
+      "id": "agents-lark-vc",
+      "name": "lark-vc",
+      "directory": "lark-vc",
+      "local_path": "~/.agents/skills/lark-vc/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "查询已结束会议与会议纪要",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-vc",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-vc",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "46b56963508d7a89ce291020993f9c22fb46f52db2632443f9e81495a5469123",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-vc --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-vc --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "8adcf423411f1137d96897ecb100d20e2e684a17bcc2c7c9fc2514c1b2ea0d9e"
+    },
+    {
+      "id": "agents-lark-vc-agent",
+      "name": "lark-vc-agent",
+      "directory": "lark-vc-agent",
+      "local_path": "~/.agents/skills/lark-vc-agent/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "控制会议机器人加入、离开与读取会中事件",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-vc-agent",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-vc-agent",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "ca7478c596f989999562099cf9c56650f3c2b4f13aead4817d18974ba861ab01",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-vc-agent --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-vc-agent --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限",
+        "事件 / 会议应用能力须现场确认"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "确认会议机器人与权限配置；实际入会测试需由用户指定测试会议",
+      "duplicate_note": "",
+      "sha256": "aff20d53fc9563355cb07bcf4fb3e379db8751cfaf35c71212fc96c24011122f"
+    },
+    {
+      "id": "agents-lark-whiteboard",
+      "name": "lark-whiteboard",
+      "directory": "lark-whiteboard",
+      "local_path": "~/.agents/skills/lark-whiteboard/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "读取和修改飞书画板",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-whiteboard",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-whiteboard",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "78a3fbffa0da5c561b3e7035543fe1e80dbd7854c38d84e35e1392598b288f07",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-whiteboard --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-whiteboard --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "2170c17f987b7e0726cde8d2c8cafa5b3520a002110d661fba630d4949ac734a"
+    },
+    {
+      "id": "agents-lark-wiki",
+      "name": "lark-wiki",
+      "directory": "lark-wiki",
+      "local_path": "~/.agents/skills/lark-wiki/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "管理飞书知识库节点和权限",
+      "local_version": "1.0.1",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-wiki",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-wiki",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "736cd467c6099df4f71398460417d0247ed54b50510c82ec18d82d02a128c684",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-wiki --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-wiki --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "9e3eab7ab8c8ed3d4df797f13df329b05bf5ca423ac50d85aa34a291e2838854"
+    },
+    {
+      "id": "agents-lark-workflow-meeting-summary",
+      "name": "lark-workflow-meeting-summary",
+      "directory": "lark-workflow-meeting-summary",
+      "local_path": "~/.agents/skills/lark-workflow-meeting-summary/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "汇总一段时间的会议纪要",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-workflow-meeting-summary",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-workflow-meeting-summary",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "2cc95a5db67b9cb73bc4d3f3d38f49b348e56f99cadca5cd998ed8c443f6e166",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-workflow-meeting-summary --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-workflow-meeting-summary --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "7ff210ed2a8b35781bfa0989d0cd007d7bbff3b07163b9e0fc3343c5c2ff3a56"
+    },
+    {
+      "id": "agents-lark-workflow-standup-report",
+      "name": "lark-workflow-standup-report",
+      "directory": "lark-workflow-standup-report",
+      "local_path": "~/.agents/skills/lark-workflow-standup-report/SKILL.md",
+      "category": "飞书",
+      "purpose_zh": "汇总日程与未完成任务",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "larksuite/cli",
+        "path": "skills/lark-workflow-standup-report",
+        "ref": "1da5768f96ed22e774a09fa2aa60af607d63a99e",
+        "url": "https://github.com/larksuite/cli/tree/1da5768f96ed22e774a09fa2aa60af607d63a99e/skills/lark-workflow-standup-report",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-06-23",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "a283de746e65f97d7d25c3b9e351c2e5c16702be81c0f004d5be718c50994690",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo larksuite/cli --path skills/lark-workflow-standup-report --ref 1da5768f96ed22e774a09fa2aa60af607d63a99e --name lark-workflow-standup-report --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "lark-cli；新机重新登录；对应飞书 API scope / 资源权限"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "先运行 lark-cli --help；按 Skill 做一次最小只读查询，缺少 scope 时明确报错，不发送消息或改动业务数据",
+      "duplicate_note": "",
+      "sha256": "a283de746e65f97d7d25c3b9e351c2e5c16702be81c0f004d5be718c50994690"
+    },
+    {
+      "id": "agents-python-resilience",
+      "name": "python-resilience",
+      "directory": "python-resilience",
+      "local_path": "~/.agents/skills/python-resilience/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "为 Python 外部调用加入合理重试与容错",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "wshobson/agents",
+        "path": "plugins/python-development/skills/python-resilience",
+        "ref": "4236bb91f8395b0435f1d8b8baf9e8e4c69a8620",
+        "url": "https://github.com/wshobson/agents/tree/4236bb91f8395b0435f1d8b8baf9e8e4c69a8620/plugins/python-development/skills/python-resilience",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-07-29",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "ddf3a7dc5bd59dd228a65a3ee7ae60fe740e9dc6e98bfac0ce0be5330fcc5332",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo wshobson/agents --path plugins/python-development/skills/python-resilience --ref 4236bb91f8395b0435f1d8b8baf9e8e4c69a8620 --name python-resilience --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Python；项目实际选用的重试依赖"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "运行项目现有超时 / 重试测试，确认失败可观察",
+      "duplicate_note": "",
+      "sha256": "ddf3a7dc5bd59dd228a65a3ee7ae60fe740e9dc6e98bfac0ce0be5330fcc5332"
+    },
+    {
+      "id": "agents-python-testing-patterns",
+      "name": "python-testing-patterns",
+      "directory": "python-testing-patterns",
+      "local_path": "~/.agents/skills/python-testing-patterns/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "设计 Python 测试与必要测试数据",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "wshobson/agents",
+        "path": "plugins/python-development/skills/python-testing-patterns",
+        "ref": "4236bb91f8395b0435f1d8b8baf9e8e4c69a8620",
+        "url": "https://github.com/wshobson/agents/tree/4236bb91f8395b0435f1d8b8baf9e8e4c69a8620/plugins/python-development/skills/python-testing-patterns",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-07-29",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "a1020718f31629c2a5b20731cad1804dbb81b18800495c5cebdf16e6cac9c175",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo wshobson/agents --path plugins/python-development/skills/python-testing-patterns --ref 4236bb91f8395b0435f1d8b8baf9e8e4c69a8620 --name python-testing-patterns --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Python；项目现有 pytest 等测试依赖"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "运行一个与项目真实行为有关的小测试",
+      "duplicate_note": "",
+      "sha256": "a1020718f31629c2a5b20731cad1804dbb81b18800495c5cebdf16e6cac9c175"
+    },
+    {
+      "id": "agents-remotion-best-practices",
+      "name": "remotion-best-practices",
+      "directory": "remotion-best-practices",
+      "local_path": "~/.agents/skills/remotion-best-practices/SKILL.md",
+      "category": "文档与视频",
+      "purpose_zh": "按任务路由 Remotion 视频实现规范",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "remotion-dev/skills",
+        "path": "skills/remotion-best-practices",
+        "ref": "bbb139d5ba3709b1ffeb27184e9579c681230a08",
+        "url": "https://github.com/remotion-dev/skills/tree/bbb139d5ba3709b1ffeb27184e9579c681230a08/skills/remotion-best-practices",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-07-29",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "b70fa7f455eb16712359f5a6b1db2ac576f0b106e63e7da511d863fdb64b247c",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo remotion-dev/skills --path skills/remotion-best-practices --ref bbb139d5ba3709b1ffeb27184e9579c681230a08 --name remotion-best-practices --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Node.js；Remotion；实际选择的媒体 / 地图组件"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "对已有 Remotion 项目找到对应规则并渲染短片段",
+      "duplicate_note": "",
+      "sha256": "efebb793237cdc427e49547ee7d9f6630e7ea6ce665bad50fd2a17b13beb23f4"
+    },
+    {
+      "id": "agents-systematic-debugging",
+      "name": "systematic-debugging",
+      "directory": "systematic-debugging",
+      "local_path": "~/.agents/skills/systematic-debugging/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "追踪根因并验证修复",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "obra/superpowers",
+        "path": "skills/systematic-debugging",
+        "ref": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+        "url": "https://github.com/obra/superpowers/tree/b36e0829c6d0140e93cfef2ca599b1b07d4a7797/skills/systematic-debugging",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-07-29",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "808fc5717aa88ad65efff312b11c186294d3e6ee301afb584e2f86599b137787",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo obra/superpowers --path skills/systematic-debugging --ref b36e0829c6d0140e93cfef2ca599b1b07d4a7797 --name systematic-debugging --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "项目运行时和测试入口；find-polluter.sh 需 Bash"
+      ],
+      "windows_status": "核心文本可迁移；附带 .sh 辅助脚本需 Git Bash / WSL；未实测",
+      "verification": "复现一个测试失败，定位根因并用原测试验证",
+      "duplicate_note": "与 Superpowers 插件同名 Skill 重叠；已装插件时通常无需独立版。",
+      "sha256": "808fc5717aa88ad65efff312b11c186294d3e6ee301afb584e2f86599b137787"
+    },
+    {
+      "id": "agents-ui-ux-pro-max",
+      "name": "ui-ux-pro-max",
+      "directory": "ui-ux-pro-max",
+      "local_path": "~/.agents/skills/ui-ux-pro-max/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "检索界面设计规范与设计方案",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "path": ".claude/skills/ui-ux-pro-max",
+        "ref": "15de38fb70bc80ae9276fa7703b48ae861a672e6",
+        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/15de38fb70bc80ae9276fa7703b48ae861a672e6/.claude/skills/ui-ux-pro-max",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-07-29",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "ea087c341bfb5b23195c7302027268ede86da802554c18a5c4896a6017b439f9",
+        "local_matches_upstream": false
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo nextlevelbuilder/ui-ux-pro-max-skill --path .claude/skills/ui-ux-pro-max --ref 15de38fb70bc80ae9276fa7703b48ae861a672e6 --name ui-ux-pro-max --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "Python（附带设计检索脚本）"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "运行 scripts/search.py --help，并完成一次小型检索",
+      "duplicate_note": "",
+      "sha256": "305a7527fcb2f5b6e4129ab22cd839b5172d26df7f14d3324bfdec8fc1763560"
+    },
+    {
+      "id": "agents-web-design-guidelines",
+      "name": "web-design-guidelines",
+      "directory": "web-design-guidelines",
+      "local_path": "~/.agents/skills/web-design-guidelines/SKILL.md",
+      "category": "开发与安全",
+      "purpose_zh": "审查网页交互与可访问性规范",
+      "local_version": "1.0.0",
+      "source": {
+        "kind": "public_repository",
+        "repository": "vercel-labs/agent-skills",
+        "path": "skills/web-design-guidelines",
+        "ref": "063bee94c3f4df8453406c830b0a7df0f2860278",
+        "url": "https://github.com/vercel-labs/agent-skills/tree/063bee94c3f4df8453406c830b0a7df0f2860278/skills/web-design-guidelines",
+        "evidence": "~/.agents/.skill-lock.json 记录 source/sourceUrl/skillPath；原安装时间 2026-07-29",
+        "upstream_check": "SKILL.md accessible",
+        "upstream_sha256": "f4647ca866a3accf763777f83e7682954f0187cd6bea7eea0399796652414e8f",
+        "local_matches_upstream": true
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo vercel-labs/agent-skills --path skills/web-design-guidelines --ref 063bee94c3f4df8453406c830b0a7df0f2860278 --name web-design-guidelines --dest \"$SkillRoot\"",
+        "instructions_zh": "按固定源版本单项安装；此命令重新取得上游版本，不保证与本机历史副本完全相同。"
+      },
+      "dependencies": [
+        "联网读取最新规范；待审查前端源码"
+      ],
+      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
+      "verification": "检查一个页面组件，返回有位置证据的交互 / 可访问性发现",
+      "duplicate_note": "",
+      "sha256": "f4647ca866a3accf763777f83e7682954f0187cd6bea7eea0399796652414e8f"
+    }
+  ]
+}

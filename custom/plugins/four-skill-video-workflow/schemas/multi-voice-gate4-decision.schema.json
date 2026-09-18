@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Multi Voice Gate 4 Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "decision", "target_count", "user_wording", "review_date", "plan_sha256", "technical_matrix_sha256", "voices", "evidence_refs"],
+  "properties": {
+    "version": {"enum": ["1.0", "1.1"]},
+    "decision": {"enum": ["approved", "rejected", "changes_requested"]},
+    "target_count": {"type": "integer", "minimum": 1},
+    "user_wording": {"type": "string", "minLength": 1},
+    "review_date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "plan_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "technical_matrix_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "voices": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/voice"}},
+    "evidence_refs": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "manual_review_acknowledgements": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/manual_review_acknowledgement"}
+    }
+  },
+  "allOf": [{
+    "if": {"properties": {"version": {"const": "1.1"}}},
+    "then": {"required": ["manual_review_acknowledgements"]}
+  }],
+  "$defs": {
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slot_id", "voice_id", "voice_sha256"],
+      "properties": {
+        "slot_id": {"type": "string", "pattern": "^slot_[0-9]{3}$"},
+        "voice_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"},
+        "voice_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "manual_review_acknowledgement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slot_id", "voice_id", "word_index", "code", "heard"],
+      "properties": {
+        "slot_id": {"type": "string", "pattern": "^slot_[0-9]{3}$"},
+        "voice_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"},
+        "word_index": {"type": "integer", "minimum": 0},
+        "code": {"enum": ["es_short_function_word_low_confidence", "gypsophila_pronunciation"]},
+        "heard": {"const": true}
+      }
+    }
+  }
+}

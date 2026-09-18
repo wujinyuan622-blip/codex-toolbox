@@ -1,0 +1,81 @@
+{
+  "product_id": "example_product_001",
+  "reference": {
+    "brand_tokens": [
+      "example_brand"
+    ],
+    "product_tokens": [
+      "example product"
+    ],
+    "other_product_tokens": [
+      "other_brand_a",
+      "other_brand_b",
+      "other_brand_c"
+    ]
+  },
+  "ranges": {
+    "reject": [
+      "25",
+      "27",
+      "28",
+      "37",
+      "49-51",
+      "95-96",
+      "99",
+      "130-132",
+      "223-226",
+      "240-244",
+      "246",
+      "300-302",
+      "333-334",
+      "342-343",
+      "350-353",
+      "393-400",
+      "404-408",
+      "410",
+      "418",
+      "423-425",
+      "438"
+    ],
+    "target_product": [
+      "380-384",
+      "427-435",
+      "440-445",
+      "488"
+    ],
+    "pain": [
+      "1-4",
+      "65",
+      "71",
+      "203-222",
+      "330-332",
+      "335-341",
+      "344-349",
+      "388-392",
+      "401-403",
+      "409",
+      "411-417",
+      "421-422",
+      "446-482",
+      "489-511",
+      "546-633"
+    ],
+    "ingredient_manual": [
+      "227-239"
+    ],
+    "comparison_manual": [
+      "338"
+    ],
+    "review_manual": [
+      "354"
+    ]
+  },
+  "policy": {
+    "pain": "eligible_with_risk",
+    "other_product_visible": "ineligible",
+    "ingredient": "manual_only",
+    "comparison": "manual_only",
+    "review": "manual_only",
+    "ambiguous_product": "manual_only"
+  }
+}

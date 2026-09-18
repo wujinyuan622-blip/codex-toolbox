@@ -1,0 +1,4 @@
+interface:
+  display_name: "MediaCrawler"
+  short_description: "Plan and run compliant MediaCrawler tasks."
+  default_prompt: "Use $mediacrawler to plan a compliant crawl for my target platform and query."

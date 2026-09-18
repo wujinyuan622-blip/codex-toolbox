@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "presets": [
+    {
+      "preset_id": "explainer_165",
+      "language": "en",
+      "reference_wpm_min": 160,
+      "reference_wpm_max": 170,
+      "intra_pause_min_ms": 220,
+      "intra_pause_max_ms": 320,
+      "inter_pause_min_ms": 450,
+      "inter_pause_max_ms": 600,
+      "style": "clear rational step-by-step",
+      "source_video_sha256": "5ed6b3d9dd2f1fdd2abb2e63e223e1763cb9384f448730dac0ae6e430cc7cb92",
+      "reference_audio_sha256": "a8e44d6268a686d22b6f2a49e64855c40aa7bd4fd8626ba6cb0dc0731c95e55c"
+    },
+    {
+      "preset_id": "conversion_200",
+      "language": "en",
+      "reference_wpm_min": 195,
+      "reference_wpm_max": 205,
+      "intra_pause_min_ms": 180,
+      "intra_pause_max_ms": 280,
+      "inter_pause_min_ms": 250,
+      "inter_pause_max_ms": 400,
+      "style": "compact assertive conversion",
+      "source_video_sha256": "20c94ea3f4cac6e2f1990fd2079b1674cf572e1b58fb06328fd88dfe618467f7",
+      "reference_audio_sha256": "604a757b9fdaca2289ff50d3b6dd52866c009131f5f76ec6c71683ae59546f95"
+    },
+    {
+      "preset_id": "testimonial_212",
+      "language": "en",
+      "reference_wpm_min": 210,
+      "reference_wpm_max": 215,
+      "intra_pause_min_ms": 120,
+      "intra_pause_max_ms": 220,
+      "inter_pause_min_ms": 180,
+      "inter_pause_max_ms": 300,
+      "style": "excited testimonial accelerated CTA",
+      "source_video_sha256": "7a1dc95870e3ca6a62694d2c64c5cfd3e898510de4692c9ae5d8c117159fd04a",
+      "reference_audio_sha256": "de6cb83f5df141e29f2d54825207a4fe995e9a633b5e488da8c127c009472208"
+    }
+  ]
+}

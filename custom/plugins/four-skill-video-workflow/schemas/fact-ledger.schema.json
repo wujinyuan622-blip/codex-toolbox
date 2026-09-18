@@ -1,0 +1,5 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Script Fact Ledger", "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "artifact_id", "job_id", "revision", "generated_at", "produced_by", "input_refs", "extensions", "version", "entries"],
+  "properties": {"schema_version": {"const": "1.0.0"}, "artifact_id": {"const": "fact_ledger"}, "job_id": {"type": "string"}, "revision": {"type": "integer", "minimum": 1}, "generated_at": {"type": "string"}, "produced_by": {"type": "object"}, "input_refs": {"type": "array", "minItems": 1}, "extensions": {"type": "object"}, "version": {"const": "1.0"}, "entries": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["segment_id", "authorization_type", "fact_refs", "text"], "properties": {"segment_id": {"type": "string"}, "authorization_type": {"enum": ["fact_bound", "rhetorical_hook", "rhetorical_problem", "approved_cta"]}, "fact_refs": {"type": "array"}, "text": {"type": "string"}}}}}
+}

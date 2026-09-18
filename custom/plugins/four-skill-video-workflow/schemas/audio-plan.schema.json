@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage 5 Audio Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_id", "job_id", "revision", "generated_at", "produced_by", "input_refs", "extensions", "version", "audio_plan_id", "script_id", "script_revision", "scene_plan_id", "scene_plan_revision", "duration_us", "segments", "tts", "assets"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "artifact_id": {"const": "audio_plan"}, "job_id": {"type": "string", "minLength": 1}, "revision": {"type": "integer", "minimum": 1}, "generated_at": {"type": "string", "format": "date-time"},
+    "produced_by": {"type": "object", "additionalProperties": false, "required": ["stage", "module", "version"], "properties": {"stage": {"const": "05_assets_audio"}, "module": {"const": "tiktok-audio-builder"}, "version": {"type": "string", "minLength": 1}}},
+    "input_refs": {"type": "array", "minItems": 3, "items": {"type": "object", "additionalProperties": false, "required": ["ref_type", "ref_id"], "properties": {"ref_type": {"enum": ["artifact", "template"]}, "ref_id": {"type": "string", "minLength": 1}, "revision": {"type": "integer", "minimum": 1}}}}, "extensions": {"type": "object", "additionalProperties": false},
+    "version": {"enum": ["1.0", "1.1"]}, "audio_plan_id": {"type": "string", "pattern": "^audio_plan_[0-9]{3}$"}, "script_id": {"type": "string", "pattern": "^script_[0-9]{3}$"}, "script_revision": {"type": "integer", "minimum": 1}, "scene_plan_id": {"type": "string", "pattern": "^scene_plan_[0-9]{3}$"}, "scene_plan_revision": {"type": "integer", "minimum": 1}, "duration_us": {"type": "integer", "minimum": 1}, "pause_us": {"type": "integer", "minimum": 0},
+    "approved_voice": {"$ref": "#/$defs/approved_voice"},
+    "segments": {"type": "array", "minItems": 1},
+    "tts": {"type": "object", "additionalProperties": false, "required": ["command", "model", "voice", "language", "speed"], "properties": {"command": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}, "model": {"type": "string", "minLength": 1}, "voice": {"type": "string", "minLength": 1}, "language": {"type": "string", "minLength": 1}, "speed": {"type": "number", "exclusiveMinimum": 0}}},
+    "assets": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/asset"}}
+  },
+  "if": {"properties": {"version": {"const": "1.0"}}},
+  "then": {
+    "required": ["pause_us"],
+    "properties": {"segments": {"items": {"$ref": "#/$defs/segment_1_0"}}}
+  },
+  "else": {
+    "required": ["approved_voice"],
+    "not": {"required": ["pause_us"]},
+    "properties": {"segments": {"items": {"$ref": "#/$defs/segment_1_1"}}}
+  },
+  "$defs": {
+    "approved_voice": {"type": "object", "additionalProperties": false, "required": ["batch_job", "slot_id", "voice_id"], "properties": {"batch_job": {"type": "string", "pattern": "^[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*$"}, "slot_id": {"type": "string", "pattern": "^slot_[0-9]{3}$"}, "voice_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"}}},
+    "segment_1_0": {"type": "object", "additionalProperties": false, "required": ["segment_id", "duration_us"], "properties": {"segment_id": {"type": "string", "pattern": "^seg_[0-9]{3}$"}, "duration_us": {"type": "integer", "minimum": 1}}},
+    "segment_1_1": {"type": "object", "additionalProperties": false, "required": ["segment_id", "start_us", "end_us", "duration_us"], "properties": {"segment_id": {"type": "string", "pattern": "^seg_[0-9]{3}$"}, "start_us": {"type": "integer", "minimum": 0}, "end_us": {"type": "integer", "minimum": 1}, "duration_us": {"type": "integer", "minimum": 1}}},
+    "asset": {"type": "object", "additionalProperties": false, "required": ["asset_id", "kind", "file", "sha256", "duration_us"], "properties": {"asset_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"}, "kind": {"enum": ["voice", "voice_segment", "caption", "word_timings", "music", "sfx"]}, "file": {"type": "string", "minLength": 1}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "duration_us": {"type": "integer", "minimum": 0}, "segment_id": {"type": "string", "pattern": "^seg_[0-9]{3}$"}, "loudness_lufs": {"type": "number"}, "true_peak_db": {"type": "number"}, "licensed": {"type": "boolean"}, "instrumental": {"type": "boolean"}, "license": {"type": "string"}, "license_url": {"type": "string"}, "title": {"type": "string"}, "author": {"type": "string"}, "attribution": {"type": ["string", "null"]}, "source": {"type": "string", "minLength": 1}, "source_page": {"type": "string"}, "direct_download_url": {"type": "string"}, "retrieved_at": {"type": "string", "format": "date-time"}, "source_start_us": {"type": "integer", "minimum": 0}}}
+  }
+}

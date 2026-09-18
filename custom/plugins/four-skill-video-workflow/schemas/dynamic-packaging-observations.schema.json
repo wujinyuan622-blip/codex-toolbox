@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "observations"],
+  "properties": {
+    "version": {"const": "1.0"},
+    "observations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/observation"}
+    }
+  },
+  "$defs": {
+    "relative_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+    },
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "bbox": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+        "y": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+        "width": {"type": "number", "exclusiveMinimum": 0.0, "maximum": 1.0},
+        "height": {"type": "number", "exclusiveMinimum": 0.0, "maximum": 1.0}
+      }
+    },
+    "keyframe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["at_us", "bbox"],
+      "properties": {
+        "at_us": {"type": "integer", "minimum": 0},
+        "bbox": {"$ref": "#/$defs/bbox"}
+      }
+    },
+    "evidence_frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"$ref": "#/$defs/relative_path"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "occupied_region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "bbox"],
+      "properties": {
+        "kind": {"enum": ["person", "product", "packaging", "caption", "tiktok_ui"]},
+        "bbox": {"$ref": "#/$defs/bbox"}
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "variant_id", "scene_id", "target_id", "target_kind", "confidence",
+        "evidence_frames", "keyframes", "occupied_regions"
+      ],
+      "properties": {
+        "variant_id": {"type": "string", "minLength": 1},
+        "scene_id": {"type": "string", "minLength": 1},
+        "target_id": {"type": "string", "minLength": 1},
+        "target_kind": {"enum": ["product", "packaging", "packaging_text", "cap", "pump", "ingredient", "purchase_entry"]},
+        "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+        "evidence_frames": {
+          "type": "array", "minItems": 1,
+          "items": {"$ref": "#/$defs/evidence_frame"}
+        },
+        "keyframes": {
+          "type": "array", "minItems": 1,
+          "items": {"$ref": "#/$defs/keyframe"}
+        },
+        "mask_path": {"$ref": "#/$defs/relative_path"},
+        "mask_sha256": {"$ref": "#/$defs/sha256"},
+        "occupied_regions": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/occupied_region"}
+        },
+        "known_collision": {"type": "boolean"}
+      },
+      "allOf": [
+        {"if": {"required": ["mask_path"]}, "then": {"required": ["mask_sha256"]}},
+        {"if": {"required": ["mask_sha256"]}, "then": {"required": ["mask_path"]}}
+      ]
+    }
+  }
+}

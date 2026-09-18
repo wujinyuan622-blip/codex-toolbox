@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "targets": {
+    "hyperframes": {
+      "profile_id": "hyperframes-0.1.2",
+      "app": {"name": "HyperFrames", "version": "0.1.2"},
+      "adapter": {"name": "hyperframes", "version": "0.1.2"},
+      "template_sha256": "9c134b604e2b7bd569291a979fb986d4b3ceb8be5e029893f6b13c8bd15f9b5a",
+      "environment": {"runtime": "Node.js", "renderer": "local-preview"},
+      "capabilities": {
+        "text.basic": "preview_supported_approx",
+        "caption.basic_style": "preview_supported_approx",
+        "sticker.image": "preview_supported_approx",
+        "keyframe.transform": "preview_supported",
+        "speed.constant": "unknown",
+        "transition.crossfade": "preview_supported_approx",
+        "effect.video_preset": "unknown",
+        "audio.fade": "unknown"
+      },
+      "native_mappings": {},
+      "evidence_hashes": {"audit_sha256": "ec56c268d3936bbe2a47c142a4a98f1fd3adaa375b5988420adf5a454ac82028"},
+      "verified_at": "2026-07-29T00:00:00Z"
+    },
+    "capcut": {
+      "profile_id": "macos-capcut-9.1",
+      "app": {"name": "CapCut", "version": "9.1"},
+      "adapter": {"name": "capcut-cli", "version": "0.15.0"},
+      "template_sha256": "9c134b604e2b7bd569291a979fb986d4b3ceb8be5e029893f6b13c8bd15f9b5a",
+      "environment": {"os": "macOS", "architecture": "arm64"},
+      "capabilities": {
+        "text.basic": "implemented_unverified",
+        "caption.basic_style": "unsupported",
+        "sticker.image": "unsupported",
+        "keyframe.transform": "unsupported",
+        "speed.constant": "unsupported",
+        "transition.crossfade": "unsupported",
+        "effect.video_preset": "unsupported",
+        "audio.fade": "unsupported"
+      },
+      "native_mappings": {},
+      "evidence_hashes": {"audit_sha256": "08e6425b6092d62e8dbf2b4778155b26c3d77edb90fd954d2c55a65659235be3"},
+      "verified_at": "2026-07-29T00:00:00Z"
+    },
+    "jianying": {
+      "profile_id": "windows-jianying-runtime-profile",
+      "app": {"name": "JianYing", "version": "runtime-supplied"},
+      "adapter": {"name": "jianying-runtime", "version": "unavailable"},
+      "template_sha256": "9c134b604e2b7bd569291a979fb986d4b3ceb8be5e029893f6b13c8bd15f9b5a",
+      "environment": {"os": "Windows", "runtime_profile": "unavailable"},
+      "capabilities": {
+        "text.basic": "unsupported",
+        "caption.basic_style": "unsupported",
+        "sticker.image": "unsupported",
+        "keyframe.transform": "unsupported",
+        "speed.constant": "unsupported",
+        "transition.crossfade": "unsupported",
+        "effect.video_preset": "unsupported",
+        "audio.fade": "unsupported"
+      },
+      "native_mappings": {},
+      "evidence_hashes": {"audit_sha256": "d7113b080ec8aac2e643f3ac980dbb81caea940dd6e0fb7e9700bff42a3d501e"},
+      "verified_at": "2026-07-29T00:00:00Z"
+    }
+  }
+}

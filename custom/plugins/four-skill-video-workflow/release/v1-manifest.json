@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "release_id": "linyuan-remix-v1.0.2",
+  "runtime_owners": {
+    "tiktok-material-standardizer": "skills/tiktok-material-standardizer/code/materials.py",
+    "tiktok-script-builder": "skills/tiktok-script-builder/code/scripts.py",
+    "tiktok-audio-builder": "skills/tiktok-audio-builder/code/audio.py",
+    "tiktok-smart-remixer": "skills/tiktok-smart-remixer/code/remixer.py"
+  },
+  "compatibility_layer": "tiktok_remix/",
+  "include": [
+    ".codex-plugin/plugin.json",
+    "AGENTS.md",
+    "skills/**",
+    "tiktok_remix/**",
+    "schemas/**",
+    "tests/**",
+    "release/v1-manifest.json",
+    "docs/项目总览.md",
+    "docs/运行环境基线.md",
+    "docs/friendly-gate0.md",
+    "docs/安装与使用.md",
+    "docs/版本说明.md",
+    "scripts/tiktok-remix.py",
+    "examples/minimal/**"
+  ],
+  "exclude": [
+    "jobs/**",
+    "isolated_tests/**",
+    "docs/superpowers/**",
+    "docs/历史计划与规格/**",
+    ".worktrees/**",
+    ".tools/**",
+    ".tk-agent-docs-staging/**",
+    ".learnings/**",
+    "**/__pycache__/**",
+    "**/*.pyc",
+    "**/.DS_Store"
+  ],
+  "required_commands": [
+    "python3",
+    "ffmpeg",
+    "ffprobe"
+  ],
+  "default_delivery_mode": "rendered_minimal",
+  "native_editor_mode": "optional"
+}

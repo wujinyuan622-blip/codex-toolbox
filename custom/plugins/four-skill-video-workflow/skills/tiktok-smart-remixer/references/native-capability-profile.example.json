@@ -1,0 +1,33 @@
+{
+  "profile_id": "macos-capcut-9.1",
+  "app": {
+    "name": "CapCut",
+    "version": "9.1"
+  },
+  "adapter": {
+    "name": "capcut-cli",
+    "version": "0.15.0"
+  },
+  "template_sha256": "9c134b604e2b7bd569291a979fb986d4b3ceb8be5e029893f6b13c8bd15f9b5a",
+  "environment": {
+    "os": "macOS",
+    "architecture": "arm64",
+    "locale": "en-US"
+  },
+  "capabilities": {
+    "text.basic": "implemented_unverified",
+    "caption.basic_style": "unsupported",
+    "sticker.image": "unsupported",
+    "keyframe.transform": "unsupported",
+    "speed.constant": "unsupported",
+    "transition.crossfade": "unsupported",
+    "effect.video_preset": "unsupported",
+    "audio.fade": "unsupported"
+  },
+  "native_mappings": {},
+  "evidence_hashes": {
+    "capability_audit_sha256": "7d3f07d950af1fd4b697fc25aa915df6a14d6c3afc7d519a334749e1b2d49734",
+    "template_sha256": "9c134b604e2b7bd569291a979fb986d4b3ceb8be5e029893f6b13c8bd15f9b5a"
+  },
+  "verified_at": "2026-07-29T00:00:00Z"
+}

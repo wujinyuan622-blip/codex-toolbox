@@ -1,0 +1,140 @@
+{
+  "version": "1.0",
+  "presets": [
+    {
+      "preset_id": "atmosphere.champagne_firework",
+      "display_name": "金白烟花",
+      "category": "atmosphere",
+      "status": "approved",
+      "path": "atmosphere/champagne-firework/preset.json",
+      "scene_roles": ["Hook", "Product", "Result", "Proof"],
+      "semantic_tags": ["transition", "highlight_reveal", "celebration"]
+    },
+    {
+      "preset_id": "atmosphere.bubble_hearts",
+      "display_name": "冒泡爱心",
+      "category": "atmosphere",
+      "status": "approved",
+      "path": "atmosphere/bubble-hearts/preset.json",
+      "scene_roles": ["Hook", "Product", "Result", "Proof"],
+      "semantic_tags": ["opening_emotion", "positive_sentiment", "affinity"]
+    },
+    {
+      "preset_id": "atmosphere.highlight_sparkle",
+      "display_name": "金白四角闪光强调",
+      "category": "atmosphere",
+      "status": "approved",
+      "path": "atmosphere/highlight-sparkle/preset.json",
+      "scene_roles": ["Product", "Demo", "Result", "Proof"],
+      "semantic_tags": ["product_reveal", "selling_point_highlight", "result_confirm"]
+    },
+    {
+      "preset_id": "recommend.winking_double_down",
+      "display_name": "眨眼双手下指推荐",
+      "category": "recommend",
+      "status": "approved",
+      "path": "recommend/winking-double-down/preset.json",
+      "scene_roles": ["Product", "Demo", "Proof"],
+      "semantic_tags": ["product_showcase", "recommendation", "selling_point"]
+    },
+    {
+      "preset_id": "recommend.cat_double_point",
+      "display_name": "惊讶小猫双手下指推荐",
+      "category": "recommend",
+      "status": "approved",
+      "path": "recommend/cat-double-point/preset.json",
+      "scene_roles": ["Product", "Demo", "Proof"],
+      "semantic_tags": ["product_showcase", "recommendation", "look_here"]
+    },
+    {
+      "preset_id": "recommend.sun_thumbs_up",
+      "display_name": "笑脸小人双手点赞",
+      "category": "recommend",
+      "status": "approved",
+      "path": "recommend/sun-thumbs-up/preset.json",
+      "scene_roles": ["Product", "Demo", "Result", "Proof"],
+      "semantic_tags": ["result_confirm", "selling_point_approval", "positive_feedback"]
+    },
+    {
+      "preset_id": "recommend.cat_thumbs_up",
+      "display_name": "委屈灰白猫单手点赞",
+      "category": "recommend",
+      "status": "approved",
+      "path": "recommend/cat-thumbs-up/preset.json",
+      "scene_roles": ["Product", "Result", "Proof"],
+      "semantic_tags": ["experience_approval", "social_proof", "positive_feedback"]
+    },
+    {
+      "preset_id": "annotation.checkmark_confirm",
+      "display_name": "绿白立体扫光对勾",
+      "category": "annotation",
+      "status": "approved",
+      "path": "annotation/checkmark-confirm/preset.json",
+      "scene_roles": ["Product", "Demo", "Result", "Proof"],
+      "semantic_tags": ["selling_point_confirm", "step_complete", "result_approval"]
+    },
+    {
+      "preset_id": "annotation.direction_arrow",
+      "display_name": "红白立体向下指引箭头",
+      "category": "annotation",
+      "status": "approved",
+      "path": "annotation/direction-arrow/preset.json",
+      "scene_roles": ["Product", "Demo", "Proof", "Offer", "CTA"],
+      "semantic_tags": ["product_pointer", "ingredient_pointer", "button_guidance", "recommendation"]
+    },
+    {
+      "preset_id": "annotation.focus_circle",
+      "display_name": "红白手绘重点圈",
+      "category": "annotation",
+      "status": "approved",
+      "path": "annotation/focus-circle/preset.json",
+      "scene_roles": ["Product", "Demo", "Result", "Proof"],
+      "semantic_tags": ["product_detail_focus", "ingredient_focus", "effect_area_focus", "proof_focus"]
+    },
+    {
+      "preset_id": "annotation.emphasis_underline",
+      "display_name": "黄红粗笔刷动态下划线",
+      "category": "annotation",
+      "status": "approved",
+      "path": "annotation/emphasis-underline/preset.json",
+      "scene_roles": ["Hook", "Product", "Offer", "CTA"],
+      "semantic_tags": ["subtitle_emphasis", "price_emphasis", "selling_point_highlight"]
+    },
+    {
+      "preset_id": "annotation.warning_alert",
+      "display_name": "黄黑警告三角红闪",
+      "category": "annotation",
+      "status": "approved",
+      "path": "annotation/warning-alert/preset.json",
+      "scene_roles": ["Problem", "Risk"],
+      "semantic_tags": ["pain_point", "wrong_usage", "risk_warning", "attention"]
+    },
+    {
+      "preset_id": "interaction.heart_like_counter",
+      "display_name": "爱心点赞计数递增",
+      "category": "interaction",
+      "status": "approved",
+      "path": "interaction/heart-like-counter/preset.json",
+      "scene_roles": ["Result", "Proof", "Offer", "CTA"],
+      "semantic_tags": ["social_proof_growth", "engagement_rise", "conversion_momentum", "purchase_confidence"]
+    },
+    {
+      "preset_id": "cta.tap_hand_guide",
+      "display_name": "黄色手指点击引导",
+      "category": "cta",
+      "status": "approved",
+      "path": "cta/tap-hand-guide/preset.json",
+      "scene_roles": ["Product", "Offer", "CTA"],
+      "semantic_tags": ["purchase_guidance", "click", "tap", "product_link"]
+    },
+    {
+      "preset_id": "cta.discount_tag",
+      "display_name": "红橙斜切折扣标签",
+      "category": "cta",
+      "status": "approved",
+      "path": "cta/discount-tag/preset.json",
+      "scene_roles": ["Product", "Offer", "CTA"],
+      "semantic_tags": ["discount_offer", "limited_time", "price_promotion", "conversion_cta"]
+    }
+  ]
+}

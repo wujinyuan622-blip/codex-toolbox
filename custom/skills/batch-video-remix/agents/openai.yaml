@@ -1,0 +1,5 @@
+interface:
+  display_name: "自动带货视频批量剪辑"
+  short_description: "批量组合开头、主体素材和音轨，自动对齐、导出并质检成片"
+  default_prompt: "使用 $batch-video-remix 帮我把音频、开头和主体素材批量生成竖屏带货视频。"
+

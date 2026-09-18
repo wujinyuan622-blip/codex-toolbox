@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deploy Proxy Network"
+  short_description: "Deploy relay-backed proxy nodes and deliverables"
+  default_prompt: "Use $deploy-proxy-network to deploy proxy resources through a Hong Kong relay and generate HubStudio and Shadowrocket deliverables."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "TikTok Smart Remixer"
+  short_description: "Build TikTok variants and a truthful Mac CapCut handoff"
+  default_prompt: "Use $tiktok-smart-remixer to validate the V2 Job, resume the formal workflow, preserve edit_decisions.json as the editing truth, and stop at the current human Gate. Treat HyperFrames as portable preview evidence and CapCut Host reports as unverified until Gate 6."

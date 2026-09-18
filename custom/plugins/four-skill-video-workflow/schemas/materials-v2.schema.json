@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "V2 Research Materials",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_id", "job_id", "revision", "generated_at", "produced_by", "input_refs", "extensions", "version", "clips", "candidates", "rejected"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "artifact_id": {"const": "materials"},
+    "job_id": {"type": "string", "minLength": 1}, "revision": {"type": "integer", "minimum": 1},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "produced_by": {"$ref": "#/$defs/producer"}, "input_refs": {"$ref": "#/$defs/input_refs"},
+    "extensions": {"type": "object", "additionalProperties": false}, "version": {"const": "2.0"},
+    "clips": {"const": []},
+    "candidates": {"type": "array", "items": {"$ref": "#/$defs/candidate"}},
+    "rejected": {"type": "array", "items": {"$ref": "#/$defs/rejected"}}
+  },
+  "$defs": {
+    "producer": {"type": "object", "additionalProperties": false, "required": ["stage", "module", "version"], "properties": {"stage": {"const": "01_research"}, "module": {"const": "tiktok-material-standardizer"}, "version": {"type": "string", "minLength": 1}}},
+    "input_refs": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["ref_type", "ref_id"], "properties": {"ref_type": {"const": "source"}, "ref_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"}}}},
+    "candidate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_id", "decision_key", "source_id", "source_file", "start_us", "end_us", "duration_us", "contact_sheet", "primary_use", "tags", "visible_reasons", "quality_score", "priority", "risk_labels", "selection_status", "claim_authorized", "width", "height", "fps", "has_audio"],
+      "properties": {
+        "candidate_id": {"type": "string", "pattern": "^candidate_[0-9a-f]{16}$"}, "decision_key": {"type": "string", "minLength": 1},
+        "source_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"}, "source_file": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+"},
+        "start_us": {"type": "integer", "minimum": 0}, "end_us": {"type": "integer", "exclusiveMinimum": 0}, "duration_us": {"type": "integer", "minimum": 1},
+        "contact_sheet": {"type": "string", "pattern": "^reviews/gate_01/materials/[A-Za-z0-9_.-]+\\.jpg$"},
+        "preview_clip": {"type": ["string", "null"], "pattern": "^reviews/gate_01/materials/[A-Za-z0-9_.-]+\\.mp4$"},
+        "primary_use": {"enum": ["Hook", "Problem", "Product", "Demo", "Result", "Proof", "Offer", "CTA", null]},
+        "tags": {"type": "array", "items": {"type": "string"}}, "visible_reasons": {"type": "array", "items": {"type": "string"}},
+        "quality_score": {"type": ["integer", "null"], "minimum": 0, "maximum": 100}, "priority": {"enum": ["low", "normal", "high"]},
+        "risk_labels": {"type": "array", "items": {"type": "string"}}, "selection_status": {"enum": ["pending_review", "adopted", "ineligible"]},
+        "adopted": {"type": "boolean"}, "eligible_for_downstream": {"type": "boolean"}, "claim_authorized": {"type": "boolean"},
+        "product_identity": {"type": "object"}, "brand_readable": {"type": ["boolean", "null"]},
+        "action": {"type": "string"}, "shot_size": {"type": "string"}, "occlusion": {"type": "string"},
+        "embedded_text": {"type": "array", "items": {"type": "string"}}, "wrong_product": {"type": ["boolean", "null"]},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}, "suitable_tasks": {"type": "array", "items": {"type": "string"}},
+        "preview_alignment": {"type": "string"},
+        "width": {"type": "integer", "minimum": 1}, "height": {"type": "integer", "minimum": 1},
+        "fps": {"type": "number", "exclusiveMinimum": 0}, "has_audio": {"type": "boolean"}
+      }
+    },
+    "rejected": {"type": "object", "additionalProperties": false, "required": ["source_id", "issues"], "properties": {"source_id": {"type": "string"}, "issues": {"type": "array", "items": {"type": "string"}}}}
+  }
+}

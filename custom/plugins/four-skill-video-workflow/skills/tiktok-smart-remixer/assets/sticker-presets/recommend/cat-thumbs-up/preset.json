@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "preset_id": "recommend.cat_thumbs_up",
+  "display_name": "委屈灰白猫单手点赞",
+  "status": "approved",
+  "category": "recommend",
+  "approved_at": "2026-08-11",
+  "provenance": {
+    "kind": "user_reference_pixel_reconstruction",
+    "reference_name": "<PRIVATE_REFERENCE_NAME>",
+    "reference_range_us": {
+      "start_us": 31580000,
+      "end_us": 32580000
+    }
+  },
+  "canvas": {
+    "width": 440,
+    "height": 520,
+    "fps": 30,
+    "duration_us": 1000000
+  },
+  "assets": {
+    "static": "sticker.png",
+    "alpha_video": "preview-alpha.mov",
+    "review_video": "preview.mp4",
+    "layers": [
+      {
+        "id": "sprite",
+        "file": "sticker.png",
+        "x": 22,
+        "y": 46,
+        "width": 340,
+        "height": 340,
+        "z": 0
+      }
+    ]
+  },
+  "motion": {
+    "enter": {
+      "kind": "cut",
+      "duration_us": 0
+    },
+    "loop": {
+      "kind": "reference_frame_cycle",
+      "period_us": 1000000,
+      "frame_count": 10,
+      "targets": [
+        "sprite"
+      ]
+    },
+    "exit": {
+      "kind": "cut",
+      "duration_us": 0
+    }
+  },
+  "duration_policy": {
+    "mode": "loopable",
+    "min_duration_us": 1000000,
+    "preferred_duration_us": 2000000,
+    "max_duration_us": 4000000,
+    "cycle_us": 1000000,
+    "anchor": "scene_start"
+  },
+  "placement": {
+    "anchor": "top_left",
+    "fallback_anchors": [
+      "top_right",
+      "left_center"
+    ],
+    "reference_canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "default_x": 0,
+    "default_y": 40,
+    "default_width": 220,
+    "safe_area": {
+      "top": 40,
+      "right": 80,
+      "bottom": 320,
+      "left": 0
+    }
+  },
+  "scene_rules": {
+    "allow_roles": [
+      "Product",
+      "Result",
+      "Proof"
+    ],
+    "deny_roles": [
+      "Problem",
+      "Risk",
+      "Offer",
+      "CTA"
+    ],
+    "semantic_tags": [
+      "experience_approval",
+      "social_proof",
+      "positive_feedback"
+    ],
+    "max_simultaneous": 1
+  },
+  "integration": {
+    "catalog_lookup": "available",
+    "manual_overlay": "preview-alpha.mov",
+    "automatic_timeline_expansion": "not_implemented",
+    "native_editability": "unverified"
+  },
+  "sha256": {
+    "sticker.png": "d5f366df047dce41cccd67ce67315810a08965ff5d458c6413c03739a8d1f488",
+    "preview.mp4": "0dbe6b162ae61a934f043d9fda7c628d141b7a77861b6c066d205ca437144d0a",
+    "preview-alpha.mov": "b2ca1b99b83a77a3f41431a658b6f1ef42db023afeae51cf0daf748a3ef2ced3"
+  }
+}

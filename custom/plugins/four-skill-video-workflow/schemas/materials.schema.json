@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Materials",
+  "type": "object",
+  "required": ["version", "clips"],
+  "properties": {
+    "version": {"type": "string"},
+    "clips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "clip_id",
+          "candidate_id",
+          "file",
+          "source_file",
+          "source_start",
+          "source_end",
+          "category",
+          "suggested_category",
+          "category_confidence",
+          "tags",
+          "quality_score",
+          "quality_issues",
+          "crop_mode",
+          "crop_confidence",
+          "review_status",
+          "duration",
+          "width",
+          "height",
+          "fps",
+          "has_audio",
+          "sha256",
+          "licensed",
+          "status",
+          "issues",
+          "usage_count"
+        ],
+        "properties": {
+          "clip_id": {"type": "string"},
+          "candidate_id": {"type": "string"},
+          "file": {"type": "string"},
+          "source_file": {"type": "string"},
+          "source_start": {"type": "number", "minimum": 0},
+          "source_end": {"type": "number", "exclusiveMinimum": 0},
+          "category": {
+            "type": "string",
+            "enum": [
+              "Hook",
+              "Problem",
+              "Product",
+              "Demo",
+              "Result",
+              "Proof",
+              "Offer",
+              "CTA"
+            ]
+          },
+          "suggested_category": {
+            "enum": [
+              "Hook",
+              "Problem",
+              "Product",
+              "Demo",
+              "Result",
+              "Proof",
+              "Offer",
+              "CTA",
+              null
+            ]
+          },
+          "category_confidence": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "tags": {"type": "array", "items": {"type": "string"}},
+          "quality_score": {
+            "type": ["integer", "null"],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "quality_issues": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "crop_mode": {"type": "string", "enum": ["center", "subject"]},
+          "crop_confidence": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "review_status": {"const": "approved"},
+          "duration": {"type": "number", "exclusiveMinimum": 0},
+          "width": {"type": "integer", "minimum": 1},
+          "height": {"type": "integer", "minimum": 1},
+          "fps": {"type": "number", "exclusiveMinimum": 0},
+          "has_audio": {"type": "boolean"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "licensed": {"const": true},
+          "status": {"const": "ready"},
+          "issues": {"type": "array", "items": {"type": "string"}},
+          "usage_count": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "source_id",
+          "source_file",
+          "start",
+          "end",
+          "contact_sheet",
+          "primary_use",
+          "tags",
+          "visible_reasons",
+          "quality_score",
+          "priority",
+          "risk_labels",
+          "selection_status",
+          "claim_authorized"
+        ],
+        "properties": {
+          "candidate_id": {"type": "string"},
+          "source_id": {"type": "string"},
+          "source_file": {"type": "string"},
+          "start": {"type": "number", "minimum": 0},
+          "end": {"type": "number", "exclusiveMinimum": 0},
+          "contact_sheet": {"type": "string"},
+          "primary_use": {"type": ["string", "null"]},
+          "tags": {"type": "array", "items": {"type": "string"}},
+          "visible_reasons": {"type": "array", "items": {"type": "string"}},
+          "quality_score": {"type": ["integer", "null"], "minimum": 0, "maximum": 100},
+          "priority": {"type": "string"},
+          "risk_labels": {"type": "array", "items": {"type": "string"}},
+          "selection_status": {"enum": ["pending_review", "ineligible"]},
+          "claim_authorized": {"const": false}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# 本机结果、登录与运行产物，不进入工具箱。
+local/
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+.env
+.env.*
+!.env.example
+auth.json
+credentials.json
+cookies.json
+cookies.txt
+*.key
+*.pem
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.log

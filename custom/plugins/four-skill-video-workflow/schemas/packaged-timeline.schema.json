@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portable Packaged Timeline",
+  "type": "object",
+  "required": ["version", "video_id", "parent_timeline_sha256", "required_capabilities", "tracks", "transitions", "effects"],
+  "properties": {
+    "version": {"const": "2.0"},
+    "video_id": {"type": "string", "minLength": 1},
+    "seed": {"type": "integer"},
+    "template_id": {"type": "string", "minLength": 1},
+    "input_fingerprint": {"type": "string", "minLength": 1},
+    "canvas": {
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "duration_us": {"type": "integer", "minimum": 0},
+    "selection_signature": {"type": "string"},
+    "similarity": {"type": "number", "minimum": 0, "maximum": 1},
+    "parent_timeline_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "required_capabilities": {"type": "array", "items": {"$ref": "#/$defs/capability"}},
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["track_id", "type", "segments"],
+        "properties": {
+          "track_id": {"type": "string", "minLength": 1},
+          "type": {"enum": ["video", "voice", "music", "caption", "text", "overlay"]},
+          "segments": {"type": "array", "items": {"oneOf": [{"$ref": "#/$defs/roughcut_segment"}, {"$ref": "#/$defs/segment"}]}}
+        },
+        "additionalProperties": false
+      }
+    },
+    "transitions": {"type": "array", "items": {"$ref": "#/$defs/transition_operation"}},
+    "effects": {"type": "array", "items": {"$ref": "#/$defs/effect_operation"}}
+  },
+  "$defs": {
+    "capability": {
+      "type": "string",
+      "enum": ["audio.fade", "caption.basic_style", "effect.video_preset", "keyframe.transform", "speed.constant", "sticker.image", "text.basic", "transition.crossfade"]
+    },
+    "transition_operation": {
+      "type": "object",
+      "required": ["operation_id", "capability", "preset", "start_us", "end_us"],
+      "properties": {
+        "operation_id": {"type": "string", "minLength": 1},
+        "capability": {"const": "transition.crossfade"},
+        "preset": {"type": "string", "minLength": 1},
+        "start_us": {"type": "integer", "minimum": 0},
+        "end_us": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "effect_operation": {
+      "type": "object",
+      "required": ["operation_id", "capability", "preset", "start_us", "end_us"],
+      "properties": {
+        "operation_id": {"type": "string", "minLength": 1},
+        "capability": {"const": "effect.video_preset"},
+        "preset": {"type": "string", "minLength": 1},
+        "start_us": {"type": "integer", "minimum": 0},
+        "end_us": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "time_range": {
+      "type": "object",
+      "required": ["start_us", "end_us"],
+      "properties": {
+        "start_us": {"type": "integer", "minimum": 0},
+        "end_us": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "transform": {
+      "type": "object",
+      "required": ["x", "y", "scale_x", "scale_y", "rotation_deg"],
+      "properties": {
+        "x": {"type": "number"},
+        "y": {"type": "number"},
+        "scale_x": {"type": "number"},
+        "scale_y": {"type": "number"},
+        "rotation_deg": {"type": "number"}
+      },
+      "additionalProperties": false
+    },
+    "keyframe": {
+      "type": "object",
+      "required": ["offset_us", "property", "value"],
+      "properties": {
+        "offset_us": {"type": "integer", "minimum": 0},
+        "property": {"enum": ["x", "y", "scale_x", "scale_y", "rotation_deg", "opacity", "volume"]},
+        "value": {"type": "number"}
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source_id", "source_fingerprint"],
+          "properties": {
+            "source_id": {"type": "string", "minLength": 1},
+            "source_fingerprint": {"type": "string", "minLength": 1},
+            "operation": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "segment": {
+      "type": "object",
+      "required": ["segment_id", "asset_kind", "text", "source_range", "timeline_range", "volume", "opacity", "speed", "style_preset", "transform", "keyframes", "provenance"],
+      "properties": {
+        "segment_id": {"type": "string", "minLength": 1},
+        "asset_kind": {"enum": ["video", "audio", "text", "image"]},
+        "asset_path": {"type": "string", "minLength": 1},
+        "text": {"type": "string"},
+        "source_range": {"$ref": "#/$defs/time_range"},
+        "timeline_range": {"$ref": "#/$defs/time_range"},
+        "volume": {"type": "number", "minimum": 0},
+        "opacity": {"type": "number", "minimum": 0, "maximum": 1},
+        "speed": {"type": "number", "exclusiveMinimum": 0},
+        "style_preset": {"type": "string", "minLength": 1},
+        "transform": {"$ref": "#/$defs/transform"},
+        "keyframes": {"type": "array", "items": {"$ref": "#/$defs/keyframe"}},
+        "provenance": {"$ref": "#/$defs/provenance"}
+      },
+      "additionalProperties": false
+    },
+    "roughcut_segment": {
+      "type": "object",
+      "required": ["segment_id", "source_range", "timeline_range", "volume", "transform", "provenance"],
+      "properties": {
+        "segment_id": {"type": "string", "minLength": 1},
+        "source_range": {"$ref": "#/$defs/time_range"},
+        "timeline_range": {"$ref": "#/$defs/time_range"},
+        "volume": {"type": "number", "minimum": 0},
+        "transform": {"$ref": "#/$defs/transform"},
+        "provenance": {
+          "type": "object",
+          "required": ["source_id", "source_fingerprint"],
+          "properties": {
+            "source_id": {"type": "string", "minLength": 1},
+            "source_fingerprint": {"type": "string", "minLength": 1},
+            "operation": {"type": "string"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

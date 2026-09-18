@@ -1,0 +1,17 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "hook_seconds": 3.0,
+  "body_segment_seconds": 2.0,
+  "speed_min": 0.97,
+  "speed_max": 1.03,
+  "random_seed": 20260723,
+  "workers": 2,
+  "video_codec": "libx264",
+  "preset": "veryfast",
+  "crf": 23,
+  "audio_bitrate": "192k",
+  "duration_tolerance_seconds": 0.15,
+  "make_preview": true
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "TikTok Material Standardizer"
+  short_description: "Prepare and validate reusable TikTok product clips"
+  default_prompt: "Standardize this product media job and report unusable or missing material."

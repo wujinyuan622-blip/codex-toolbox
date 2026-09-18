@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Official Computer Use CapCut Evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "trust_level", "provider", "tool_identity", "run_id", "session_id", "observed_at", "variant_id", "transition_native_status", "scope_constraints", "app", "draft", "bindings", "steps", "snapshots", "screenshots", "checks"],
+  "properties": {
+    "version": {"const": "1.0"},
+    "trust_level": {"const": "host_reported_unverified"},
+    "provider": {"const": "openai_computer_use"},
+    "tool_identity": {"const": "computer-use-client.mjs@1.0.1000550"},
+    "run_id": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]{8,128}$"},
+    "session_id": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]{8,128}$"},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "variant_id": {"type": "string", "pattern": "^version_[0-9]{3}$"},
+    "transition_native_status": {"const": "not_verified_native"},
+    "scope_constraints": {"const": ["transition_motion_excluded_from_native_gate"]},
+    "app": {"type": "object", "additionalProperties": false, "required": ["bundle_id", "version"], "properties": {"bundle_id": {"const": "com.lemon.lvoverseas"}, "version": {"const": "9.1.0"}}},
+    "draft": {"type": "object", "additionalProperties": false, "required": ["draft_id", "observed_path", "published_path", "observed_sha256", "published_sha256"], "properties": {"draft_id": {"type": "string", "minLength": 1}, "observed_path": {"type": "string", "minLength": 1}, "published_path": {"type": "string", "minLength": 1}, "observed_sha256": {"$ref": "#/$defs/sha"}, "published_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}}},
+    "bindings": {"type": "object", "additionalProperties": false, "required": ["spec_path", "spec_sha256", "runtime_sha256", "node_sha256", "template_sha256"], "properties": {"spec_path": {"$ref": "#/$defs/relative_path"}, "spec_sha256": {"$ref": "#/$defs/sha"}, "runtime_sha256": {"$ref": "#/$defs/sha"}, "node_sha256": {"$ref": "#/$defs/sha"}, "template_sha256": {"$ref": "#/$defs/sha"}}},
+    "steps": {"type": "array", "minItems": 16, "items": {"type": "object", "additionalProperties": false, "required": ["name", "status"], "properties": {"name": {"enum": ["open_draft", "read_initial", "screenshot_before", "caption_off", "read_caption_off", "caption_on", "read_caption_restored", "packaging_off", "read_packaging_off", "packaging_on", "read_packaging_restored", "save", "close", "reopen", "read_reopened", "screenshot_after"]}, "status": {"const": "passed"}}}},
+    "snapshots": {"type": "object", "additionalProperties": false, "required": ["initial", "caption_off", "caption_restored", "packaging_off", "packaging_restored", "reopened"], "properties": {"initial": {"$ref": "#/$defs/snapshot"}, "caption_off": {"$ref": "#/$defs/snapshot"}, "caption_restored": {"$ref": "#/$defs/snapshot"}, "packaging_off": {"$ref": "#/$defs/snapshot"}, "packaging_restored": {"$ref": "#/$defs/snapshot"}, "reopened": {"$ref": "#/$defs/snapshot"}}},
+    "screenshots": {"type": "object", "additionalProperties": false, "required": ["before", "after"], "properties": {"before": {"$ref": "#/$defs/file_ref"}, "after": {"$ref": "#/$defs/file_ref"}}},
+    "checks": {"const": ["six_core_tracks", "caption_toggle", "dynamic_packaging_toggle", "save_close_reopen"]}
+  },
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "relative_path": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.).+"},
+    "file_ref": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"], "properties": {"path": {"$ref": "#/$defs/relative_path"}, "sha256": {"$ref": "#/$defs/sha"}}},
+    "snapshot": {"type": "object", "additionalProperties": false, "required": ["main_video", "caption_motion", "dynamic_packaging", "voiceover", "bgm", "sfx"], "properties": {"main_video": {"type": "array", "items": {"type": "string"}}, "caption_motion": {"type": "array", "items": {"type": "string"}}, "dynamic_packaging": {"type": "array", "items": {"type": "string"}}, "voiceover": {"type": "array", "items": {"type": "string"}}, "bgm": {"type": "array", "items": {"type": "string"}}, "sfx": {"type": "array", "items": {"type": "string"}}}}
+  }
+}

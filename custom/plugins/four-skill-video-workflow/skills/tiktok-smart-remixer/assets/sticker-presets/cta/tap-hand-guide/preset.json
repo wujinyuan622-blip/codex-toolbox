@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "preset_id": "cta.tap_hand_guide",
+  "display_name": "黄色手指点击引导",
+  "status": "approved",
+  "approved_at": "2026-08-11",
+  "category": "cta",
+  "provenance": {
+    "kind": "library_asset_recomposition",
+    "source_preset_id": "recommend.cat_double_point",
+    "source_asset": "hand-right.png"
+  },
+  "canvas": {
+    "width": 520,
+    "height": 620,
+    "fps": 30,
+    "duration_us": 1000000
+  },
+  "assets": {
+    "static": "sticker.png",
+    "alpha_video": "preview-alpha.mov",
+    "review_video": "preview.mp4",
+    "layers": [
+      {"id": "hand", "file": "hand.png", "x": 150, "y": 70, "width": 279, "height": 355, "z": 0},
+      {"id": "tap-ring", "file": "tap-ring.png", "x": 148, "y": 412, "width": 100, "height": 100, "z": 1}
+    ]
+  },
+  "motion": {
+    "enter": {"kind": "cut", "duration_us": 0},
+    "loop": {
+      "kind": "press_down_with_tap_rings",
+      "period_us": 1000000,
+      "frame_count": 30,
+      "press_distance_px": 24,
+      "targets": ["hand", "tap-ring"]
+    },
+    "exit": {"kind": "cut", "duration_us": 0}
+  },
+  "duration_policy": {
+    "mode": "loopable",
+    "min_duration_us": 1000000,
+    "preferred_duration_us": 2000000,
+    "max_duration_us": 3000000,
+    "cycle_us": 1000000,
+    "anchor": "scene_end"
+  },
+  "placement": {
+    "anchor": "bottom_left",
+    "fallback_anchors": ["bottom_right", "left_center", "right_center"],
+    "reference_canvas": {"width": 1080, "height": 1920},
+    "default_x": 0,
+    "default_y": 1120,
+    "default_width": 420,
+    "safe_area": {"top": 80, "right": 80, "bottom": 240, "left": 0},
+    "contact_point": {"x": 198, "y": 462},
+    "allow_horizontal_mirror": true
+  },
+  "scene_rules": {
+    "allow_roles": ["Product", "Offer", "CTA"],
+    "deny_roles": ["Hook", "Problem", "Risk"],
+    "semantic_tags": ["purchase_guidance", "click", "tap", "product_link"],
+    "max_simultaneous": 1
+  },
+  "integration": {
+    "catalog_lookup": "available",
+    "manual_overlay": "preview-alpha.mov",
+    "automatic_timeline_expansion": "not_implemented",
+    "native_editability": "unverified"
+  },
+  "sha256": {
+    "hand.png": "abde0b0c0fc5d9c541ed126759da1765253a837533acb197a0d9350430f4d910",
+    "tap-ring.png": "09adca081bd6a1871826ffe62efeb297efca0ca7c99a414f28c0377b985dd3be",
+    "sticker.png": "1f16582b79f43f5d20a7ff02164203b8afaaaa4877229f5790ce0047ddb45996",
+    "preview-alpha.mov": "9b68a03f2faabb876a99ffba2e7c5b5546118fd14e2a7158f2b51b520d65d392",
+    "preview.mp4": "caff8a81d043f4fedbe20139da8afb154e00309aeadfceb89536f87b6d8d5697"
+  }
+}

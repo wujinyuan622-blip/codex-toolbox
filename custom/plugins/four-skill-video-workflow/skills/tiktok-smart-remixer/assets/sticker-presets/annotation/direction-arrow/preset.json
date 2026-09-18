@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "preset_id": "annotation.direction_arrow",
+  "display_name": "红白立体向下指引箭头",
+  "status": "approved",
+  "approved_at": "2026-08-11",
+  "category": "annotation",
+  "provenance": {
+    "kind": "programmatic_original_design",
+    "design": "red_white_3d_downward_arrow",
+    "reference_video_sha256": "5ed6b3d9dd2f1fdd2abb2e63e223e1763cb9384f448730dac0ae6e430cc7cb92",
+    "review_excerpt_start_us": 29000000
+  },
+  "canvas": {
+    "width": 420,
+    "height": 560,
+    "fps": 30,
+    "duration_us": 1000000
+  },
+  "assets": {
+    "static": "sticker.png",
+    "alpha_video": "preview-alpha.mov",
+    "review_video": "preview.mp4",
+    "layers": [
+      {"id": "arrow", "file": "arrow.png", "x": 0, "y": 0, "width": 420, "height": 560, "z": 0}
+    ]
+  },
+  "motion": {
+    "enter": {"kind": "quick_pop", "duration_us": 180000},
+    "loop": {
+      "kind": "downward_nudge_with_gloss",
+      "repeat": 1,
+      "frame_count": 30,
+      "cycle_duration_us": 1000000,
+      "targets": ["arrow"]
+    },
+    "exit": {"kind": "return_to_origin", "duration_us": 180000}
+  },
+  "duration_policy": {
+    "mode": "loopable",
+    "min_duration_us": 1000000,
+    "preferred_duration_us": 2000000,
+    "max_duration_us": 3000000,
+    "cycle_duration_us": 1000000,
+    "anchor": "highlight",
+    "speed_range": [0.9, 1.1]
+  },
+  "placement": {
+    "anchor": "top_center",
+    "fallback_anchors": ["left_center", "right_center", "bottom_center"],
+    "reference_canvas": {"width": 1080, "height": 1920},
+    "default_x": 430,
+    "default_y": 360,
+    "default_width": 220,
+    "allow_rotation_degrees": [0, 90, 180, 270],
+    "safe_area": {"top": 100, "right": 80, "bottom": 320, "left": 80}
+  },
+  "scene_rules": {
+    "allow_roles": ["Product", "Demo", "Proof", "Offer", "CTA"],
+    "deny_roles": ["Problem", "Risk"],
+    "semantic_tags": ["product_pointer", "ingredient_pointer", "button_guidance", "recommendation"],
+    "max_simultaneous": 1
+  },
+  "integration": {
+    "catalog_lookup": "available",
+    "manual_overlay": "preview-alpha.mov",
+    "automatic_timeline_expansion": "not_implemented",
+    "native_editability": "unverified"
+  },
+  "sha256": {
+    "arrow.png": "225f3067f09e018177b290d6480bf65ef5d03cd68d950d8ac8809660d08ca9e1",
+    "sticker.png": "da3e23cc234b804d74853e2035140eacd0018bb34d86d68eabe7ac755e08e3b5",
+    "preview-alpha.mov": "1e179a40190d7d21795a882ce349b91d2d6744667f9e4ce38c25891ab88b207b",
+    "preview.mp4": "a17fd8915e3d55c48697e51a706e013d091326c518a4e97abd155da66270bf31"
+  }
+}

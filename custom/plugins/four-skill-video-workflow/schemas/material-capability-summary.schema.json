@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skill 2 Material Capability Summary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_id", "job_id", "revision", "generated_at", "produced_by", "input_refs", "extensions", "version", "variant_count", "role_capacity", "dimension_capacity", "replacement_pool_count", "gaps"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "artifact_id": {"const": "material_capability_summary"},
+    "job_id": {"$ref": "#/$defs/id"},
+    "revision": {"type": "integer", "minimum": 1},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "produced_by": {"$ref": "#/$defs/producer"},
+    "input_refs": {"type": "array", "minItems": 4, "items": {"$ref": "#/$defs/ref"}},
+    "extensions": {"type": "object"},
+    "version": {"const": "1.0"},
+    "variant_count": {"type": "integer", "minimum": 1},
+    "role_capacity": {"type": "array", "minItems": 8, "maxItems": 8, "items": {"$ref": "#/$defs/role_capacity"}},
+    "dimension_capacity": {"type": "array", "items": {"$ref": "#/$defs/dimension_capacity"}},
+    "replacement_pool_count": {"type": "integer", "minimum": 0},
+    "gaps": {"type": "array", "items": {"$ref": "#/$defs/gap"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+    "producer": {"type": "object", "additionalProperties": false, "required": ["stage", "module", "version"], "properties": {"stage": {"const": "02_proposal"}, "module": {"const": "tiktok-script-builder"}, "version": {"type": "string", "minLength": 1}}},
+    "ref": {"type": "object", "additionalProperties": false, "required": ["ref_type", "ref_id", "revision"], "properties": {"ref_type": {"const": "artifact"}, "ref_id": {"enum": ["purpose_match_index", "replacement_pools", "material_coverage", "material_gap_report"]}, "revision": {"type": "integer", "minimum": 1}}},
+    "role_capacity": {"type": "object", "additionalProperties": false, "required": ["role", "visually_qualified_count", "unique_source_count", "unique_range_count", "unique_subject_variant_count", "estimated_source_reuse", "estimated_exact_range_reuse", "reuse_pressure"], "properties": {"role": {"enum": ["Hook", "Problem", "Product", "Demo", "Result", "Proof", "Offer", "CTA"]}, "visually_qualified_count": {"type": "integer", "minimum": 0}, "unique_source_count": {"type": "integer", "minimum": 0}, "unique_range_count": {"type": "integer", "minimum": 0}, "unique_subject_variant_count": {"type": "integer", "minimum": 0}, "estimated_source_reuse": {"type": "integer", "minimum": 0}, "estimated_exact_range_reuse": {"type": "integer", "minimum": 0}, "reuse_pressure": {"enum": ["blocking", "high", "low"]}}},
+    "dimension_capacity": {"type": "object", "additionalProperties": false, "required": ["dimension", "visually_qualified_count", "unique_source_count", "unique_range_count", "unique_subject_variant_count", "estimated_source_reuse", "estimated_exact_range_reuse", "reuse_pressure"], "properties": {"dimension": {"type": "string", "minLength": 1}, "visually_qualified_count": {"type": "integer", "minimum": 0}, "unique_source_count": {"type": "integer", "minimum": 0}, "unique_range_count": {"type": "integer", "minimum": 0}, "unique_subject_variant_count": {"type": "integer", "minimum": 0}, "estimated_source_reuse": {"type": "integer", "minimum": 0}, "estimated_exact_range_reuse": {"type": "integer", "minimum": 0}, "reuse_pressure": {"enum": ["blocking", "high", "low"]}}},
+    "gap": {"type": "object", "additionalProperties": false, "required": ["dimension", "label", "visually_qualified_count", "severity", "reuse_risk"], "properties": {"dimension": {"type": "string"}, "label": {"type": "string"}, "visually_qualified_count": {"type": "integer", "minimum": 0}, "severity": {"enum": ["blocking", "low_capacity"]}, "reuse_risk": {"enum": ["high", "low"]}}}
+  }
+}

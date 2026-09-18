@@ -1,0 +1,417 @@
+{
+  "version": "1.0",
+  "catalog_id": "tiktok_sfx_packaging_v1",
+  "assets": [
+    {
+      "asset_id": "sfx_vocal_pain_scream_male_0548",
+      "family": "vocal",
+      "file": "vocal/sfx_vocal_pain_scream_male_0548.mp3",
+      "sha256": "df3215f1634625a0dc950580ba3c5996615de60f4b1c94c2f47a41ff0b7427b5",
+      "duration_us": 1253875,
+      "semantic_tags": [
+        "疼痛",
+        "尖叫",
+        "男性",
+        "强反应"
+      ],
+      "compatible_cues": [
+        "vocal.pain_scream_male",
+        "pain_reaction"
+      ],
+      "default_gain_db": -16.0,
+      "forbidden_contexts": [
+        "产品效果证明",
+        "舒缓结果",
+        "CTA"
+      ],
+      "content_review_status": "approved",
+      "license_status": "commercial_use_confirmed",
+      "production_eligible": true,
+      "provenance": {
+        "source_collection": "<PRIVATE_SOURCE_COLLECTION>",
+        "source_filename": "<PRIVATE_SOURCE_FILENAME>",
+        "content_approved_at": "2026-08-14",
+        "license_confirmed_at": "2026-08-14",
+        "confirmed_by": "user",
+        "use_scope": "TikTok商业带货视频及本地插件音效预设库"
+      }
+    },
+    {
+      "asset_id": "sfx_vocal_sigh_male_0549",
+      "family": "vocal",
+      "file": "vocal/sfx_vocal_sigh_male_0549.mp3",
+      "sha256": "b6c60b61447b299a15a398b6a9bf5285082e232b493a138c3f5644a70eae8110",
+      "duration_us": 862000,
+      "semantic_tags": [
+        "叹气",
+        "疲惫",
+        "男性",
+        "无奈"
+      ],
+      "compatible_cues": [
+        "vocal.sigh_male",
+        "fatigue_reaction"
+      ],
+      "default_gain_db": -15.0,
+      "forbidden_contexts": [
+        "产品效果证明",
+        "强CTA"
+      ],
+      "content_review_status": "approved",
+      "license_status": "commercial_use_confirmed",
+      "production_eligible": true,
+      "provenance": {
+        "source_collection": "<PRIVATE_SOURCE_COLLECTION>",
+        "source_filename": "<PRIVATE_SOURCE_FILENAME>",
+        "content_approved_at": "2026-08-14",
+        "license_confirmed_at": "2026-08-14",
+        "confirmed_by": "user",
+        "use_scope": "TikTok商业带货视频及本地插件音效预设库"
+      }
+    },
+    {
+      "asset_id": "sfx_vocal_comic_reaction_male_0550",
+      "family": "vocal",
+      "file": "vocal/sfx_vocal_comic_reaction_male_0550.mp3",
+      "sha256": "79f317390a1327065ce1faa1960f2b6ceed4754329a55356e8d093dabad1044c",
+      "duration_us": 1541188,
+      "semantic_tags": [
+        "笑声",
+        "滑稽",
+        "男性",
+        "轻松"
+      ],
+      "compatible_cues": [
+        "vocal.comic_reaction_male",
+        "comic_reaction"
+      ],
+      "default_gain_db": -16.0,
+      "forbidden_contexts": [
+        "严肃疼痛陈述",
+        "医学信息",
+        "强CTA"
+      ],
+      "content_review_status": "approved",
+      "license_status": "commercial_use_confirmed",
+      "production_eligible": true,
+      "provenance": {
+        "source_collection": "<PRIVATE_SOURCE_COLLECTION>",
+        "source_filename": "<PRIVATE_SOURCE_FILENAME>",
+        "content_approved_at": "2026-08-14",
+        "license_confirmed_at": "2026-08-14",
+        "confirmed_by": "user",
+        "use_scope": "TikTok商业带货视频及本地插件音效预设库"
+      }
+    },
+    {
+      "asset_id": "sfx_vocal_gasp_female_0552",
+      "family": "vocal",
+      "file": "vocal/sfx_vocal_gasp_female_0552.mp3",
+      "sha256": "08c5355f147360ab317ea6c22e2e49552c28c2f90d9c339b64fd82f95c0c3e4f",
+      "duration_us": 1097125,
+      "semantic_tags": [
+        "倒吸气",
+        "惊讶",
+        "女性",
+        "疼痛刺激"
+      ],
+      "compatible_cues": [
+        "vocal.gasp_female",
+        "surprise_reaction",
+        "pain_gasp"
+      ],
+      "default_gain_db": -16.0,
+      "forbidden_contexts": [
+        "连续重复",
+        "口播首词重叠",
+        "产品效果证明"
+      ],
+      "content_review_status": "approved",
+      "license_status": "commercial_use_confirmed",
+      "production_eligible": true,
+      "provenance": {
+        "source_collection": "<PRIVATE_SOURCE_COLLECTION>",
+        "source_filename": "<PRIVATE_SOURCE_FILENAME>",
+        "content_approved_at": "2026-08-14",
+        "license_confirmed_at": "2026-08-14",
+        "confirmed_by": "user",
+        "use_scope": "TikTok商业带货视频及本地插件音效预设库"
+      }
+    },
+    {
+      "asset_id": "sfx_vocal_sigh_female_0553",
+      "family": "vocal",
+      "file": "vocal/sfx_vocal_sigh_female_0553.mp3",
+      "sha256": "e0d3b335d0351c54bbfb0626a77bb12cd74a8ee2f23d07c367966a876cf75ea9",
+      "duration_us": 862000,
+      "semantic_tags": [
+        "叹气",
+        "疲惫",
+        "女性",
+        "情绪释放"
+      ],
+      "compatible_cues": [
+        "vocal.sigh_female",
+        "fatigue_reaction"
+      ],
+      "default_gain_db": -15.0,
+      "forbidden_contexts": [
+        "产品效果证明",
+        "强CTA"
+      ],
+      "content_review_status": "approved",
+      "license_status": "commercial_use_confirmed",
+      "production_eligible": true,
+      "provenance": {
+        "source_collection": "<PRIVATE_SOURCE_COLLECTION>",
+        "source_filename": "<PRIVATE_SOURCE_FILENAME>",
+        "content_approved_at": "2026-08-14",
+        "license_confirmed_at": "2026-08-14",
+        "confirmed_by": "user",
+        "use_scope": "TikTok商业带货视频及本地插件音效预设库"
+      }
+    },
+    {
+      "asset_id": "sfx_music_comic_transition_0541",
+      "family": "music",
+      "file": "music/sfx_music_comic_transition_0541.mp3",
+      "sha256": "a56a1504ebd464a7d3dc44fee6e35c7aeb8e5567c6eb9ccf6fb83ca37dd71290",
+      "duration_us": 2716688,
+      "semantic_tags": [
+        "短音乐句",
+        "滑稽",
+        "俏皮",
+        "轻悬念"
+      ],
+      "compatible_cues": [
+        "music.comic_transition_sting",
+        "comic_transition"
+      ],
+      "default_gain_db": -17.0,
+      "forbidden_contexts": [
+        "方向性whoosh",
+        "严肃信息",
+        "高端氛围"
+      ],
+      "content_review_status": "approved",
+      "license_status": "commercial_use_confirmed",
+      "production_eligible": true,
+      "provenance": {
+        "source_collection": "<PRIVATE_SOURCE_COLLECTION>",
+        "source_filename": "<PRIVATE_SOURCE_FILENAME>",
+        "content_approved_at": "2026-08-14",
+        "license_confirmed_at": "2026-08-14",
+        "confirmed_by": "user",
+        "use_scope": "TikTok商业带货视频及本地插件音效预设库"
+      }
+    },
+    {
+      "asset_id": "sfx_ui_bright_chime_0547",
+      "family": "ui",
+      "file": "ui/sfx_ui_bright_chime_0547.mp3",
+      "sha256": "9e3b5168b20c8a93835e5d0297c98a53db4eda74f1e6979ecab5cde1219b8de1",
+      "duration_us": 1071000,
+      "semantic_tags": [
+        "明亮",
+        "钟琴",
+        "发现感",
+        "产品亮相"
+      ],
+      "compatible_cues": [
+        "ui.bright_chime",
+        "product_reveal_chime",
+        "positive_chime"
+      ],
+      "default_gain_db": -14.0,
+      "forbidden_contexts": [
+        "方向性转场",
+        "疼痛冲击",
+        "铃声叠加"
+      ],
+      "content_review_status": "approved",
+      "license_status": "commercial_use_confirmed",
+      "production_eligible": true,
+      "provenance": {
+        "source_collection": "<PRIVATE_SOURCE_COLLECTION>",
+        "source_filename": "<PRIVATE_SOURCE_FILENAME>",
+        "content_approved_at": "2026-08-14",
+        "license_confirmed_at": "2026-08-14",
+        "confirmed_by": "user",
+        "use_scope": "TikTok商业带货视频及本地插件音效预设库"
+      }
+    },
+    {
+      "asset_id": "sfx_ui_notification_chime_0554",
+      "family": "ui",
+      "file": "ui/sfx_ui_notification_chime_0554.mp3",
+      "sha256": "21f6fd673b99e573c65dc91c0a729d6b020d5e2ba2f0bc6fa06218c2178c6d75",
+      "duration_us": 1253875,
+      "semantic_tags": [
+        "通知",
+        "提醒",
+        "到达",
+        "CTA"
+      ],
+      "compatible_cues": [
+        "ui.notification_chime",
+        "cta_notification",
+        "completion_notification"
+      ],
+      "default_gain_db": -15.0,
+      "forbidden_contexts": [
+        "ui.tap",
+        "疼痛冲击",
+        "舒缓氛围"
+      ],
+      "content_review_status": "approved",
+      "license_status": "commercial_use_confirmed",
+      "production_eligible": true,
+      "provenance": {
+        "source_collection": "<PRIVATE_SOURCE_COLLECTION>",
+        "source_filename": "<PRIVATE_SOURCE_FILENAME>",
+        "content_approved_at": "2026-08-14",
+        "license_confirmed_at": "2026-08-14",
+        "confirmed_by": "user",
+        "use_scope": "TikTok商业带货视频及本地插件音效预设库"
+      }
+    },
+    {
+      "asset_id": "sfx_crowd_applause_cheer_0540",
+      "family": "crowd",
+      "file": "crowd/sfx_crowd_applause_cheer_0540.mp3",
+      "sha256": "79904f5e4fa846d6d60121ba8e8624816bf531bab78b9b956bb85198ffbe9fcd",
+      "duration_us": 2246500,
+      "semantic_tags": [
+        "掌声",
+        "欢呼",
+        "庆祝",
+        "认可"
+      ],
+      "compatible_cues": [
+        "crowd.applause_cheer",
+        "celebration"
+      ],
+      "default_gain_db": -20.0,
+      "forbidden_contexts": [
+        "销量证明",
+        "用户见证",
+        "严肃疼痛陈述"
+      ],
+      "content_review_status": "approved",
+      "license_status": "commercial_use_confirmed",
+      "production_eligible": true,
+      "provenance": {
+        "source_collection": "<PRIVATE_SOURCE_COLLECTION>",
+        "source_filename": "<PRIVATE_SOURCE_FILENAME>",
+        "content_approved_at": "2026-08-14",
+        "license_confirmed_at": "2026-08-14",
+        "confirmed_by": "user",
+        "use_scope": "TikTok商业带货视频及本地插件音效预设库"
+      }
+    },
+    {
+      "asset_id": "sfx_music_negative_trombone_0542",
+      "family": "music",
+      "file": "music/sfx_music_negative_trombone_0542.mp3",
+      "sha256": "927b4929fff317ee27648125bdab41c0c2ccde96f8c875354ed8e0e53066c580",
+      "duration_us": 2298750,
+      "semantic_tags": [
+        "铜管",
+        "失败",
+        "尴尬",
+        "问题感"
+      ],
+      "compatible_cues": [
+        "music.negative_trombone_sting",
+        "negative_sting",
+        "problem_emphasis"
+      ],
+      "default_gain_db": -17.0,
+      "forbidden_contexts": [
+        "产品亮相",
+        "正向结果",
+        "购买CTA"
+      ],
+      "content_review_status": "approved",
+      "license_status": "commercial_use_confirmed",
+      "production_eligible": true,
+      "provenance": {
+        "source_collection": "<PRIVATE_SOURCE_COLLECTION>",
+        "source_filename": "<PRIVATE_SOURCE_FILENAME>",
+        "content_approved_at": "2026-08-14",
+        "license_confirmed_at": "2026-08-14",
+        "confirmed_by": "user",
+        "use_scope": "TikTok商业带货视频及本地插件音效预设库"
+      }
+    },
+    {
+      "asset_id": "sfx_music_soft_keyboard_0555",
+      "family": "music",
+      "file": "music/sfx_music_soft_keyboard_0555.mp3",
+      "sha256": "d716534aa5a584e3c50eb04d1a499d49479c2ced2c508c75f305cb6bf60171ef",
+      "duration_us": 1332188,
+      "semantic_tags": [
+        "钢琴",
+        "温和",
+        "轻盈",
+        "柔和提示"
+      ],
+      "compatible_cues": [
+        "music.soft_keyboard_sting",
+        "soft_emphasis"
+      ],
+      "default_gain_db": -16.0,
+      "forbidden_contexts": [
+        "whoosh",
+        "impact_hit",
+        "强CTA"
+      ],
+      "content_review_status": "approved",
+      "license_status": "commercial_use_confirmed",
+      "production_eligible": true,
+      "provenance": {
+        "source_collection": "<PRIVATE_SOURCE_COLLECTION>",
+        "source_filename": "<PRIVATE_SOURCE_FILENAME>",
+        "content_approved_at": "2026-08-14",
+        "license_confirmed_at": "2026-08-14",
+        "confirmed_by": "user",
+        "use_scope": "TikTok商业带货视频及本地插件音效预设库"
+      }
+    },
+    {
+      "asset_id": "sfx_ui_electronic_notification_0556",
+      "family": "ui",
+      "file": "ui/sfx_ui_electronic_notification_0556.mp3",
+      "sha256": "6cfb4a852c4196fb29cdb8a655f5912f02a662ad4e4733a29104761001aee247",
+      "duration_us": 3683250,
+      "semantic_tags": [
+        "电子乐句",
+        "提醒",
+        "活泼",
+        "优惠提示"
+      ],
+      "compatible_cues": [
+        "ui.electronic_notification_jingle",
+        "cta_notification_jingle",
+        "offer_notification"
+      ],
+      "default_gain_db": -18.0,
+      "forbidden_contexts": [
+        "ui.tap",
+        "瞬时点击",
+        "口播密集段"
+      ],
+      "content_review_status": "approved",
+      "license_status": "commercial_use_confirmed",
+      "production_eligible": true,
+      "provenance": {
+        "source_collection": "<PRIVATE_SOURCE_COLLECTION>",
+        "source_filename": "<PRIVATE_SOURCE_FILENAME>",
+        "content_approved_at": "2026-08-14",
+        "license_confirmed_at": "2026-08-14",
+        "confirmed_by": "user",
+        "use_scope": "TikTok商业带货视频及本地插件音效预设库"
+      }
+    }
+  ]
+}

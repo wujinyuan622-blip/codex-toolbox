@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Product Intake Facts",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_id", "job_id", "revision", "generated_at", "facts", "extensions"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "artifact_id": {"const": "product_facts"},
+    "job_id": {"$ref": "#/$defs/id"},
+    "revision": {"type": "integer", "minimum": 1},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["fact_id", "category", "statement", "evidence_image_ids", "evidence_level", "status", "allowed_wording"],
+        "properties": {
+          "fact_id": {"type": "string", "pattern": "^fact_[0-9]{3,}$"},
+          "category": {"enum": ["product_attribute", "ingredient", "usage", "effect", "promotion"]},
+          "statement": {"type": "string", "minLength": 1},
+          "evidence_image_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+          "evidence_level": {"enum": ["visible", "human_confirmed", "inferred"]},
+          "status": {"enum": ["approved", "restricted", "rejected"]},
+          "allowed_wording": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "extensions": {"type": "object"}
+  },
+  "$defs": {"id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"}}
+}

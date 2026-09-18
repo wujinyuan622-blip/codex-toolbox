@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skill 2 Creative Intent", "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "artifact_id", "job_id", "revision", "generated_at", "produced_by", "input_refs", "extensions", "version", "script_id", "script_revision", "intents"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "artifact_id": {"const": "creative_intent"}, "job_id": {"type": "string"}, "revision": {"type": "integer", "minimum": 1}, "generated_at": {"type": "string", "format": "date-time"}, "produced_by": {"type": "object"}, "input_refs": {"type": "array", "minItems": 3}, "extensions": {"type": "object"}, "version": {"const": "1.0"}, "script_id": {"type": "string"}, "script_revision": {"type": "integer", "minimum": 1},
+    "intents": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/intent"}}
+  },
+  "$defs": {
+    "range": {"type": "object", "additionalProperties": false, "required": ["start_us", "end_us"], "properties": {"start_us": {"type": "integer", "minimum": 0}, "end_us": {"type": "integer", "minimum": 1}}},
+    "intent": {"type": "object", "additionalProperties": false, "required": ["variant_id", "scene_id", "beat_id", "spoken_phrase", "timeline_range", "motion", "caption", "sticker", "effect", "sfx", "transition", "avoid", "emotional_rhythm", "visual_priority"], "properties": {"variant_id": {"type": "string"}, "scene_id": {"type": "string"}, "beat_id": {"type": "string"}, "spoken_phrase": {"type": "string"}, "timeline_range": {"$ref": "#/$defs/range"}, "motion": {"type": "object"}, "caption": {"type": "object"}, "sticker": {"type": "object"}, "effect": {"type": "object"}, "sfx": {"type": "object"}, "transition": {"type": "object"}, "avoid": {"type": "array"}, "emotional_rhythm": {"type": "string"}, "visual_priority": {"type": "string"}}}
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "V2 Job",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "job_id", "workflow_version", "created_at", "product_ref", "platform", "language", "canvas", "fps", "target_duration_us", "variant_count", "runtimes", "templates", "extensions"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "job_id": {"type": "string", "minLength": 1},
+    "workflow_version": {"type": "string", "minLength": 1},
+    "test_mode": {"type": "boolean"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "product_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["product_id"],
+      "properties": {"product_id": {"type": "string", "minLength": 1}}
+    },
+    "platform": {"type": "string", "minLength": 1},
+    "language": {"type": "string", "minLength": 2},
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1}
+      }
+    },
+    "fps": {"type": "number", "exclusiveMinimum": 0},
+    "target_duration_us": {"type": ["integer", "null"], "minimum": 1},
+    "variant_count": {"type": "integer", "minimum": 1},
+    "runtimes": {"$ref": "#/$defs/runtime_references"},
+    "templates": {"$ref": "#/$defs/template_references"},
+    "extensions": {"type": "object"}
+  },
+  "$defs": {
+    "runtime_references": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ffmpeg", "hyperframes", "capcut"],
+      "properties": {
+        "ffmpeg": {"type": ["string", "null"]},
+        "hyperframes": {"type": ["string", "null"]},
+        "capcut": {"type": ["string", "null"]},
+        "audio": {"type": ["string", "null"]},
+        "packaging": {"type": ["string", "null"]}
+      }
+    },
+    "template_references": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["audio", "packaging", "capcut"],
+      "properties": {
+        "audio": {"type": ["string", "null"]},
+        "packaging": {"type": ["string", "null"]},
+        "capcut": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

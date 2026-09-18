@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Remix Batch",
+  "type": "object",
+  "required": ["version", "run_id", "job_id", "requested_count", "input_fingerprint", "status"],
+  "anyOf": [
+    {"required": ["versions"], "properties": {"version": {"const": "1.0"}}},
+    {"required": ["variants", "mode", "decisions", "edit_decisions"], "properties": {"version": {"const": "2.0"}}}
+  ],
+  "properties": {
+    "version": {"type": "string"},
+    "run_id": {"type": "string"},
+    "job_id": {"type": "string"},
+    "requested_count": {"type": "integer", "minimum": 5, "maximum": 100},
+    "input_fingerprint": {"type": "string"},
+    "versions": {
+      "type": "array",
+      "items": {"$ref": "timeline.schema.json"}
+    },
+    "status": {"enum": ["pending", "running", "completed", "failed"]},
+    "variants": {"type": "array", "items": {"type": "string", "pattern": "^version_[0-9]{3}$"}},
+    "mode": {"enum": ["material_swap", "voice_variant", "music_variant", "package_variant"]},
+    "edit_decisions": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+      "properties": {
+        "path": {"const": "artifacts/06_edit/edit_decisions.json"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["decision_id", "variant_id", "timeline_path", "timeline_sha256"],
+        "properties": {
+          "decision_id": {"type": "string", "pattern": "^decision_[0-9]{3}$"},
+          "variant_id": {"type": "string", "pattern": "^version_[0-9]{3}$"},
+          "timeline_path": {"type": "string", "pattern": "^renders/variants/version_[0-9]{3}/timeline\\.json$"},
+          "timeline_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

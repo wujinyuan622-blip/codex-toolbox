@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "preset_id": "recommend.cat_double_point",
+  "display_name": "惊讶小猫双手下指推荐",
+  "status": "approved",
+  "category": "recommend",
+  "approved_at": "2026-08-10",
+  "provenance": {
+    "kind": "user_reference_pixel_reconstruction",
+    "reference_name": "<PRIVATE_REFERENCE_NAME>",
+    "reference_range_us": {
+      "start_us": 24350000,
+      "end_us": 24850000
+    }
+  },
+  "canvas": {
+    "width": 610,
+    "height": 760,
+    "fps": 30,
+    "duration_us": 1500000
+  },
+  "assets": {
+    "static": "sticker.png",
+    "alpha_video": "preview-alpha.mov",
+    "review_video": "preview.mp4",
+    "layers": [
+      {
+        "id": "cat",
+        "file": "cat.png",
+        "x": 195,
+        "y": 90,
+        "width": 354,
+        "height": 415,
+        "z": 0
+      },
+      {
+        "id": "hand-left",
+        "file": "hand-left.png",
+        "x": 137,
+        "y": 351,
+        "width": 152,
+        "height": 220,
+        "z": 1
+      },
+      {
+        "id": "hand-right",
+        "file": "hand-right.png",
+        "x": 287,
+        "y": 439,
+        "width": 164,
+        "height": 209,
+        "z": 1
+      }
+    ]
+  },
+  "motion": {
+    "enter": {
+      "kind": "cut",
+      "duration_us": 0
+    },
+    "loop": {
+      "kind": "reference_frame_cycle",
+      "period_us": 500000,
+      "frame_count": 15,
+      "targets": [
+        "hand-left",
+        "hand-right"
+      ]
+    },
+    "exit": {
+      "kind": "cut",
+      "duration_us": 0
+    }
+  },
+  "duration_policy": {
+    "mode": "loopable",
+    "min_duration_us": 1000000,
+    "preferred_duration_us": 2000000,
+    "max_duration_us": 4000000,
+    "cycle_us": 500000,
+    "anchor": "scene_start"
+  },
+  "placement": {
+    "anchor": "top_right",
+    "fallback_anchors": [
+      "top_left",
+      "right_center"
+    ],
+    "reference_canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "default_x": 775,
+    "default_y": 40,
+    "default_width": 305,
+    "safe_area": {
+      "top": 40,
+      "right": 0,
+      "bottom": 320,
+      "left": 80
+    }
+  },
+  "scene_rules": {
+    "allow_roles": [
+      "Product",
+      "Demo",
+      "Proof"
+    ],
+    "deny_roles": [
+      "Problem",
+      "Risk",
+      "Offer",
+      "CTA"
+    ],
+    "semantic_tags": [
+      "product_showcase",
+      "recommendation",
+      "look_here"
+    ],
+    "max_simultaneous": 1
+  },
+  "integration": {
+    "catalog_lookup": "available",
+    "manual_overlay": "preview-alpha.mov",
+    "automatic_timeline_expansion": "not_implemented",
+    "native_editability": "unverified"
+  },
+  "sha256": {
+    "cat.png": "e70031688adb3e1ef556b603c1970c57424100573a5fb01caab0596f1dcf4fbf",
+    "hand-left.png": "be74872f9a865c8e245887abc43dbde7bc31bd7a2dc15be26e703885f18f80f0",
+    "hand-right.png": "20341aba7b4224f073eb6b4603cca3d1541695bf37ed275d56d5e4d46fedaf26",
+    "sticker.png": "6ac70f7865dbbd04f578495f252a10d42fd4bba2587c3bd002b8ceaac66449d1",
+    "preview.mp4": "36578980b816017e4a1cb1d4374fc94a0e0278442e24b57624fa49ad94244ff5",
+    "preview-alpha.mov": "377a2bc111e1f49f4ce0846c6f7f1cbae4eafbb3ea918c3e050953033c397799"
+  }
+}

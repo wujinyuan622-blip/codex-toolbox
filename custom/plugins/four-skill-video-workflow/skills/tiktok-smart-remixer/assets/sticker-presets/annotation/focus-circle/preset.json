@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "preset_id": "annotation.focus_circle",
+  "display_name": "红白手绘重点圈",
+  "status": "approved",
+  "approved_at": "2026-08-11",
+  "category": "annotation",
+  "provenance": {
+    "kind": "programmatic_original_design",
+    "design": "red_white_hand_drawn_focus_circle",
+    "reference_video_sha256": "5ed6b3d9dd2f1fdd2abb2e63e223e1763cb9384f448730dac0ae6e430cc7cb92",
+    "review_excerpt_start_us": 12000000
+  },
+  "canvas": {
+    "width": 680,
+    "height": 520,
+    "fps": 30,
+    "duration_us": 1100000
+  },
+  "assets": {
+    "static": "sticker.png",
+    "alpha_video": "preview-alpha.mov",
+    "review_video": "preview.mp4",
+    "layers": [
+      {"id": "focus-ring", "file": "focus-ring.png", "x": 0, "y": 0, "width": 680, "height": 520, "z": 0},
+      {"id": "sparkle", "file": "sparkle.png", "x": 0, "y": 0, "width": 680, "height": 520, "z": 1}
+    ]
+  },
+  "motion": {
+    "enter": {"kind": "single_hand_draw_stroke", "duration_us": 900000},
+    "loop": {
+      "kind": "single_draw_bounce_sparkle",
+      "repeat": 1,
+      "frame_count": 33,
+      "draw_range_us": {"start_us": 0, "end_us": 900000},
+      "bounce_range_us": {"start_us": 880000, "end_us": 1080000},
+      "sparkle_range_us": {"start_us": 870000, "end_us": 1070000},
+      "targets": ["focus-ring", "sparkle"]
+    },
+    "exit": {"kind": "hold_last_frame", "duration_us": 20000}
+  },
+  "duration_policy": {
+    "mode": "one_shot",
+    "min_duration_us": 900000,
+    "preferred_duration_us": 1100000,
+    "max_duration_us": 1300000,
+    "anchor": "highlight",
+    "speed_range": [0.9, 1.1]
+  },
+  "placement": {
+    "anchor": "center",
+    "fallback_anchors": ["left_center", "right_center"],
+    "reference_canvas": {"width": 1080, "height": 1920},
+    "default_x": 200,
+    "default_y": 700,
+    "default_width": 680,
+    "safe_area": {"top": 100, "right": 80, "bottom": 320, "left": 80}
+  },
+  "scene_rules": {
+    "allow_roles": ["Product", "Demo", "Result", "Proof"],
+    "deny_roles": ["Risk", "CTA"],
+    "semantic_tags": ["product_detail_focus", "ingredient_focus", "effect_area_focus", "proof_focus"],
+    "max_simultaneous": 1
+  },
+  "integration": {
+    "catalog_lookup": "available",
+    "manual_overlay": "preview-alpha.mov",
+    "automatic_timeline_expansion": "not_implemented",
+    "native_editability": "unverified"
+  },
+  "sha256": {
+    "focus-ring.png": "7158aefc43653ba59b7cb55727463aa65f111abcc7ffffdb0c5d3c9c15c8a131",
+    "sparkle.png": "fc9e257430e70de9563fd3491968dfea08b5060f053d84a49680f55b36773728",
+    "sticker.png": "ab124a60d57317fb9865e4b1d0e44a7ae19cec6aec6a15fd66775e59243d0311",
+    "preview-alpha.mov": "2a23a4ee1aaaf382df90cf334c384ec6c14b6257fc87e2f8d12780a763f45c9c",
+    "preview.mp4": "d37b68115502261758dc733499c9f4181e345dbf55011e709cd4fd8175357155"
+  }
+}

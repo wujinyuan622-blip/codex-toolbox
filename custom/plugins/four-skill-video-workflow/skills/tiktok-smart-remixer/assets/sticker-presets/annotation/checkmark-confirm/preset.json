@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "preset_id": "annotation.checkmark_confirm",
+  "display_name": "绿白立体扫光对勾",
+  "status": "approved",
+  "category": "annotation",
+  "approved_at": "2026-08-11",
+  "provenance": {
+    "kind": "programmatic_tk_packaging_design",
+    "design": "green_white_checkmark_pop_gloss"
+  },
+  "canvas": {
+    "width": 520,
+    "height": 520,
+    "fps": 30,
+    "duration_us": 1200000
+  },
+  "assets": {
+    "static": "sticker.png",
+    "alpha_video": "preview-alpha.mov",
+    "review_video": "preview.mp4",
+    "layers": [
+      {"id": "checkmark", "file": "checkmark.png", "x": 32, "y": 76, "width": 479, "height": 408, "z": 0},
+      {"id": "gloss", "file": "gloss.png", "x": 182, "y": 98, "width": 275, "height": 329, "z": 1}
+    ]
+  },
+  "motion": {
+    "enter": {"kind": "checkmark_pop_back", "duration_us": 220000},
+    "loop": {
+      "kind": "single_checkmark_gloss_sweep",
+      "repeat": 1,
+      "gloss_start_us": 276000,
+      "gloss_end_us": 684000,
+      "targets": ["checkmark", "gloss"]
+    },
+    "exit": {"kind": "clean_fade", "start_us": 1020000, "duration_us": 180000}
+  },
+  "duration_policy": {
+    "mode": "one_shot",
+    "min_duration_us": 800000,
+    "preferred_duration_us": 1200000,
+    "max_duration_us": 1600000,
+    "anchor": "highlight",
+    "anchor_offset_us": 80000,
+    "speed_range": [0.85, 1.2]
+  },
+  "placement": {
+    "anchor": "top_right",
+    "fallback_anchors": ["top_left", "right_center"],
+    "reference_canvas": {"width": 1080, "height": 1920},
+    "default_x": 620,
+    "default_y": 130,
+    "default_width": 380,
+    "safe_area": {"top": 80, "right": 80, "bottom": 320, "left": 80}
+  },
+  "scene_rules": {
+    "allow_roles": ["Product", "Demo", "Result", "Proof"],
+    "deny_roles": ["Problem", "Risk", "Offer", "CTA"],
+    "semantic_tags": ["selling_point_confirm", "step_complete", "result_approval"],
+    "max_simultaneous": 1
+  },
+  "integration": {
+    "catalog_lookup": "available",
+    "manual_overlay": "preview-alpha.mov",
+    "automatic_timeline_expansion": "not_implemented",
+    "native_editability": "unverified"
+  },
+  "sha256": {
+    "checkmark.png": "fa413c7875d35a5e07a581fa9c7bd32d4098c5508b30867b6c1c1d4ce711852d",
+    "gloss.png": "f7451c700ecafbf95d62c8b6375f2226cab8f0887960a5f4203ca2e17e8575c2",
+    "sticker.png": "1ecd789785dd2a61077100ca24a45559f992ebc745990e2de92231c571296d23",
+    "preview-alpha.mov": "8a32d2d85dd276aaae49f0dafda1520cf731ec86a573fe4e68c19af972f2890f",
+    "preview.mp4": "4ffa1641c0f45c4a10e2b72ff3297dbe74fa26ddc4c26ac1a765c30432a7e24a"
+  }
+}

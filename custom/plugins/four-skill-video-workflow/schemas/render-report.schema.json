@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage 7 Render Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_id", "job_id", "revision", "generated_at", "produced_by", "input_refs", "extensions", "version", "run_id", "status", "qa", "variants"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "artifact_id": {"const": "render_report"}, "job_id": {"type": "string", "minLength": 1}, "revision": {"type": "integer", "minimum": 1}, "generated_at": {"type": "string", "format": "date-time"},
+    "produced_by": {"type": "object", "additionalProperties": false, "required": ["stage", "module", "version"], "properties": {"stage": {"const": "07_compose"}, "module": {"const": "tiktok-smart-remixer"}, "version": {"type": "string", "minLength": 1}}},
+    "input_refs": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["ref_type", "ref_id", "revision"], "properties": {"ref_type": {"const": "artifact"}, "ref_id": {"const": "packaging"}, "revision": {"type": "integer", "minimum": 1}}}},
+    "extensions": {"type": "object", "additionalProperties": false}, "version": {"const": "1.0"}, "run_id": {"type": "string", "minLength": 1}, "status": {"const": "awaiting_content_review"},
+    "qa": {"type": "object", "additionalProperties": false, "required": ["contract", "media", "timeline", "content"], "properties": {
+      "contract": {"$ref": "#/$defs/passed"}, "media": {"$ref": "#/$defs/passed"}, "timeline": {"$ref": "#/$defs/passed"},
+      "content": {"type": "object", "additionalProperties": false, "required": ["status"], "properties": {"status": {"const": "awaiting_gate_05"}}}
+    }},
+    "sfx_evidence": {"$ref": "#/$defs/sfx_evidence"},
+    "variants": {"type": "array", "minItems": 5, "items": {"type": "object", "additionalProperties": false, "required": ["variant_id", "timeline_sha256", "anchor_cut", "preview"], "allOf": [
+      {"if": {"required": ["caption_preview"]}, "then": {"required": ["caption_verification", "caption_safety"]}},
+      {"if": {"required": ["caption_verification"]}, "then": {"required": ["caption_preview"]}},
+      {"if": {"required": ["sfx_stem"]}, "then": {"required": ["sfx_preview"]}},
+      {"if": {"required": ["sfx_preview"]}, "then": {"required": ["sfx_stem"]}}
+    ], "properties": {
+      "variant_id": {"type": "string", "pattern": "^version_[0-9]{3}$"}, "timeline_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+      "anchor_cut": {"$ref": "#/$defs/anchor_media"}, "preview": {"$ref": "#/$defs/preview_media"}, "sfx_stem": {"$ref": "#/$defs/sfx_stem"}, "sfx_preview": {"$ref": "#/$defs/preview_media"}, "caption_preview": {"$ref": "#/$defs/preview_media"}, "hyperframes_preview": {"$ref": "#/$defs/preview_media"},
+      "caption_safety": {"$ref": "#/$defs/caption_safety"},
+      "caption_verification": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"], "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}},
+      "hyperframes_verification": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"], "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}},
+      "transition_review": {"$ref": "#/$defs/transition_review"}
+    }}}
+  },
+  "$defs": {
+    "caption_safety": {"type": "object", "additionalProperties": false, "required": ["status", "sync_status", "size_status", "safe_area_status", "selected_layout", "size_scale", "recommended_layout", "recommended_size_scale", "issues", "resolution_steps"], "properties": {
+      "status": {"enum": ["passed", "manual_review_required", "adjustment_required", "failed"]}, "sync_status": {"enum": ["passed", "failed"]}, "size_status": {"enum": ["passed", "failed"]}, "safe_area_status": {"enum": ["passed", "manual_review_required", "adjustment_required", "failed"]},
+      "selected_layout": {"type": ["string", "null"]}, "size_scale": {"type": ["number", "null"]}, "recommended_layout": {"type": ["string", "null"]}, "recommended_size_scale": {"type": ["number", "null"]},
+      "issues": {"type": "array", "items": {"type": "string"}}, "resolution_steps": {"type": "array", "items": {"type": "string"}}
+    }},
+    "passed": {"type": "object", "additionalProperties": false, "required": ["status"], "properties": {"status": {"const": "passed"}}},
+    "anchor_media": {"type": "object", "additionalProperties": false, "required": ["path", "sha256", "duration_seconds", "duration_drift_ms", "width", "height", "has_video", "has_audio"], "properties": {
+      "path": {"type": "string", "minLength": 1}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "duration_seconds": {"type": "number", "minimum": 0}, "duration_drift_ms": {"type": "number", "minimum": 0}, "width": {"type": ["integer", "null"]}, "height": {"type": ["integer", "null"]}, "has_video": {"const": true}, "has_audio": {"const": false}
+    }},
+    "preview_media": {"type": "object", "additionalProperties": false, "required": ["path", "sha256", "duration_seconds", "duration_drift_ms", "width", "height", "has_video", "has_audio", "loudness_lufs", "true_peak_db"], "properties": {
+      "path": {"type": "string", "minLength": 1}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "duration_seconds": {"type": "number", "minimum": 0}, "duration_drift_ms": {"type": "number", "minimum": 0}, "width": {"type": ["integer", "null"]}, "height": {"type": ["integer", "null"]}, "has_video": {"const": true}, "has_audio": {"const": true}, "loudness_lufs": {"type": "number"}, "true_peak_db": {"type": "number"}
+    }},
+    "transition_review": {"type": "object", "additionalProperties": false, "required": ["status", "decision_sha256", "items"], "properties": {
+      "status": {"const": "awaiting_content_review"},
+      "decision_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+      "items": {"type": "array", "items": {"$ref": "#/$defs/transition_review_item"}}
+    }},
+    "transition_review_item": {"type": "object", "additionalProperties": false, "required": ["transition_id", "anchor_id", "preset_id", "state", "reason", "score", "seed", "handles", "safety", "sfx_cue", "frames"], "properties": {
+      "transition_id": {"type": "string", "minLength": 1}, "anchor_id": {"type": "string", "minLength": 1}, "preset_id": {"type": "string", "minLength": 1},
+      "state": {"enum": ["selected", "downgraded", "hard_cut", "cancelled"]}, "reason": {"type": "string", "minLength": 1},
+      "score": {"type": "object", "additionalProperties": {"type": "integer"}}, "seed": {"type": "integer", "minimum": 0},
+      "handles": {"type": "object", "additionalProperties": false, "required": ["outgoing_tail_us", "incoming_head_us"], "properties": {"outgoing_tail_us": {"type": "integer", "minimum": 0}, "incoming_head_us": {"type": "integer", "minimum": 0}}},
+      "safety": {"type": "object", "additionalProperties": false, "required": ["critical_event", "occupied_regions"], "properties": {"critical_event": {"type": "boolean"}, "occupied_regions": {"type": "array", "items": {"type": "object"}}}},
+      "sfx_cue": {"type": "string", "minLength": 1},
+      "frames": {}
+    }, "allOf": [{
+      "if": {"properties": {"state": {"enum": ["hard_cut", "cancelled"]}}},
+      "then": {"properties": {"frames": {"type": "array", "maxItems": 0}}},
+      "else": {"properties": {"frames": {"type": "object", "additionalProperties": false, "required": ["start", "peak", "end"], "properties": {"start": {"$ref": "#/$defs/transition_review_frame"}, "peak": {"$ref": "#/$defs/transition_review_frame"}, "end": {"$ref": "#/$defs/transition_review_frame"}}}}}
+    }]},
+    "transition_review_frame": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"], "properties": {
+      "path": {"type": "string", "pattern": "^reviews/gate_05/transitions/version_[0-9]{3}/[^/]+-(start|peak|end)\\.png$"},
+      "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+    }},
+    "sfx_stem": {"type": "object", "additionalProperties": false, "required": ["path", "status", "sha256", "duration_seconds", "duration_drift_ms", "sample_rate", "channels", "loudness_lufs", "true_peak_db"], "properties": {
+      "path": {"type": "string", "pattern": "^renders/variants/version_[0-9]{3}/sfx-stem\\.wav$"}, "status": {"const": "rendered"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "duration_seconds": {"type": "number", "minimum": 0}, "duration_drift_ms": {"type": "number", "minimum": 0}, "sample_rate": {"const": 48000}, "channels": {"const": 2}, "loudness_lufs": {"type": "number"}, "true_peak_db": {"type": "number"}
+    }},
+    "sfx_evidence": {"type": "object", "additionalProperties": false, "required": ["status", "selected_variant_id", "catalog_sha256", "decisions_sha256", "timeline_sha256", "voice_sha256", "music_sha256", "baseline_preview_sha256", "selected_event_count", "stem_sha256", "sfx_preview_sha256"], "properties": {
+      "status": {"enum": ["no_selected_events", "awaiting_content_review"]}, "selected_variant_id": {"type": "string", "pattern": "^version_[0-9]{3}$"}, "catalog_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "decisions_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "timeline_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "voice_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "music_sha256": {"anyOf": [{"type": "string", "pattern": "^[0-9a-f]{64}$"}, {"type": "null"}]}, "baseline_preview_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "selected_event_count": {"type": "integer", "minimum": 0, "maximum": 5}, "stem_sha256": {"anyOf": [{"type": "string", "pattern": "^[0-9a-f]{64}$"}, {"type": "null"}]}, "sfx_preview_sha256": {"anyOf": [{"type": "string", "pattern": "^[0-9a-f]{64}$"}, {"type": "null"}]}
+    }}
+  }
+}

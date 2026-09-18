@@ -1,0 +1,95 @@
+{
+  "date": "2026-09-18",
+  "files": [
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/checkmark-confirm/preview.mp4",
+      "reason": "review composite can contain product reference footage; production alpha and source layers retained",
+      "size_bytes": 5595891,
+      "sha256": "4ffa1641c0f45c4a10e2b72ff3297dbe74fa26ddc4c26ac1a765c30432a7e24a"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/direction-arrow/preview.mp4",
+      "reason": "review composite can contain product reference footage; production alpha and source layers retained",
+      "size_bytes": 3002050,
+      "sha256": "a17fd8915e3d55c48697e51a706e013d091326c518a4e97abd155da66270bf31"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/emphasis-underline/preview.mp4",
+      "reason": "review composite can contain product reference footage; production alpha and source layers retained",
+      "size_bytes": 3953621,
+      "sha256": "1ede3eba172dfebd73f133d938107fec9436c707a0329037aafa6e82dc4d9929"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/focus-circle/preview.mp4",
+      "reason": "review composite can contain product reference footage; production alpha and source layers retained",
+      "size_bytes": 4119927,
+      "sha256": "d37b68115502261758dc733499c9f4181e345dbf55011e709cd4fd8175357155"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/annotation/warning-alert/preview.mp4",
+      "reason": "review composite can contain product reference footage; production alpha and source layers retained",
+      "size_bytes": 3821036,
+      "sha256": "71e1ea42646db3e856a18a3d463f9fc98a5460a20e608e0e5b08f06d0f0c2063"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/bubble-hearts/preview.mp4",
+      "reason": "review composite can contain product reference footage; production alpha and source layers retained",
+      "size_bytes": 111721,
+      "sha256": "fdaf22780b004cc0af476d32940188344033d4f42d3eb966b49d2792bc1c4c3d"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/champagne-firework/preview.mp4",
+      "reason": "review composite can contain product reference footage; production alpha and source layers retained",
+      "size_bytes": 135023,
+      "sha256": "a986bb85b6997db4550be9739ca267fb738a982da42c0d1434e9b881482f21f2"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/atmosphere/highlight-sparkle/preview.mp4",
+      "reason": "review composite can contain product reference footage; production alpha and source layers retained",
+      "size_bytes": 2432185,
+      "sha256": "eaeb63fa921ca71614de5b48e1094a528fdec2698869648c0e70902b35c9af65"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/cta/discount-tag/preview.mp4",
+      "reason": "review composite can contain product reference footage; production alpha and source layers retained",
+      "size_bytes": 3318440,
+      "sha256": "43cb52ed4c1e6b17fe4c50790e4e772d79bfd57eb89b9bcef81c180fd55f1f41"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/cta/tap-hand-guide/preview.mp4",
+      "reason": "review composite can contain product reference footage; production alpha and source layers retained",
+      "size_bytes": 2711441,
+      "sha256": "caff8a81d043f4fedbe20139da8afb154e00309aeadfceb89536f87b6d8d5697"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/interaction/heart-like-counter/preview.mp4",
+      "reason": "review composite can contain product reference footage; production alpha and source layers retained",
+      "size_bytes": 5468661,
+      "sha256": "d175faac3b24ae9b3756ebfa45d9eb719a065c0e3321e1d5bfd375eb2f567cb3"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/cat-double-point/preview.mp4",
+      "reason": "review composite can contain product reference footage; production alpha and source layers retained",
+      "size_bytes": 4843553,
+      "sha256": "36578980b816017e4a1cb1d4374fc94a0e0278442e24b57624fa49ad94244ff5"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/cat-thumbs-up/preview.mp4",
+      "reason": "review composite can contain product reference footage; production alpha and source layers retained",
+      "size_bytes": 5518008,
+      "sha256": "0dbe6b162ae61a934f043d9fda7c628d141b7a77861b6c066d205ca437144d0a"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/sun-thumbs-up/preview.mp4",
+      "reason": "review composite can contain product reference footage; production alpha and source layers retained",
+      "size_bytes": 5008244,
+      "sha256": "e977bd614479dd5e4cd07370d19c6dce94e33e80977c17f008b879904c89f20c"
+    },
+    {
+      "path": "skills/tiktok-smart-remixer/assets/sticker-presets/recommend/winking-double-down/preview.mp4",
+      "reason": "review composite can contain product reference footage; production alpha and source layers retained",
+      "size_bytes": 30495,
+      "sha256": "273f2c5db2eb114704089c193ab7f5a1822728c2984731726ca04c725a331723"
+    }
+  ]
+}

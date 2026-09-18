@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portable Packaging Template",
+  "type": "object",
+  "anyOf": [
+    {
+      "type": "object",
+      "required": ["version", "template_id", "operations"],
+      "properties": {
+        "version": {"const": "1.0"},
+        "template_id": {"type": "string", "minLength": 1},
+        "operations": {"type": "array"}
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["version", "preset_id", "revision", "parameters"],
+      "properties": {
+        "version": {"const": "2.0"},
+        "preset_id": {"const": "tiktok_shop_warm_product"},
+        "revision": {"const": 1},
+        "parameters": {
+          "type": "object",
+          "required": ["product_source_id"],
+          "properties": {"product_source_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"}},
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  ],
+  "properties": {
+    "version": {"enum": ["1.0", "2.0"]},
+    "template_id": {"type": "string", "minLength": 1},
+    "preset_id": {"type": "string", "minLength": 1},
+    "revision": {"type": "integer", "minimum": 1},
+    "parameters": {
+      "type": "object",
+      "required": ["product_source_id"],
+      "properties": {"product_source_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"}},
+      "additionalProperties": false
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["operation_id", "capability", "kind", "text", "start_us", "end_us", "style_preset"],
+        "properties": {
+          "operation_id": {"type": "string", "minLength": 1},
+          "capability": {"type": "string", "enum": ["audio.fade", "caption.basic_style", "effect.video_preset", "keyframe.transform", "speed.constant", "sticker.image", "text.basic", "transition.crossfade"]},
+          "kind": {"enum": ["audio-fade", "caption", "effect", "image", "keyframe", "speed", "text", "transition"]},
+          "text": {"type": "string"},
+          "start_us": {"type": "integer", "minimum": 0},
+          "end_us": {"type": "integer", "minimum": 0},
+          "style_preset": {"type": "string", "minLength": 1},
+          "target": {
+            "type": "object",
+            "required": ["track_id", "segment_id"],
+            "properties": {
+              "track_id": {"type": "string", "minLength": 1},
+              "segment_id": {"type": "string", "minLength": 1}
+            },
+            "additionalProperties": false
+          },
+          "parameters": {
+            "type": "object"
+          }
+        },
+        "oneOf": [
+          {"properties": {"capability": {"const": "caption.basic_style"}, "kind": {"const": "caption"}}},
+          {"properties": {"capability": {"const": "effect.video_preset"}, "kind": {"const": "effect"}}},
+          {
+            "required": ["target", "parameters"],
+            "properties": {
+              "capability": {"const": "keyframe.transform"},
+              "kind": {"const": "keyframe"},
+              "parameters": {
+                "type": "object",
+                "required": ["keyframes"],
+                "properties": {
+                  "keyframes": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": ["offset_us", "property", "value"],
+                      "properties": {
+                        "offset_us": {"type": "integer", "minimum": 0},
+                        "property": {"enum": ["x", "y", "scale", "rotation_deg", "opacity"]},
+                        "value": {"type": "number"}
+                      },
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "required": ["target", "parameters"],
+            "properties": {
+              "capability": {"const": "speed.constant"},
+              "kind": {"const": "speed"},
+              "parameters": {
+                "type": "object",
+                "required": ["rate"],
+                "properties": {
+                  "rate": {"type": "number", "exclusiveMinimum": 0}
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          {"properties": {"capability": {"const": "sticker.image"}, "kind": {"const": "image"}}},
+          {"properties": {"capability": {"const": "text.basic"}, "kind": {"const": "text"}}},
+          {"properties": {"capability": {"const": "transition.crossfade"}, "kind": {"const": "transition"}}},
+          {
+            "required": ["target", "parameters"],
+            "properties": {
+              "capability": {"const": "audio.fade"},
+              "kind": {"const": "audio-fade"},
+              "parameters": {
+                "type": "object",
+                "required": ["fade_in_us", "fade_out_us"],
+                "properties": {
+                  "fade_in_us": {"type": "integer", "minimum": 0},
+                  "fade_out_us": {"type": "integer", "minimum": 0}
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

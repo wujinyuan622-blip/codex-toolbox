@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portable Visual Style",
+  "type": "object",
+  "anyOf": [
+    {
+      "type": "object",
+      "required": ["version", "style_id", "colors", "font_family", "safe_area"],
+      "properties": {
+        "version": {"const": "1.0"}, "style_id": {"type": "string"}, "colors": {"type": "object"},
+        "font_family": {"type": "string"}, "safe_area": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["version", "preset_id", "revision", "parameters"],
+      "properties": {
+        "version": {"const": "2.0"}, "preset_id": {"const": "shampoo_warm_botanical"}, "revision": {"const": 1},
+        "parameters": {
+          "type": "object", "required": ["colors", "font_family", "safe_area"], "additionalProperties": false,
+          "properties": {
+            "colors": {"type": "object", "required": ["background", "primary", "accent", "caption_fill", "caption_outline", "text"], "additionalProperties": false, "properties": {
+              "background": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}, "primary": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+              "accent": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}, "caption_fill": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+              "caption_outline": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}, "text": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+            }},
+            "font_family": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9 -]{0,63}$"},
+            "safe_area": {"type": "object", "required": ["top", "right", "bottom", "left"], "additionalProperties": false, "properties": {
+              "top": {"type": "integer", "minimum": 0}, "right": {"type": "integer", "minimum": 0}, "bottom": {"type": "integer", "minimum": 0}, "left": {"type": "integer", "minimum": 0}
+            }}
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  ],
+  "properties": {
+    "version": {"enum": ["1.0", "2.0"]},
+    "style_id": {"type": "string", "minLength": 1},
+    "preset_id": {"type": "string", "minLength": 1},
+    "revision": {"type": "integer", "minimum": 1},
+    "parameters": {"type": "object"},
+    "colors": {
+      "type": "object",
+      "minProperties": 1,
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9_-]*$": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+      },
+      "additionalProperties": false
+    },
+    "font_family": {"type": "string", "minLength": 1},
+    "safe_area": {
+      "type": "object",
+      "required": ["top", "right", "bottom", "left"],
+      "properties": {
+        "top": {"type": "integer", "minimum": 0},
+        "right": {"type": "integer", "minimum": 0},
+        "bottom": {"type": "integer", "minimum": 0},
+        "left": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

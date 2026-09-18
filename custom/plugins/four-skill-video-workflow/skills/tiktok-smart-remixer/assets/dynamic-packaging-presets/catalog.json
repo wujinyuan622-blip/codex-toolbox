@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "catalog_id": "tiktok_dynamic_packaging_v1",
+  "effects": [
+    {
+      "effect_id": "product.tracked_marker",
+      "renderer": "product_tracked_marker",
+      "allow_roles": ["Product", "Demo", "Result", "Proof"],
+      "semantic_tags": ["product_reveal", "selling_point_highlight"],
+      "requires": ["bbox"],
+      "duration_us": {"min": 600000, "preferred": 900000, "max": 1200000},
+      "fallback_ids": ["annotation.focus_circle", "annotation.direction_arrow"],
+      "intensity": "medium"
+    },
+    {
+      "effect_id": "product.outline",
+      "renderer": "product_outline",
+      "allow_roles": ["Product", "Demo", "Result", "Proof"],
+      "semantic_tags": ["product_reveal", "selling_point_highlight"],
+      "requires": ["bbox", "mask"],
+      "duration_us": {"min": 600000, "preferred": 900000, "max": 1200000},
+      "fallback_ids": ["annotation.focus_circle", "annotation.direction_arrow"],
+      "intensity": "medium"
+    },
+    {
+      "effect_id": "product.surface_sweep",
+      "renderer": "product_surface_sweep",
+      "allow_roles": ["Product", "Demo", "Result", "Proof"],
+      "semantic_tags": ["product_reveal", "selling_point_highlight"],
+      "requires": ["mask"],
+      "duration_us": {"min": 600000, "preferred": 900000, "max": 1200000},
+      "fallback_ids": ["annotation.focus_circle", "atmosphere.highlight_sparkle"],
+      "intensity": "medium"
+    },
+    {
+      "effect_id": "product.local_magnifier",
+      "renderer": "product_local_magnifier",
+      "allow_roles": ["Product", "Demo", "Proof"],
+      "semantic_tags": ["product_detail_focus", "selling_point_highlight"],
+      "requires": ["bbox"],
+      "duration_us": {"min": 600000, "preferred": 900000, "max": 1200000},
+      "fallback_ids": ["annotation.focus_circle", "annotation.direction_arrow"],
+      "intensity": "medium"
+    },
+    {
+      "effect_id": "cta.generic_prompt",
+      "renderer": "cta_generic_prompt",
+      "allow_roles": ["Offer", "CTA"],
+      "semantic_tags": ["purchase_guidance", "conversion_cta"],
+      "requires": ["approved_cta"],
+      "duration_us": {"min": 600000, "preferred": 900000, "max": 1200000},
+      "fallback_ids": ["cta.tap_hand_guide", "cta.discount_tag"],
+      "intensity": "medium",
+      "allowed_copy": ["点击查看", "查看商品", "了解更多", "点击商品链接"]
+    }
+  ]
+}

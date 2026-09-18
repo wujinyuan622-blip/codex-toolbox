@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "preset_id": "atmosphere.highlight_sparkle",
+  "display_name": "金白四角闪光强调",
+  "status": "approved",
+  "category": "atmosphere",
+  "approved_at": "2026-08-10",
+  "provenance": {
+    "kind": "user_reference_reconstruction",
+    "reference_name": "<PRIVATE_REFERENCE_NAME>",
+    "reference_range_us": {
+      "start_us": 12000000,
+      "end_us": 15000000
+    }
+  },
+  "canvas": {
+    "width": 480,
+    "height": 480,
+    "fps": 30,
+    "duration_us": 1200000
+  },
+  "assets": {
+    "static": "sticker.png",
+    "alpha_video": "preview-alpha.mov",
+    "review_video": "preview.mp4",
+    "layers": [
+      {
+        "id": "primary",
+        "file": "sparkle-primary.png",
+        "x": 90,
+        "y": 90,
+        "width": 300,
+        "height": 300,
+        "z": 0
+      },
+      {
+        "id": "small",
+        "file": "sparkle-small.png",
+        "x": 302,
+        "y": 78,
+        "width": 128,
+        "height": 128,
+        "z": 1
+      }
+    ]
+  },
+  "motion": {
+    "enter": {
+      "kind": "four_point_glint_pop",
+      "duration_us": 180000
+    },
+    "loop": {
+      "kind": "staggered_four_point_glints",
+      "repeat": 1,
+      "primary_peak_us": 300000,
+      "satellite_count": 3
+    },
+    "exit": {
+      "kind": "clean_fade",
+      "start_us": 720000,
+      "duration_us": 360000
+    }
+  },
+  "duration_policy": {
+    "mode": "one_shot",
+    "min_duration_us": 700000,
+    "preferred_duration_us": 1000000,
+    "max_duration_us": 1400000,
+    "anchor": "highlight",
+    "anchor_offset_us": 120000,
+    "speed_range": [
+      0.85,
+      1.2
+    ]
+  },
+  "placement": {
+    "anchor": "top_right",
+    "fallback_anchors": [
+      "top_left",
+      "right_center"
+    ],
+    "reference_canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "default_x": 600,
+    "default_y": 220,
+    "safe_area": {
+      "top": 120,
+      "right": 80,
+      "bottom": 320,
+      "left": 80
+    }
+  },
+  "scene_rules": {
+    "allow_roles": [
+      "Product",
+      "Demo",
+      "Result",
+      "Proof"
+    ],
+    "deny_roles": [
+      "Problem",
+      "Risk",
+      "Offer",
+      "CTA"
+    ],
+    "semantic_tags": [
+      "product_reveal",
+      "selling_point_highlight",
+      "result_confirm"
+    ],
+    "max_simultaneous": 1
+  },
+  "integration": {
+    "catalog_lookup": "available",
+    "manual_overlay": "preview-alpha.mov",
+    "automatic_timeline_expansion": "not_implemented",
+    "native_editability": "unverified"
+  },
+  "sha256": {
+    "sparkle-primary.png": "da52c45b9c642987e146f233e7a7c93e06d8351273568377e34680d371849a47",
+    "sparkle-small.png": "9df4f424edb161ba367f64bd2a1f4c0fc0a81236981035c911dd4721ac823bd0",
+    "sticker.png": "d25ceafbe7f3ebe1f4e3493271001becdbc142d8a78c02cbf085f52e7694c2b8",
+    "preview-alpha.mov": "1482343253a3fc4e6bd081650566e4a519243a51e46580d223170c130ba58c0e",
+    "preview.mp4": "eaeb63fa921ca71614de5b48e1094a528fdec2698869648c0e70902b35c9af65"
+  }
+}

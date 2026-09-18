@@ -1,0 +1,4 @@
+interface:
+  display_name: "TikTok Audio Builder"
+  short_description: "Build local voice, timing, captions, and music plans"
+  default_prompt: "Use $tiktok-audio-builder to synthesize this approved script locally and create licensed batch music assignments."

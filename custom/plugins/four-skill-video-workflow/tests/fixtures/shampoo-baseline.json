@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "job_id": "example_material_baseline",
+  "source_count": 40,
+  "reference_count": 1,
+  "source_snapshot": "evidence/source-before.sha256",
+  "gates": [
+    "gate_01",
+    "gate_02",
+    "gate_03",
+    "gate_04",
+    "gate_05",
+    "gate_06"
+  ]
+}

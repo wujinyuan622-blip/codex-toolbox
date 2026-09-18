@@ -1,0 +1,4 @@
+interface:
+  display_name: "TikTok Script Builder"
+  short_description: "Build factual segmented TikTok sales scripts"
+  default_prompt: "Create and validate one factual TikTok script from this product job, preferring a fixed template and using an adaptive structure only when required."

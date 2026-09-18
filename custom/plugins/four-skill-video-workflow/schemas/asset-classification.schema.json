@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Whole Asset Classification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_id", "job_id", "revision", "generated_at", "produced_by", "input_refs", "extensions", "version", "assets"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "artifact_id": {"const": "asset_classification"},
+    "job_id": {"$ref": "#/$defs/id"},
+    "revision": {"type": "integer", "minimum": 1},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "produced_by": {"$ref": "#/$defs/producer"},
+    "input_refs": {"$ref": "#/$defs/input_refs"},
+    "extensions": {"type": "object"},
+    "version": {"const": "3.0"},
+    "assets": {"type": "array", "items": {"$ref": "#/$defs/asset"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "producer": {"type": "object", "additionalProperties": false, "required": ["stage", "module", "version"], "properties": {"stage": {"const": "01_research"}, "module": {"const": "tiktok-material-standardizer"}, "version": {"type": "string", "minLength": 1}}},
+    "input_refs": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["ref_type", "ref_id"], "properties": {"ref_type": {"const": "source"}, "ref_id": {"$ref": "#/$defs/id"}}}},
+    "category": {"enum": ["pain_problem", "product_showcase", "usage_demo", "result_state", "lifestyle", "proof_context", "cta_offer", "editing_auxiliary", "other_product", "manual_review"]},
+    "string_list": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "identity": {"type": "object", "additionalProperties": false, "required": ["status", "confidence", "evidence"], "properties": {"status": {"enum": ["target", "other", "none", "ambiguous"]}, "confidence": {"type": "number", "minimum": 0, "maximum": 1}, "evidence": {"$ref": "#/$defs/string_list"}}},
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "source_file", "source_sha256", "size_bytes", "source_mtime_ns", "media_type", "source_kind", "summary", "primary_category", "secondary_categories", "categories", "subjects", "product_identity", "body_parts", "actions", "risks", "multiple_semantic_stages", "text_overlays", "category_confidence", "continue_to_shots", "evidence_basis", "visible_evidence", "review_status"],
+      "properties": {
+        "source_id": {"$ref": "#/$defs/id"},
+        "source_file": {"type": "string", "minLength": 1},
+        "source_sha256": {"$ref": "#/$defs/sha256"},
+        "size_bytes": {"type": "integer", "minimum": 0},
+        "source_mtime_ns": {"type": "integer", "minimum": 0},
+        "media_type": {"type": "string", "minLength": 1},
+        "source_kind": {"type": "string", "minLength": 1},
+        "summary": {"type": "string", "minLength": 1},
+        "primary_category": {"$ref": "#/$defs/category"},
+        "secondary_categories": {"type": "array", "items": {"$ref": "#/$defs/category"}},
+        "categories": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/category"}},
+        "subjects": {"$ref": "#/$defs/string_list"},
+        "product_identity": {"$ref": "#/$defs/identity"},
+        "body_parts": {"$ref": "#/$defs/string_list"},
+        "actions": {"$ref": "#/$defs/string_list"},
+        "risks": {"$ref": "#/$defs/string_list"},
+        "multiple_semantic_stages": {"type": "boolean"},
+        "text_overlays": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["original_subtitles", "promotion", "watermark", "other"],
+          "properties": {
+            "original_subtitles": {"type": "boolean"},
+            "promotion": {"type": "boolean"},
+            "watermark": {"type": "boolean"},
+            "other": {"$ref": "#/$defs/string_list"}
+          }
+        },
+        "category_confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "continue_to_shots": {"type": "boolean"},
+        "evidence_basis": {"enum": ["visual_review", "technical_metadata", "missing_visual_review"]},
+        "visible_evidence": {"$ref": "#/$defs/string_list"},
+        "review_status": {"enum": ["pending_review", "approved", "excluded"]}
+      }
+    }
+  }
+}

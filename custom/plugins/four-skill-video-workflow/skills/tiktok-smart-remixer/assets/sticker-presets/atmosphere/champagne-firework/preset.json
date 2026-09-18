@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "preset_id": "atmosphere.champagne_firework",
+  "display_name": "金白烟花",
+  "status": "approved",
+  "category": "atmosphere",
+  "approved_at": "2026-08-10",
+  "provenance": {
+    "kind": "user_reference_reconstruction",
+    "reference_name": "<PRIVATE_REFERENCE_NAME>",
+    "reference_range_us": {
+      "start_us": 2400000,
+      "end_us": 4600000
+    }
+  },
+  "canvas": {
+    "width": 420,
+    "height": 420,
+    "fps": 30,
+    "duration_us": 3000000
+  },
+  "assets": {
+    "static": "sticker.png",
+    "alpha_video": "preview-alpha.mov",
+    "review_video": "preview.mp4",
+    "layers": [
+      {
+        "id": "spark-gold",
+        "file": "spark-gold.png",
+        "x": 0,
+        "y": 0,
+        "width": 128,
+        "height": 128,
+        "z": 0
+      },
+      {
+        "id": "spark-ivory",
+        "file": "spark-ivory.png",
+        "x": 0,
+        "y": 0,
+        "width": 128,
+        "height": 128,
+        "z": 1
+      }
+    ]
+  },
+  "motion": {
+    "enter": {
+      "kind": "center_flash",
+      "start_us": 150000,
+      "duration_us": 250000
+    },
+    "loop": {
+      "kind": "single_radial_firework",
+      "repeat": 1,
+      "ray_count": 42,
+      "start_us": 150000,
+      "expand_duration_us": 780000,
+      "fade_end_us": 2200000,
+      "easing": "ease_out_cubic"
+    },
+    "exit": {
+      "kind": "particle_fade_out",
+      "duration_us": 920000
+    }
+  },
+  "duration_policy": {
+    "mode": "one_shot",
+    "min_duration_us": 1500000,
+    "preferred_duration_us": 2050000,
+    "max_duration_us": 2400000,
+    "anchor": "transition_cut",
+    "anchor_offset_us": 150000,
+    "speed_range": [
+      0.85,
+      1.2
+    ]
+  },
+  "placement": {
+    "anchor": "top_left",
+    "fallback_anchors": [
+      "top_right"
+    ],
+    "reference_canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "default_x": 18,
+    "default_y": 120,
+    "safe_area": {
+      "top": 120,
+      "right": 80,
+      "bottom": 320,
+      "left": 18
+    }
+  },
+  "scene_rules": {
+    "allow_roles": [
+      "Hook",
+      "Product",
+      "Result",
+      "Proof"
+    ],
+    "deny_roles": [
+      "Problem",
+      "Risk",
+      "Offer",
+      "CTA"
+    ],
+    "semantic_tags": [
+      "transition",
+      "highlight_reveal",
+      "celebration"
+    ],
+    "max_simultaneous": 1
+  },
+  "integration": {
+    "catalog_lookup": "available",
+    "manual_overlay": "preview-alpha.mov",
+    "automatic_timeline_expansion": "not_implemented",
+    "native_editability": "unverified"
+  },
+  "sha256": {
+    "spark-gold.png": "0b117cf0645c7d3765fd8ebf67722725ffc5ce1d0faf00614ad0bc47b7ec0f3d",
+    "spark-ivory.png": "8bff89dcd396710396db9a4124e2e14412c7d3ebcd6aaf5fdf81d4ad0a2edeec",
+    "sticker.png": "db526cb212297cd176edd546c0ca86c2e9e1ac42b5e13403f1fa8dfd4914a34b",
+    "preview-alpha.mov": "88c4b28b02cabd0010181b5fe66788df7701b81a854cd4b7ddd1183f998bc918",
+    "preview.mp4": "a986bb85b6997db4550be9739ca267fb738a982da42c0d1434e9b881482f21f2"
+  }
+}

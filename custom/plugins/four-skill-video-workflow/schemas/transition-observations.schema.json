@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "observations"],
+  "properties": {
+    "version": {"const": "1.0"},
+    "observations": {"type": "array", "items": {"$ref": "#/$defs/observation"}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "bbox": {
+      "type": "object", "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+        "y": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+        "width": {"type": "number", "exclusiveMinimum": 0.0, "maximum": 1.0},
+        "height": {"type": "number", "exclusiveMinimum": 0.0, "maximum": 1.0}
+      }
+    },
+    "occupied_region": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "bbox"],
+      "properties": {
+        "kind": {"enum": ["person", "product", "packaging", "caption", "tiktok_ui"]},
+        "bbox": {"$ref": "#/$defs/bbox"}
+      }
+    },
+    "evidence_frame": {
+      "type": "object", "additionalProperties": false,
+      "required": ["role", "path", "sha256"],
+      "properties": {
+        "role": {"enum": ["first", "left", "right"]},
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "observation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["variant_id", "event_type", "anchor_id", "source_segment_ids", "anchor_us", "evidence_frames", "visual_relation", "semantic_relation", "timing_relation", "safety", "handles"],
+      "properties": {
+        "variant_id": {"type": "string", "pattern": "^version_[0-9]{3}$"},
+        "event_type": {"enum": ["opening", "cut"]},
+        "anchor_id": {"type": "string", "minLength": 1},
+        "source_segment_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "anchor_us": {"type": "integer", "minimum": 0},
+        "evidence_frames": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidence_frame"}},
+        "visual_relation": {
+          "type": "object", "additionalProperties": false,
+          "required": ["subject_relation", "motion_direction", "motion_speed", "shot_scale_change", "brightness_change", "baked_transition"],
+          "properties": {
+            "subject_relation": {"enum": ["same_product", "same_subject", "different_subject", "unknown"]},
+            "motion_direction": {"enum": ["none", "left", "right", "up", "down", "in", "out", "clockwise", "counterclockwise"]},
+            "motion_speed": {"enum": ["none", "slow", "medium", "fast"]},
+            "shot_scale_change": {"enum": ["same", "near_to_far", "far_to_near", "unknown"]},
+            "brightness_change": {"enum": ["none", "small", "large"]},
+            "baked_transition": {"type": "boolean"}
+          }
+        },
+        "semantic_relation": {"enum": ["opening", "continuation", "new_point", "action_to_result", "contrast", "emphasis"]},
+        "timing_relation": {
+          "type": "object", "additionalProperties": false,
+          "required": ["speech_boundary", "beat_strength"],
+          "properties": {"speech_boundary": {"type": "boolean"}, "beat_strength": {"enum": ["none", "weak", "medium", "strong"]}}
+        },
+        "safety": {
+          "type": "object", "additionalProperties": false,
+          "required": ["critical_event", "occupied_regions"],
+          "properties": {"critical_event": {"type": "boolean"}, "occupied_regions": {"type": "array", "items": {"$ref": "#/$defs/occupied_region"}}}
+        },
+        "handles": {
+          "type": "object", "additionalProperties": false,
+          "required": ["outgoing_tail_us", "incoming_head_us"],
+          "properties": {"outgoing_tail_us": {"type": "integer", "minimum": 0}, "incoming_head_us": {"type": "integer", "minimum": 0}}
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"event_type": {"const": "opening"}}},
+          "then": {
+            "properties": {
+              "anchor_id": {"pattern": "^opening_[0-9]{3}$"},
+              "source_segment_ids": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"type": "string", "minLength": 1}},
+              "evidence_frames": {
+                "type": "array", "minItems": 1, "maxItems": 1,
+                "items": {
+                  "type": "object", "additionalProperties": false,
+                  "required": ["role", "path", "sha256"],
+                  "properties": {"role": {"const": "first"}, "path": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/sha256"}}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"event_type": {"const": "cut"}}},
+          "then": {
+            "properties": {
+              "anchor_id": {"pattern": "^cut_[0-9]{3}$"},
+              "source_segment_ids": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string", "minLength": 1}},
+              "evidence_frames": {
+                "type": "array", "minItems": 2, "maxItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "object", "additionalProperties": false,
+                    "required": ["role", "path", "sha256"],
+                    "properties": {"role": {"const": "left"}, "path": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/sha256"}}
+                  },
+                  {
+                    "type": "object", "additionalProperties": false,
+                    "required": ["role", "path", "sha256"],
+                    "properties": {"role": {"const": "right"}, "path": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/sha256"}}
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

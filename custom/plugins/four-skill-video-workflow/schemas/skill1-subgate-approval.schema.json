@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skill 1 Internal Gate Approval",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "artifact_id", "job_id", "revision", "gate_id",
+    "decision", "decided_by", "decided_at", "comment", "review_path",
+    "review_sha256", "decisions_path", "decisions_sha256", "output_refs"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "artifact_id": {"const": "skill1_subgate_approval"},
+    "job_id": {"$ref": "#/$defs/id"},
+    "revision": {"type": "integer", "minimum": 1},
+    "gate_id": {"enum": ["gate_1a", "gate_1b"]},
+    "decision": {"const": "approved"},
+    "decided_by": {
+      "anyOf": [
+        {"type": "object", "additionalProperties": false, "required": ["type", "name"], "properties": {"type": {"const": "human"}, "name": {"type": "string", "minLength": 1}}},
+        {"type": "object", "additionalProperties": false, "required": ["type", "name"], "properties": {"type": {"const": "simulated_test_controller"}, "name": {"const": "codex_e2e_test"}}}
+      ]
+    },
+    "decided_at": {"type": "string", "format": "date-time"},
+    "comment": {"type": "string"},
+    "review_path": {"$ref": "#/$defs/path"},
+    "review_sha256": {"$ref": "#/$defs/sha"},
+    "decisions_path": {"$ref": "#/$defs/path"},
+    "decisions_sha256": {"$ref": "#/$defs/sha"},
+    "output_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": {"$ref": "#/$defs/path"},
+          "sha256": {"$ref": "#/$defs/sha"}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"decided_by": {"properties": {"type": {"const": "simulated_test_controller"}}}}},
+      "then": {"properties": {"comment": {"const": "NON_PRODUCTION_SIMULATION"}}}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+    "sha": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+"}
+  }
+}

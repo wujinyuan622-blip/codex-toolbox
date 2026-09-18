@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "catalog_id", "presets"],
+  "properties": {
+    "version": {"const": "1.0"},
+    "catalog_id": {"const": "tiktok_transition_motion_v1"},
+    "presets": {
+      "type": "array",
+      "minItems": 11,
+      "maxItems": 11,
+      "items": {"$ref": "#/$defs/preset"}
+    }
+  },
+  "$defs": {
+    "duration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "preferred", "max"],
+      "properties": {
+        "min": {"type": "integer", "minimum": 0},
+        "preferred": {"type": "integer", "minimum": 0},
+        "max": {"type": "integer", "minimum": 0}
+      }
+    },
+    "preset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preset_id", "family", "renderer", "event_types", "render_mode", "duration_us", "directions", "intensities", "semantic_relations", "motion_directions", "requires", "fallback_ids", "sfx_cue"],
+      "properties": {
+        "preset_id": {"enum": ["opening.focus_reveal", "cut.hard", "cut.directional_whip", "cut.flash_white", "cut.dip_black", "cut.soft_dissolve", "cut.radial_burst", "cut.spin", "cut.brush_wipe", "cut.diagonal_wipe", "cut.radial_zoom"]},
+        "family": {"enum": ["opening", "hard", "directional", "flash", "dip", "dissolve", "radial", "spin", "brush", "diagonal", "zoom"]},
+        "renderer": {"enum": ["focus_reveal", "none", "directional_whip", "flash_white", "dip_black", "soft_dissolve", "radial_burst", "spin", "brush_wipe", "diagonal_wipe", "radial_zoom"]},
+        "event_types": {"type": "array", "minItems": 1, "items": {"enum": ["opening", "cut"]}},
+        "render_mode": {"enum": ["opening_reveal", "hard_cut", "single_cut_overlay", "dual_shot_blend"]},
+        "duration_us": {"$ref": "#/$defs/duration"},
+        "directions": {"type": "array", "minItems": 1, "items": {"enum": ["none", "left", "right", "up", "down", "in", "out", "clockwise", "counterclockwise"]}},
+        "intensities": {"type": "array", "minItems": 1, "items": {"enum": ["none", "light", "medium", "strong"]}},
+        "semantic_relations": {"type": "array", "minItems": 1, "items": {"enum": ["opening", "continuation", "new_point", "action_to_result", "contrast", "emphasis"]}},
+        "motion_directions": {"type": "array", "minItems": 1, "items": {"enum": ["none", "left", "right", "up", "down", "in", "out", "clockwise", "counterclockwise"]}},
+        "requires": {"type": "array", "items": {"enum": ["opening_shot", "outgoing_tail_handle", "incoming_head_handle", "motion_direction"]}},
+        "fallback_ids": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "sfx_cue": {"enum": ["none", "whoosh_horizontal", "flash_hit", "dip_hit", "soft_swell", "radial_hit", "spin_whoosh", "brush_sweep", "diagonal_sweep", "zoom_whoosh"]}
+      }
+    }
+  }
+}

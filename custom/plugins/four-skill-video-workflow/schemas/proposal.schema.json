@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage 2 Proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_id", "job_id", "revision", "generated_at", "produced_by", "input_refs", "extensions", "version", "proposal_id", "language", "target_duration_us", "cta", "fact_refs", "claims", "required_visuals", "runtime_locks"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "artifact_id": {"const": "proposal"}, "job_id": {"type": "string", "minLength": 1}, "revision": {"type": "integer", "minimum": 1}, "generated_at": {"type": "string", "format": "date-time"},
+    "produced_by": {"type": "object", "additionalProperties": false, "required": ["stage", "module", "version"], "properties": {"stage": {"const": "02_proposal"}, "module": {"const": "tiktok-script-builder"}, "version": {"type": "string", "minLength": 1}}},
+    "input_refs": {"type": "array", "minItems": 2, "items": {"type": "object", "additionalProperties": false, "required": ["ref_type", "ref_id", "revision"], "properties": {"ref_type": {"const": "artifact"}, "ref_id": {"enum": ["product_facts", "product_facts_ref", "materials", "material_capability_summary", "structure_routes"]}, "revision": {"type": "integer", "minimum": 1}}}}, "extensions": {"type": "object", "additionalProperties": false},
+    "version": {"const": "1.0"}, "proposal_id": {"type": "string", "pattern": "^proposal_[0-9]{3}$"},
+    "structure_id": {"enum": ["problem_sales", "result_first", "demo_first", "proof_first", "offer_first", "ugc_story", "comparison", "listicle", "adaptive"]}, "structure_reason": {"type": "string", "minLength": 1},
+    "language": {"type": "string", "minLength": 2}, "target_duration_us": {"type": "integer", "minimum": 1}, "cta": {"type": "string", "minLength": 1},
+    "fact_refs": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}, "claims": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "localized_copy": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["text", "fact_refs"], "properties": {"text": {"type": "string", "minLength": 1}, "fact_refs": {"type": "array", "items": {"type": "string", "minLength": 1}}}}},
+    "required_visuals": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["category", "minimum"], "properties": {"category": {"enum": ["Hook", "Problem", "Product", "Demo", "Result", "Proof", "Offer", "CTA"]}, "minimum": {"type": "integer", "minimum": 1}}}},
+    "runtime_locks": {"type": "object", "additionalProperties": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]}}
+  }
+}

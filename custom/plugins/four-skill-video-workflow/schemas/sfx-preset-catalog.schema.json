@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "catalog_id",
+    "assets"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "catalog_id": {
+      "const": "tiktok_sfx_packaging_v1"
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    }
+  },
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asset_id",
+        "family",
+        "file",
+        "sha256",
+        "duration_us",
+        "semantic_tags",
+        "compatible_cues",
+        "default_gain_db",
+        "forbidden_contexts",
+        "content_review_status",
+        "license_status",
+        "production_eligible",
+        "provenance"
+      ],
+      "properties": {
+        "asset_id": {
+          "type": "string",
+          "pattern": "^sfx_[a-z0-9_]{3,59}$"
+        },
+        "family": {
+          "enum": [
+            "vocal",
+            "music",
+            "ui",
+            "crowd"
+          ]
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^(vocal|music|ui|crowd)/[a-z0-9_]+\\.mp3$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "duration_us": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "semantic_tags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "compatible_cues": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "default_gain_db": {
+          "type": "number",
+          "minimum": -60,
+          "maximum": 0
+        },
+        "forbidden_contexts": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "content_review_status": {
+          "enum": [
+            "approved",
+            "pending",
+            "rejected"
+          ]
+        },
+        "license_status": {
+          "enum": [
+            "commercial_use_confirmed",
+            "unknown",
+            "blocked"
+          ]
+        },
+        "production_eligible": {
+          "type": "boolean"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_collection",
+        "source_filename",
+        "content_approved_at",
+        "license_confirmed_at",
+        "confirmed_by",
+        "use_scope"
+      ],
+      "properties": {
+        "source_collection": {
+          "const": "<PRIVATE_SOURCE_COLLECTION>"
+        },
+        "source_filename": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content_approved_at": {
+          "const": "2026-08-14"
+        },
+        "license_confirmed_at": {
+          "const": "2026-08-14"
+        },
+        "confirmed_by": {
+          "const": "user"
+        },
+        "use_scope": {
+          "const": "TikTok商业带货视频及本地插件音效预设库"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "four-skill-video-workflow",
+  "version": "1.0.2",
+  "description": "麟源混剪：从商品素材到可审核成片的四 Skill 工作流。",
+  "author": {
+    "name": "Sean"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "麟源混剪 V1.0.2",
+    "shortDescription": "素材、脚本、音频与剪辑的可审核工作流。",
+    "longDescription": "从商品素材到包装成片，以四个友好审核页面呈现 Gate 0–6 的证据、审批和恢复状态。",
+    "developerName": "Sean",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": "开始四 Skill 视频工作流，先进入 Gate 0。"
+  }
+}

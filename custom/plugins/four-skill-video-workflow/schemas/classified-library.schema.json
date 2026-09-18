@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Classified Library Index",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_id", "job_id", "revision", "generated_at", "produced_by", "input_refs", "extensions", "version", "source_count", "categories"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "artifact_id": {"const": "classified_library_index"},
+    "job_id": {"$ref": "#/$defs/id"},
+    "revision": {"type": "integer", "minimum": 1},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "produced_by": {"$ref": "#/$defs/producer"},
+    "input_refs": {"$ref": "#/$defs/input_refs"},
+    "extensions": {"type": "object"},
+    "version": {"const": "1.0"},
+    "source_count": {"type": "integer", "minimum": 0},
+    "categories": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pain_problem", "product_showcase", "usage_demo", "result_state", "lifestyle", "proof_context", "cta_offer", "editing_auxiliary", "other_product", "manual_review"],
+      "properties": {
+        "pain_problem": {"$ref": "#/$defs/links"},
+        "product_showcase": {"$ref": "#/$defs/links"},
+        "usage_demo": {"$ref": "#/$defs/links"},
+        "result_state": {"$ref": "#/$defs/links"},
+        "lifestyle": {"$ref": "#/$defs/links"},
+        "proof_context": {"$ref": "#/$defs/links"},
+        "cta_offer": {"$ref": "#/$defs/links"},
+        "editing_auxiliary": {"$ref": "#/$defs/links"},
+        "other_product": {"$ref": "#/$defs/links"},
+        "manual_review": {"$ref": "#/$defs/links"}
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*(?:^|/)\\.(?:/|$)).+"},
+    "producer": {"type": "object", "additionalProperties": false, "required": ["stage", "module", "version"], "properties": {"stage": {"const": "01_research"}, "module": {"const": "tiktok-material-standardizer"}, "version": {"type": "string", "minLength": 1}}},
+    "input_refs": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["ref_type", "ref_id"], "properties": {"ref_type": {"const": "source"}, "ref_id": {"$ref": "#/$defs/id"}}}},
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "source_file", "category", "link_path", "target_sha256"],
+      "properties": {
+        "source_id": {"$ref": "#/$defs/id"},
+        "source_file": {"type": "string", "minLength": 1},
+        "category": {"type": "string", "minLength": 1},
+        "link_path": {"$ref": "#/$defs/path"},
+        "target_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "links": {"type": "array", "items": {"$ref": "#/$defs/link"}}
+  }
+}

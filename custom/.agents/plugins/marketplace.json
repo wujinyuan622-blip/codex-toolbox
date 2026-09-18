@@ -1,0 +1,20 @@
+{
+  "name": "linyuan-remix",
+  "interface": {
+    "displayName": "麟源混剪 V1.0.2"
+  },
+  "plugins": [
+    {
+      "name": "four-skill-video-workflow",
+      "source": {
+        "source": "local",
+        "path": "./plugins/four-skill-video-workflow"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

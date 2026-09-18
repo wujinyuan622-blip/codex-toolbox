@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WhisperX Word Timings",
+  "$defs": {
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "method",
+        "formal_export_allowed",
+        "audio_sha256",
+        "script_sha256",
+        "language",
+        "words"
+      ],
+      "properties": {
+        "version": {"enum": ["1.0", "1.1"]},
+        "method": {"const": "whisperx"},
+        "formal_export_allowed": {"const": true},
+        "audio_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "script_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "language": {"type": "string", "minLength": 1},
+        "words": {"type": "array", "minItems": 1}
+      }
+    },
+    "word_1_0": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "word_index",
+        "segment_id",
+        "text",
+        "start_us",
+        "end_us",
+        "confidence"
+      ],
+      "properties": {
+        "word_index": {"type": "integer", "minimum": 0},
+        "segment_id": {"type": "string", "pattern": "^seg_[0-9]{3}$"},
+        "text": {"type": "string", "minLength": 1},
+        "start_us": {"type": "integer", "minimum": 0},
+        "end_us": {"type": "integer", "minimum": 1},
+        "confidence": {"type": "number", "minimum": 0.5, "maximum": 1}
+      }
+    },
+    "word_1_1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "word_index",
+        "segment_id",
+        "text",
+        "start_us",
+        "end_us",
+        "confidence",
+        "review_status",
+        "review_code"
+      ],
+      "properties": {
+        "word_index": {"type": "integer", "minimum": 0},
+        "segment_id": {"type": "string", "pattern": "^seg_[0-9]{3}$"},
+        "text": {"type": "string", "minLength": 1},
+        "start_us": {"type": "integer", "minimum": 0},
+        "end_us": {"type": "integer", "minimum": 1},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "review_status": {"enum": ["passed", "manual_review_required"]},
+        "review_code": {
+          "enum": [
+            null,
+            "es_short_function_word_low_confidence",
+            "gypsophila_pronunciation"
+          ]
+        }
+      }
+    }
+  },
+  "anyOf": [
+    {
+      "allOf": [
+        {"$ref": "#/$defs/document"},
+        {
+          "properties": {
+            "version": {"const": "1.0"},
+            "words": {
+              "items": {"$ref": "#/$defs/word_1_0"}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {"$ref": "#/$defs/document"},
+        {
+          "properties": {
+            "version": {"const": "1.1"},
+            "words": {
+              "items": {"$ref": "#/$defs/word_1_1"}
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

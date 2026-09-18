@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Multi Voice Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "anyOf": [
+    {"not": {"anyOf": [{"required": ["slots"]}, {"required": ["fallback_voice_ids"]}, {"required": ["voice_assets"]}, {"required": ["plan_sha256"]}, {"required": ["catalog_sha256"]}]}},
+    {"required": ["slots", "fallback_voice_ids", "voice_assets", "plan_sha256", "catalog_sha256"]}
+  ],
+  "required": ["schema_version", "revision", "mode", "language", "target_count", "script_sha256", "target_duration_us", "selection", "slot_profiles", "delivery", "alignment", "music"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "revision": {"type": "integer", "minimum": 1},
+    "mode": {"const": "multi_voice"},
+    "language": {"type": "string", "minLength": 1},
+    "target_count": {"type": "integer", "minimum": 1},
+    "script_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "target_duration_us": {"type": "integer", "minimum": 30000000, "maximum": 50000000},
+    "selection": {"type": "object", "additionalProperties": false, "required": ["strategy", "seed", "locked_voice_ids", "excluded_voice_ids", "preferred_voice_ids"], "properties": {
+      "strategy": {"const": "auto_with_manual_override"},
+      "seed": {"type": "integer"},
+      "locked_voice_ids": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"}},
+      "excluded_voice_ids": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"}},
+      "preferred_voice_ids": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"}}
+    }},
+    "slot_profiles": {"type": "array", "items": {"enum": ["crisp", "balanced", "warm"]}},
+    "delivery": {"type": "object", "additionalProperties": false, "required": ["slot_policy", "speed_min", "speed_max", "max_attempts"], "properties": {
+      "slot_policy": {"const": "adaptive_total"}, "speed_min": {"type": "number", "exclusiveMinimum": 0}, "speed_max": {"type": "number", "exclusiveMinimum": 0}, "max_attempts": {"type": "integer", "minimum": 1}
+    }},
+    "alignment": {"type": "object", "additionalProperties": false, "required": ["engine", "min_word_confidence", "strict_word_order", "allow_estimated_fallback"], "properties": {
+      "engine": {"const": "whisperx"}, "min_word_confidence": {"type": "number", "minimum": 0, "maximum": 1}, "strict_word_order": {"const": true}, "allow_estimated_fallback": {"const": false}
+    }},
+    "music": {"type": "object", "additionalProperties": false, "required": ["selection_policy", "track_id", "sha256"], "properties": {
+      "selection_policy": {"const": "fixed"}, "track_id": {"type": "string", "minLength": 1}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+    }},
+    "slots": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["slot_id", "voice_id", "asset_sha256", "profile"], "properties": {
+      "slot_id": {"type": "string", "pattern": "^slot_[0-9]{3}$"}, "voice_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"}, "asset_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "profile": {"enum": ["crisp", "balanced", "warm"]}
+    }}},
+    "fallback_voice_ids": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"}},
+    "voice_assets": {"type": "object"},
+    "plan_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "catalog_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

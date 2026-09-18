@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "preset_id": "annotation.warning_alert",
+  "display_name": "黄黑警告三角红闪",
+  "status": "approved",
+  "approved_at": "2026-08-11",
+  "category": "annotation",
+  "provenance": {
+    "kind": "programmatic_tk_packaging_design",
+    "design": "yellow_warning_triangle_shake_red_flash",
+    "review_source": {
+      "sha256": "5ed6b3d9dd2f1fdd2abb2e63e223e1763cb9384f448730dac0ae6e430cc7cb92",
+      "overlay_range_us": {"start_us": 4000000, "duration_us": 3000000}
+    }
+  },
+  "canvas": {
+    "width": 600,
+    "height": 600,
+    "fps": 30,
+    "duration_us": 1100000
+  },
+  "assets": {
+    "static": "sticker.png",
+    "alpha_video": "preview-alpha.mov",
+    "review_video": "preview.mp4",
+    "layers": [
+      {"id": "warning-triangle", "file": "warning-triangle.png", "x": 0, "y": 0, "width": 600, "height": 600, "z": 0},
+      {"id": "red-alert-flash", "file": "red-alert-flash.png", "x": 0, "y": 0, "width": 600, "height": 600, "z": 1}
+    ]
+  },
+  "motion": {
+    "enter": {"kind": "pop_in_overshoot", "duration_us": 430000},
+    "loop": {
+      "kind": "single_warning_shake_red_flash_then_hold",
+      "repeat": 1,
+      "frame_count": 33,
+      "shake_range_us": {"start_us": 400000, "end_us": 630000},
+      "flash_range_us": {"start_us": 460000, "end_us": 660000},
+      "targets": ["warning-triangle", "red-alert-flash"]
+    },
+    "exit": {"kind": "hold_last_frame", "duration_us": 430000}
+  },
+  "duration_policy": {
+    "mode": "one_shot",
+    "min_duration_us": 900000,
+    "preferred_duration_us": 1100000,
+    "max_duration_us": 1500000,
+    "anchor": "scene_start",
+    "speed_range": [0.9, 1.1]
+  },
+  "placement": {
+    "anchor": "top_left",
+    "fallback_anchors": ["top_right", "left_center"],
+    "reference_canvas": {"width": 1080, "height": 1920},
+    "default_x": 90,
+    "default_y": 150,
+    "default_width": 280,
+    "safe_area": {"top": 80, "right": 80, "bottom": 320, "left": 80}
+  },
+  "scene_rules": {
+    "allow_roles": ["Problem", "Risk"],
+    "deny_roles": ["Offer", "CTA", "Product"],
+    "semantic_tags": ["pain_point", "wrong_usage", "risk_warning", "attention"],
+    "max_simultaneous": 1
+  },
+  "integration": {
+    "catalog_lookup": "available",
+    "manual_overlay": "preview-alpha.mov",
+    "automatic_timeline_expansion": "not_implemented",
+    "native_editability": "unverified"
+  },
+  "sha256": {
+    "warning-triangle.png": "ea16e4c47f70f75c23fe8d87daeabd9aafdf2a16a204c8f99a4ac1c634d5f283",
+    "red-alert-flash.png": "c5b77d4a590a3f4636d6b5a58ea01d291b8c0bb10f424ed67011612a57358696",
+    "sticker.png": "ea16e4c47f70f75c23fe8d87daeabd9aafdf2a16a204c8f99a4ac1c634d5f283",
+    "preview-alpha.mov": "fdd7a986612b0d7c9700f7260620a22009055953181740417aa1938ef4690143",
+    "preview.mp4": "71e1ea42646db3e856a18a3d463f9fc98a5460a20e608e0e5b08f06d0f0c2063"
+  }
+}

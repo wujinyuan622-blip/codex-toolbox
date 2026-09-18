@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "preset_id": "cta.discount_tag",
+  "display_name": "红橙斜切折扣标签",
+  "status": "approved",
+  "approved_at": "2026-08-11",
+  "category": "cta",
+  "provenance": {
+    "kind": "approved_original_design",
+    "design_variant": "A",
+    "reference_style": "tiktok_shop_conversion_tag"
+  },
+  "canvas": {
+    "width": 680,
+    "height": 440,
+    "fps": 30,
+    "duration_us": 1200000
+  },
+  "assets": {
+    "static": "sticker.png",
+    "alpha_video": "preview-alpha.mov",
+    "review_video": "preview.mp4",
+    "layers": [
+      {"id": "tag-background", "file": "tag-background.png", "x": 0, "y": 0, "width": 680, "height": 440, "z": 0}
+    ]
+  },
+  "text_slots": [
+    {
+      "id": "discount_text",
+      "example": "-30%",
+      "required_fact": "verified_discount",
+      "relative_box": {"x": 0.33, "y": 0.25, "width": 0.56, "height": 0.30},
+      "style": {"font_weight": "bold", "fill": "#FFFFFF", "stroke": "#00000059"}
+    },
+    {
+      "id": "offer_text",
+      "example": "LIMITED OFFER",
+      "required_fact": "verified_offer_copy",
+      "relative_box": {"x": 0.35, "y": 0.57, "width": 0.50, "height": 0.14},
+      "style": {"font_weight": "medium", "fill": "#FFF2A8", "stroke": "#0000004D"}
+    }
+  ],
+  "motion": {
+    "enter": {"kind": "pop_in_overshoot", "duration_us": 450000},
+    "loop": {
+      "kind": "single_pop_bounce_gloss",
+      "repeat": 1,
+      "frame_count": 36,
+      "gloss_range_us": {"start_us": 450000, "end_us": 800000},
+      "targets": ["tag-background"]
+    },
+    "exit": {"kind": "hold_last_frame", "duration_us": 400000}
+  },
+  "duration_policy": {
+    "mode": "one_shot",
+    "min_duration_us": 1000000,
+    "preferred_duration_us": 1200000,
+    "max_duration_us": 1500000,
+    "anchor": "scene_start",
+    "speed_range": [0.9, 1.1]
+  },
+  "placement": {
+    "anchor": "top_right",
+    "fallback_anchors": ["top_left", "bottom_left"],
+    "reference_canvas": {"width": 1080, "height": 1920},
+    "default_x": 480,
+    "default_y": 280,
+    "default_width": 560,
+    "safe_area": {"top": 100, "right": 40, "bottom": 320, "left": 80}
+  },
+  "scene_rules": {
+    "allow_roles": ["Product", "Offer", "CTA"],
+    "deny_roles": ["Problem", "Risk", "Demo"],
+    "semantic_tags": ["discount_offer", "limited_time", "price_promotion", "conversion_cta"],
+    "max_simultaneous": 1
+  },
+  "integration": {
+    "catalog_lookup": "available",
+    "manual_overlay": "preview-alpha.mov",
+    "native_text_slots": "required",
+    "automatic_timeline_expansion": "not_implemented",
+    "native_editability": "unverified"
+  },
+  "sha256": {
+    "tag-background.png": "d1bdbbbfbe3e955bd0dd95d1c410e2741c807e3bac5ac1b686ed9da1acd39220",
+    "sticker.png": "19c21fabafdc66284ba174a1500274219e4a9ba9d56ac9fcc3aa406e8d4a7305",
+    "preview-alpha.mov": "c0fa072e8ef4b59faf095a8932d1d4772c35219ffb1a13023b0b351dd082dea2",
+    "preview.mp4": "43cb52ed4c1e6b17fe4c50790e4e772d79bfd57eb89b9bcef81c180fd55f1f41"
+  }
+}

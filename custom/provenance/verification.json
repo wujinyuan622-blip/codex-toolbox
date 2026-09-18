@@ -1,0 +1,54 @@
+{
+  "date": "2026-09-18",
+  "scope": "sanitized_archive_copy",
+  "environment": {
+    "system": "macOS",
+    "python": "3.12.13"
+  },
+  "checks": [
+    {
+      "name": "batch_video_remix_unit_tests",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "name": "four_skill_smoke",
+      "passed": 58,
+      "failed": 0
+    },
+    {
+      "name": "four_skill_layout_and_friendly",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "name": "original_sticker_library_integrity",
+      "passed": 1,
+      "failed": 12,
+      "reason": "excluded review preview.mp4 files",
+      "errors": 0
+    },
+    {
+      "name": "sfx_catalog_assets_and_planning",
+      "passed": 9,
+      "failed": 0
+    }
+  ],
+  "not_run": [
+    "Windows runtime",
+    "full test suite",
+    "real product media render",
+    "TTS model execution",
+    "native editor GUI round-trip"
+  ],
+  "limitations": [
+    "15 product-reference review preview.mp4 files excluded; production PNG/MOV/MP3 retained",
+    "source catalog provenance names and two calibration fixtures anonymized",
+    "original release receipt is historical provenance only"
+  ],
+  "credential_scan": "No matches for checked credential prefixes, private-key headers, personal absolute paths, or concrete external IPv4 values; not an exhaustive security guarantee",
+  "static_counts": {
+    "python_ast": 96,
+    "json": 109
+  }
+}

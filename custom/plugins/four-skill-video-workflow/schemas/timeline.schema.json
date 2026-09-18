@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical Timeline",
+  "type": "object",
+  "required": ["version", "video_id", "seed", "template_id", "input_fingerprint", "canvas", "duration_us", "tracks", "selection_signature", "similarity"],
+  "anyOf": [
+    {"properties": {"version": {"const": "1.0"}}},
+    {"required": ["mode", "edit_decision_id", "locks"], "properties": {"version": {"const": "2.0"}}}
+  ],
+  "properties": {
+    "version": {"type": "string"},
+    "video_id": {"type": "string"},
+    "seed": {"type": "integer"},
+    "template_id": {"type": "string"},
+    "input_fingerprint": {"type": "string"},
+    "canvas": {
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "duration_us": {"type": "integer", "minimum": 0},
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["track_id", "type", "segments"],
+        "properties": {
+          "track_id": {"type": "string"},
+          "type": {"enum": ["video", "voice", "music", "caption", "text", "overlay"]},
+          "segments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["segment_id", "source_range", "timeline_range", "volume", "transform", "provenance"],
+              "properties": {
+                "segment_id": {"type": "string"},
+                "source_range": {"$ref": "#/$defs/time_range"},
+                "timeline_range": {"$ref": "#/$defs/time_range"},
+                "volume": {"type": "number", "minimum": 0},
+                "transform": {
+                  "type": "object",
+                  "required": ["x", "y", "scale_x", "scale_y", "rotation_deg"],
+                  "properties": {
+                    "x": {"type": "number"},
+                    "y": {"type": "number"},
+                    "scale_x": {"type": "number"},
+                    "scale_y": {"type": "number"},
+                    "rotation_deg": {"type": "number"}
+                  },
+                  "additionalProperties": false
+                },
+                "provenance": {
+                  "type": "object",
+                  "required": ["source_id", "source_fingerprint"],
+                  "properties": {
+                    "source_id": {"type": "string", "minLength": 1},
+                    "source_fingerprint": {"type": "string", "minLength": 1},
+                    "candidate_id": {"type": "string", "pattern": "^candidate_[0-9a-f]{16}$"},
+                    "operation": {"type": "string"}
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "selection_signature": {"type": "string"},
+    "similarity": {"type": "number", "minimum": 0, "maximum": 1},
+    "mode": {"enum": ["material_swap", "voice_variant", "music_variant", "package_variant"]},
+    "edit_decision_id": {"type": "string", "pattern": "^decision_[0-9]{3}$"},
+    "locks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["script", "voice", "timings", "packaging"],
+      "properties": {
+        "script": {"type": "boolean"},
+        "voice": {"type": "boolean"},
+        "timings": {"type": "boolean"},
+        "packaging": {"type": "boolean"}
+      }
+    }
+  },
+  "$defs": {
+    "time_range": {
+      "type": "object",
+      "required": ["start_us", "end_us"],
+      "properties": {
+        "start_us": {"type": "integer", "minimum": 0},
+        "end_us": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

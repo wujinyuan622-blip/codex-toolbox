@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Product Facts",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_id", "job_id", "revision", "generated_at", "produced_by", "input_refs", "extensions", "version", "facts", "claim_authorizations"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "artifact_id": {"const": "product_facts"},
+    "job_id": {"type": "string", "minLength": 1}, "revision": {"type": "integer", "minimum": 1},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "produced_by": {"$ref": "#/$defs/producer"}, "input_refs": {"$ref": "#/$defs/input_refs"},
+    "extensions": {"type": "object", "additionalProperties": false}, "version": {"const": "1.0"},
+    "facts": {"type": "array", "items": {"$ref": "#/$defs/fact"}},
+    "claim_authorizations": {"type": "array", "items": {"$ref": "#/$defs/claim"}}
+  },
+  "$defs": {
+    "producer": {"type": "object", "additionalProperties": false, "required": ["stage", "module", "version"], "properties": {"stage": {"const": "01_research"}, "module": {"const": "tiktok-material-standardizer"}, "version": {"type": "string", "minLength": 1}}},
+    "input_refs": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["ref_type", "ref_id"], "properties": {"ref_type": {"const": "source"}, "ref_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"}}}},
+    "fact": {"type": "object", "additionalProperties": false, "required": ["fact_id", "statement", "source_ids", "status"], "properties": {"fact_id": {"type": "string", "minLength": 1}, "statement": {"type": "string", "minLength": 1}, "source_ids": {"type": "array", "items": {"type": "string"}}, "status": {"enum": ["verified", "unverified", "rejected"]}}},
+    "claim": {"type": "object", "additionalProperties": false, "required": ["claim_id", "claim", "authorized", "source_fact_ids", "risk_labels"], "properties": {"claim_id": {"type": "string", "minLength": 1}, "claim": {"type": "string", "minLength": 1}, "authorized": {"type": "boolean"}, "source_fact_ids": {"type": "array", "items": {"type": "string"}}, "risk_labels": {"type": "array", "items": {"type": "string"}}}}
+  }
+}

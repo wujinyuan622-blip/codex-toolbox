@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rendered Minimal Delivery",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "mode", "status", "selected_variant_id", "final_video", "music", "native_editor"],
+  "properties": {
+    "version": {"const": "1.0"},
+    "mode": {"const": "rendered_minimal"},
+    "status": {"const": "awaiting_gate_06"},
+    "selected_variant_id": {"type": "string", "pattern": "^version_[0-9]{3}$"},
+    "final_video": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.).+\\.mp4$"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "music": {
+      "type": "object", "additionalProperties": false, "required": ["mode", "status", "asset_id"],
+      "properties": {
+        "mode": {"enum": ["licensed_bgm", "voice_only"]},
+        "status": {"enum": ["licensed", "explicit_voice_only"]},
+        "asset_id": {"type": ["string", "null"]}
+      }
+    },
+    "native_editor": {
+      "type": "object", "additionalProperties": false, "required": ["required", "status"],
+      "properties": {"required": {"const": false}, "status": {"const": "not_run"}}
+    }
+  }
+}

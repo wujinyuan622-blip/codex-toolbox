@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Final CapCut Review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "gate_id", "status", "handoff_sha256", "transition_native_status", "scope_constraints", "checks", "screenshots", "gui_evidence", "blocker"],
+  "anyOf": [
+    {"type": "object", "properties": {"status": {"enum": ["preparing", "blocked"]}, "checks": {"const": ["six_core_tracks"]}, "screenshots": {"const": []}, "gui_evidence": {"const": []}}},
+    {"type": "object", "required": ["sample_variant_id"], "properties": {"status": {"const": "deferred"}, "checks": {"const": ["six_core_tracks"]}, "screenshots": {"const": []}, "gui_evidence": {"const": []}}, "anyOf": [{"properties": {"blocker": {"type": "string", "minLength": 1}}}, {"required": ["gui_error"], "properties": {"gui_error": {"type": "string", "minLength": 1}}}, {"required": ["gui_error_ref"], "properties": {"gui_error_ref": {"type": "string", "minLength": 1}}}]},
+    {"type": "object", "required": ["sample_variant_id"], "properties": {"status": {"const": "awaiting_approval"}, "checks": {"const": ["six_core_tracks", "caption_toggle", "dynamic_packaging_toggle", "save_close_reopen"]}, "screenshots": {"type": "array", "minItems": 2, "maxItems": 2}, "gui_evidence": {"type": "array", "minItems": 1, "maxItems": 1}, "blocker": {"const": null}}}
+  ],
+  "allOf": [
+    {"if": {"properties": {"status": {"const": "awaiting_approval"}, "sample_variant_id": {"const": "version_001"}}}, "then": {"properties": {"gui_evidence": {"type": "array", "prefixItems": [{"$ref": "#/$defs/evidence_001"}]}}}},
+    {"if": {"properties": {"status": {"const": "awaiting_approval"}, "sample_variant_id": {"const": "version_002"}}}, "then": {"properties": {"gui_evidence": {"type": "array", "prefixItems": [{"$ref": "#/$defs/evidence_002"}]}}}},
+    {"if": {"properties": {"status": {"const": "awaiting_approval"}, "sample_variant_id": {"const": "version_003"}}}, "then": {"properties": {"gui_evidence": {"type": "array", "prefixItems": [{"$ref": "#/$defs/evidence_003"}]}}}},
+    {"if": {"properties": {"status": {"const": "awaiting_approval"}, "sample_variant_id": {"const": "version_004"}}}, "then": {"properties": {"gui_evidence": {"type": "array", "prefixItems": [{"$ref": "#/$defs/evidence_004"}]}}}},
+    {"if": {"properties": {"status": {"const": "awaiting_approval"}, "sample_variant_id": {"const": "version_005"}}}, "then": {"properties": {"gui_evidence": {"type": "array", "prefixItems": [{"$ref": "#/$defs/evidence_005"}]}}}}
+  ],
+  "properties": {
+    "version": {"const": "1.0"},
+    "gate_id": {"const": "gate_06"},
+    "status": {"enum": ["preparing", "blocked", "deferred", "awaiting_approval"]},
+    "handoff_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "transition_native_status": {"const": "not_verified_native"},
+    "scope_constraints": {"const": ["transition_motion_excluded_from_native_gate"]},
+    "checks": {"type": "array", "items": {"enum": ["six_core_tracks", "caption_toggle", "dynamic_packaging_toggle", "save_close_reopen"]}},
+    "screenshots": {"type": "array", "items": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.).+"}},
+    "gui_evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "sample_variant_id": {"enum": ["version_001", "version_002", "version_003", "version_004", "version_005"]},
+    "gui_error": {"type": ["string", "null"], "minLength": 1},
+    "gui_error_code": {"type": ["string", "null"], "enum": ["window_not_found", "coordinate_channel_unavailable", "draft_media_binding", "state_drift", "unknown", null]},
+    "gui_attempts": {"type": "integer", "minimum": 1, "maximum": 2},
+    "gui_error_ref": {"type": ["string", "null"], "pattern": "^(?!/)(?!.*\\.\\.).+"},
+    "blocker": {"type": ["string", "null"]}
+  },
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "evidence": {"type": "object", "additionalProperties": false, "required": ["variant_id", "path", "sha256"], "properties": {"variant_id": {"enum": ["version_001", "version_002", "version_003", "version_004", "version_005"]}, "path": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.).+"}, "sha256": {"$ref": "#/$defs/sha"}}},
+    "evidence_001": {"allOf": [{"$ref": "#/$defs/evidence"}, {"properties": {"variant_id": {"const": "version_001"}}}]},
+    "evidence_002": {"allOf": [{"$ref": "#/$defs/evidence"}, {"properties": {"variant_id": {"const": "version_002"}}}]},
+    "evidence_003": {"allOf": [{"$ref": "#/$defs/evidence"}, {"properties": {"variant_id": {"const": "version_003"}}}]},
+    "evidence_004": {"allOf": [{"$ref": "#/$defs/evidence"}, {"properties": {"variant_id": {"const": "version_004"}}}]},
+    "evidence_005": {"allOf": [{"$ref": "#/$defs/evidence"}, {"properties": {"variant_id": {"const": "version_005"}}}]}
+  }
+}

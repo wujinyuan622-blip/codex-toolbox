@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Multi Voice Technical Matrix",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "plan_sha256", "target_count", "gate4_status", "rows", "failed_attempts"],
+  "properties": {
+    "version": {"enum": ["1.0", "1.1"]},
+    "plan_sha256": {"$ref": "#/$defs/sha"},
+    "target_count": {"type": "integer", "minimum": 1},
+    "gate4_status": {"enum": ["gate4_pending", "human_approved", "human_rejected", "changes_requested"]},
+    "rows": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/row"}},
+    "failed_attempts": {"type": "array", "items": {"$ref": "#/$defs/failure"}}
+  },
+  "allOf": [{
+    "if": {"properties": {"version": {"const": "1.1"}}},
+    "then": {"properties": {"rows": {"items": {"required": ["manual_review"]}}}}
+  }],
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "voice_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"},
+    "path": {"type": "string", "minLength": 1},
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slot_id", "voice_id", "profile", "child_job", "audio_check", "speed", "attempts", "timeline_wpm", "articulation_wpm", "speech_durations_us", "gaps_us", "tail_us", "word_count", "min_word_confidence", "formal_export_allowed", "loudness_lufs", "true_peak_db", "fingerprint", "voice_asset_sha256", "formal_sha256", "playback"],
+      "properties": {
+        "slot_id": {"type": "string", "pattern": "^slot_[0-9]{3}$"},
+        "voice_id": {"$ref": "#/$defs/voice_id"},
+        "profile": {"enum": ["crisp", "balanced", "warm"]},
+        "child_job": {"type": "string", "pattern": "^audio/voices/slot_[0-9]{3}/attempt_[0-9]{3}$"},
+        "audio_check": {"const": "valid"},
+        "speed": {"type": "number", "exclusiveMinimum": 0},
+        "attempts": {"type": "integer", "minimum": 1},
+        "timeline_wpm": {"type": "number", "minimum": 0},
+        "articulation_wpm": {"type": "number", "minimum": 0},
+        "speech_durations_us": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 1}},
+        "gaps_us": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "tail_us": {"type": "integer", "minimum": 0},
+        "word_count": {"type": "integer", "minimum": 1},
+        "min_word_confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "formal_export_allowed": {"const": true},
+        "loudness_lufs": {"type": "number"},
+        "true_peak_db": {"type": "number"},
+        "fingerprint": {"$ref": "#/$defs/sha"},
+        "voice_asset_sha256": {"$ref": "#/$defs/sha"},
+        "manual_review": {"$ref": "#/$defs/manual_review"},
+        "formal_sha256": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["voice", "timings", "word_timings", "captions", "segments", "music", "music_plan"],
+          "properties": {
+            "voice": {"$ref": "#/$defs/sha"},
+            "timings": {"$ref": "#/$defs/sha"},
+            "word_timings": {"$ref": "#/$defs/sha"},
+            "captions": {"$ref": "#/$defs/sha"},
+            "segments": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/segment_hash"}},
+            "music": {"$ref": "#/$defs/sha"},
+            "music_plan": {"$ref": "#/$defs/sha"}
+          }
+        },
+        "playback": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["full", "product", "cta"],
+          "properties": {
+            "full": {"type": "string", "pattern": "^audio/voices/slot_[0-9]{3}/attempt_[0-9]{3}/audio/voice\\.wav$"},
+            "product": {"type": "string", "pattern": "^audio/voices/slot_[0-9]{3}/attempt_[0-9]{3}/audio/segments/seg_[A-Za-z0-9_-]+\\.wav$"},
+            "cta": {"type": "string", "pattern": "^audio/voices/slot_[0-9]{3}/attempt_[0-9]{3}/audio/segments/seg_[A-Za-z0-9_-]+\\.wav$"}
+          }
+        }
+      }
+    },
+    "manual_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "items"],
+      "properties": {
+        "status": {"enum": ["not_required", "manual_review_required"]},
+        "items": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/manual_review_item"}}
+      },
+      "allOf": [{
+        "if": {"properties": {"status": {"const": "not_required"}}},
+        "then": {"properties": {"items": {"maxItems": 0}}},
+        "else": {"properties": {"items": {"minItems": 1}}}
+      }]
+    },
+    "manual_review_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["word_index", "segment_id", "text", "start_us", "end_us", "confidence", "code"],
+      "properties": {
+        "word_index": {"type": "integer", "minimum": 0},
+        "segment_id": {"type": "string", "pattern": "^seg_[A-Za-z0-9_-]+$"},
+        "text": {"type": "string", "minLength": 1},
+        "start_us": {"type": "integer", "minimum": 0},
+        "end_us": {"type": "integer", "minimum": 1},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "code": {"enum": ["es_short_function_word_low_confidence", "gypsophila_pronunciation"]}
+      }
+    },
+    "segment_hash": {
+      "type": "object", "additionalProperties": false,
+      "required": ["segment_id", "sha256"],
+      "properties": {"segment_id": {"type": "string", "pattern": "^seg_[A-Za-z0-9_-]+$"}, "sha256": {"$ref": "#/$defs/sha"}}
+    },
+    "failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["voice_id", "reason"],
+      "properties": {"voice_id": {"$ref": "#/$defs/voice_id"}, "reason": {"type": "string", "minLength": 1}}
+    }
+  }
+}
