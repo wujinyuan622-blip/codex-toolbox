@@ -1,6 +1,6 @@
 # Skills 选装清单
 
-快照：2026-09-18。共 **79 个本地 SKILL.md 文件**：系统内置 6 个、非系统独立文件 73 个；按 frontmatter 名称去重后 78 个。`~/.codex/skills` 有 37 个、`~/.agents/skills` 有 42 个。插件附带的 Skill 单独见 [插件清单](PLUGINS.md)。完整机器可读记录见 [skills.json](skills.json)。
+快照：2026-11-20。共 **87 个本地 SKILL.md 文件**：系统内置 5 个、非系统独立文件 82 个；按 frontmatter 名称去重后 86 个。`~/.codex/skills` 有 45 个、`~/.agents/skills` 有 42 个。插件附带的 Skill 单独见 [插件清单](PLUGINS.md)。完整机器可读记录见 [skills.json](skills.json)。
 
 ## 怎么选
 
@@ -54,8 +54,85 @@ New-Item -ItemType Directory -Force -Path $SkillRoot | Out-Null
 
 ## 逐项明细
 
+<a id="november-skills"></a>
 
-### 系统内置（6）
+### 11 月新增（9）
+
+使用下表时先检查系统与已安装来源。广告子项依赖主 Skill 的 Python 核心和共用资源。两项公司集成从私有仓库的同一提交恢复，全目录已与 Mac 逐文件比对。若用 GitHub CLI 为 Git 提供 HTTPS 凭据，先在 Windows 运行 `gh auth login` 和 `gh auth setup-git`；也可以在浏览器用有权限的账号下载该提交的 ZIP，解压后仅复制所选 Skill。
+
+#### codex-ads · ads
+
+广告分析入口、核心校验和共用政策。[恢复来源](https://github.com/AgriciDaniel/claude-ads/tree/fc3908e786c318776df89a3a098333da377364be/ads)
+
+使用 inventory/ads-layout.json 的固定提交和文件映射恢复所选目录；子项同时选择 ads。 前置条件为Python 3.12，共用 ads 目录。Windows 待样例验收。验收方式为在独立环境中按文件映射校验 SHA256，再运行 python -m claude_ads_core --version（PYTHONPATH 指向 ads/scripts）。
+
+[固定文件映射](ads-layout.json) 列出 124 个上游文件。下载或签出该版本源码，在临时空目录按每行的 source → destination 组装，再按 sha256 核对原始字节。只为选择的目录拷贝文件，保留上游 LICENSE。核对成功后按 S2 的防覆盖步骤将整目录放入用户 Skills。Git 在 Windows 自动转换换行会改变摘要，可下载该提交 ZIP 或以 git -c core.autocrlf=false clone 签出。
+
+#### codex-ads-amazon · ads-amazon
+
+Amazon 广告只读审计。[恢复来源](https://github.com/AgriciDaniel/claude-ads/tree/fc3908e786c318776df89a3a098333da377364be/skills/ads-amazon)
+
+使用 inventory/ads-layout.json 的固定提交和文件映射恢复所选目录；子项同时选择 ads。 前置条件为Python 3.12，共用 ads 目录。Windows 待样例验收。验收方式为在独立环境中按文件映射校验 SHA256，再运行 python -m claude_ads_core --version（PYTHONPATH 指向 ads/scripts）。
+
+#### codex-ads-report · ads-report
+
+生成广告分析报告。[恢复来源](https://github.com/AgriciDaniel/claude-ads/tree/fc3908e786c318776df89a3a098333da377364be/skills/ads-report)
+
+使用 inventory/ads-layout.json 的固定提交和文件映射恢复所选目录；子项同时选择 ads。 前置条件为Python 3.12，共用 ads 目录。Windows 待样例验收。验收方式为在独立环境中按文件映射校验 SHA256，再运行 python -m claude_ads_core --version（PYTHONPATH 指向 ads/scripts）。
+
+#### codex-ads-validate · ads-validate
+
+检查广告数据与分析结果的格式。[恢复来源](https://github.com/AgriciDaniel/claude-ads/tree/fc3908e786c318776df89a3a098333da377364be/skills/ads-validate)
+
+使用 inventory/ads-layout.json 的固定提交和文件映射恢复所选目录；子项同时选择 ads。 前置条件为Python 3.12，共用 ads 目录。Windows 待样例验收。验收方式为在独立环境中按文件映射校验 SHA256，再运行 python -m claude_ads_core --version（PYTHONPATH 指向 ads/scripts）。
+
+#### codex-agent-desktop · agent-desktop
+
+用系统辅助功能读取与操作桌面应用。[恢复来源](https://github.com/vercel-labs/agent-desktop/tree/b0b7277bea09b770ef9d1fb45aad667bc432cd57/skills/agent-desktop)
+
+先安装 agent-desktop，再用 S1 安装核心 Skill 和目标平台 Skill。 前置条件为agent-desktop CLI、桌面访问权限。上游提供 Windows 平台指南，目标机待读取界面验证。验收方式为agent-desktop --version；agent-desktop skills get platform；在测试应用读取一次界面。
+
+```powershell
+& "$ToolboxPython" "$SkillInstaller" --repo vercel-labs/agent-desktop --path skills/agent-desktop --ref b0b7277bea09b770ef9d1fb45aad667bc432cd57 --dest "$SkillRoot"
+```
+
+#### codex-agent-desktop-macos · agent-desktop-macos
+
+macOS 桌面自动化平台指南。[恢复来源](https://github.com/vercel-labs/agent-desktop/tree/b0b7277bea09b770ef9d1fb45aad667bc432cd57/skills/agent-desktop-macos)
+
+先安装 agent-desktop，再用 S1 安装核心 Skill 和目标平台 Skill。 前置条件为agent-desktop CLI、桌面访问权限。Windows 使用同版 skills/agent-desktop-windows，跳过本条 Mac 专项。验收方式为agent-desktop --version；agent-desktop skills get platform；在测试应用读取一次界面。
+
+[Windows 对应 Skill](https://github.com/vercel-labs/agent-desktop/tree/b0b7277bea09b770ef9d1fb45aad667bc432cd57/skills/agent-desktop-windows)。在 S1 命令中使用相同仓库和提交，将路径改为 skills/agent-desktop-windows。
+
+#### codex-linyuan-certificate-authenticator · linyuan-certificate-authenticator
+
+内网工作台员工 HTTPS 首次接入指南。[恢复来源](https://github.com/wujinyuan622-blip/linyuan-ai-studio/tree/ce8452b4fd2f23d3f248a07761821aaed62fb46e/skills/linyuan-certificate-authenticator)
+
+从有权访问的私有仓库取得固定提交，复制完整目录；已有 GitHub 登录时也可用下列 Git 方式。 前置条件为私有 GitHub 仓库访问权；飞书或证书接入按目标项目配置。说明/脚本可迁移，原项目中的示例路径请按目标项目替换。验收方式为新会话能读出 Skill 和所有相对引用；用测试项目检查接入步骤。
+
+```powershell
+& "$ToolboxPython" "$SkillInstaller" --repo wujinyuan622-blip/linyuan-ai-studio --path skills/linyuan-certificate-authenticator --ref ce8452b4fd2f23d3f248a07761821aaed62fb46e --method git --dest "$SkillRoot"
+```
+
+#### codex-linyuan-feishu-approval · linyuan-feishu-approval
+
+将员工注册审核、自助改密与通知流程接入项目。[恢复来源](https://github.com/wujinyuan622-blip/linyuan-ai-studio/tree/ce8452b4fd2f23d3f248a07761821aaed62fb46e/skills/linyuan-feishu-approval)
+
+从有权访问的私有仓库取得固定提交，复制完整目录；已有 GitHub 登录时也可用下列 Git 方式。 前置条件为私有 GitHub 仓库访问权；飞书或证书接入按目标项目配置。说明/脚本可迁移，原项目中的示例路径请按目标项目替换。验收方式为新会话能读出 Skill 和所有相对引用；用测试项目检查接入步骤。
+
+```powershell
+& "$ToolboxPython" "$SkillInstaller" --repo wujinyuan622-blip/linyuan-ai-studio --path skills/linyuan-feishu-approval --ref ce8452b4fd2f23d3f248a07761821aaed62fb46e --method git --dest "$SkillRoot"
+```
+
+#### codex-linyuan-release-check · linyuan-release-check
+
+验证公司工具改动的测试、发布和交付结果。[恢复来源](../custom/skills/linyuan-release-check/SKILL.md)
+
+按 S2 从本仓复制完整目录，已有同名项先核对。 前置条件为无附加 CLI；按目标项目验收。文字规则可迁移。验收方式为对测试项目的改动生成交付检查项。
+
+
+
+### 系统内置（5）
 
 
 #### codex-system-imagegen · imagegen
@@ -77,16 +154,6 @@ New-Item -ItemType Directory -Force -Path $SkillRoot | Out-Null
 - Windows：文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测。
 - 验收：查询一个 Codex 设置问题，返回可访问的官方来源链接。
 - 取舍：系统内置和独立版同名且内容不同；新机优先系统版，避免同时安装独立版。
-- 安装配方：S0；不单独安装。安装 / 更新 Windows Codex 后查看当前会话；不要复制旧 .system 目录。
-
-#### codex-system-plugin-creator · plugin-creator
-
-- 用途：创建 Codex 插件与个人 Marketplace。
-- 本机来源位置：`~/.codex/skills/.system/plugin-creator/SKILL.md`。
-- 来源：Codex .system 内置目录；由安装或更新 Codex 提供，保持系统管理。
-- 依赖：当前版本 Codex 插件 CLI；按模板选择脚本运行时。
-- Windows：文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测。
-- 验收：在临时目录生成插件模板，检查 manifest，可不安装。
 - 安装配方：S0；不单独安装。安装 / 更新 Windows Codex 后查看当前会话；不要复制旧 .system 目录。
 
 #### codex-system-review-agent · review-agent

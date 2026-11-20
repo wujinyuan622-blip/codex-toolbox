@@ -1,19 +1,20 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-09-18",
+  "snapshot_date": "2026-11-20",
   "scope": "本机两个独立 Skill 根目录的 79 个 SKILL.md；不含插件附带 Skill",
   "counts": {
-    "files": 79,
-    "system_files": 6,
-    "non_system_files": 73,
-    "codex_root_files": 37,
+    "files": 87,
+    "system_files": 5,
+    "non_system_files": 82,
+    "codex_root_files": 45,
     "agents_root_files": 42,
-    "unique_names": 78
+    "unique_names": 86
   },
   "recipes": {
     "S0": "系统内置，不迁移旧 .system",
     "S1": "官方 skill-installer + 仓库/path/固定 ref，统一安装到所选 SkillRoot",
-    "S2": "本仓 custom/skills 脱敏快照，先检查目标不存在再复制"
+    "S2": "本仓 custom/skills 脱敏快照，先检查目标不存在再复制",
+    "A": "按 inventory/ads-layout.json 从固定提交组装，只选择目标目录及共用 ads 核心。"
   },
   "skills": [
     {
@@ -74,37 +75,7 @@
       "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
       "verification": "查询一个 Codex 设置问题，返回可访问的官方来源链接",
       "duplicate_note": "系统内置和独立版同名且内容不同；新机优先系统版，避免同时安装独立版。",
-      "sha256": "aa6829e21df2223167c85d2e49b6337a7345c84c1033f1ec10182c7882b36d45"
-    },
-    {
-      "id": "codex-system-plugin-creator",
-      "name": "plugin-creator",
-      "directory": "plugin-creator",
-      "local_path": "~/.codex/skills/.system/plugin-creator/SKILL.md",
-      "category": "系统内置",
-      "purpose_zh": "创建 Codex 插件与个人 Marketplace",
-      "local_version": null,
-      "source": {
-        "kind": "builtin",
-        "repository": null,
-        "path": null,
-        "ref": null,
-        "url": null,
-        "evidence": "Codex .system 内置目录；由安装或更新 Codex 提供，保持系统管理",
-        "upstream_check": "not_needed"
-      },
-      "install": {
-        "recipe": "S0",
-        "command_powershell": null,
-        "instructions_zh": "不单独安装。安装 / 更新 Windows Codex 后查看当前会话；不要复制旧 .system 目录。"
-      },
-      "dependencies": [
-        "当前版本 Codex 插件 CLI；按模板选择脚本运行时"
-      ],
-      "windows_status": "文本工作流可迁移；所需运行时 / 服务重新配置；Windows 未实测",
-      "verification": "在临时目录生成插件模板，检查 manifest，可不安装",
-      "duplicate_note": "",
-      "sha256": "71b95b8219644f95d633721e7f7cd3c469edfc8fe50f8415d400dfb2d74bc7b9"
+      "sha256": "208bb19dcdfa7cdcae5e6766ff3fd6bf7268d235c12a426869c8151a33e5c3ab"
     },
     {
       "id": "codex-system-review-agent",
@@ -2527,6 +2498,267 @@
       "verification": "检查一个页面组件，返回有位置证据的交互 / 可访问性发现",
       "duplicate_note": "",
       "sha256": "f4647ca866a3accf763777f83e7682954f0187cd6bea7eea0399796652414e8f"
+    },
+    {
+      "id": "codex-ads",
+      "name": "ads",
+      "directory": "ads",
+      "local_path": "~/.codex/skills/ads/SKILL.md",
+      "category": "11 月新增",
+      "purpose_zh": "广告分析入口、核心校验和共用政策",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "AgriciDaniel/claude-ads",
+        "path": "ads",
+        "ref": "fc3908e786c318776df89a3a098333da377364be",
+        "url": "https://github.com/AgriciDaniel/claude-ads/tree/fc3908e786c318776df89a3a098333da377364be/ads",
+        "evidence": "2026-11-20 本机文件和安装来源已核对"
+      },
+      "install": {
+        "recipe": "A",
+        "command_powershell": null,
+        "instructions_zh": "使用 inventory/ads-layout.json 的固定提交和文件映射恢复所选目录；子项同时选择 ads。"
+      },
+      "dependencies": [
+        "Python 3.12，共用 ads 目录"
+      ],
+      "windows_status": "Windows 待样例验收",
+      "verification": "在独立环境中按文件映射校验 SHA256，再运行 python -m claude_ads_core --version（PYTHONPATH 指向 ads/scripts）。",
+      "duplicate_note": "",
+      "sha256": "72fecd78dbe7610d943fc29fbf55c11f951d67f61a9bd53efa30ab6a72d99b40"
+    },
+    {
+      "id": "codex-ads-amazon",
+      "name": "ads-amazon",
+      "directory": "ads-amazon",
+      "local_path": "~/.codex/skills/ads-amazon/SKILL.md",
+      "category": "11 月新增",
+      "purpose_zh": "Amazon 广告只读审计",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "AgriciDaniel/claude-ads",
+        "path": "skills/ads-amazon",
+        "ref": "fc3908e786c318776df89a3a098333da377364be",
+        "url": "https://github.com/AgriciDaniel/claude-ads/tree/fc3908e786c318776df89a3a098333da377364be/skills/ads-amazon",
+        "evidence": "2026-11-20 本机文件和安装来源已核对"
+      },
+      "install": {
+        "recipe": "A",
+        "command_powershell": null,
+        "instructions_zh": "使用 inventory/ads-layout.json 的固定提交和文件映射恢复所选目录；子项同时选择 ads。"
+      },
+      "dependencies": [
+        "Python 3.12，共用 ads 目录"
+      ],
+      "windows_status": "Windows 待样例验收",
+      "verification": "在独立环境中按文件映射校验 SHA256，再运行 python -m claude_ads_core --version（PYTHONPATH 指向 ads/scripts）。",
+      "duplicate_note": "",
+      "sha256": "e1890c0cb3938472a426bb9e50e1740457d094ab5257d591a4804f0a5980bfc5"
+    },
+    {
+      "id": "codex-ads-report",
+      "name": "ads-report",
+      "directory": "ads-report",
+      "local_path": "~/.codex/skills/ads-report/SKILL.md",
+      "category": "11 月新增",
+      "purpose_zh": "生成广告分析报告",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "AgriciDaniel/claude-ads",
+        "path": "skills/ads-report",
+        "ref": "fc3908e786c318776df89a3a098333da377364be",
+        "url": "https://github.com/AgriciDaniel/claude-ads/tree/fc3908e786c318776df89a3a098333da377364be/skills/ads-report",
+        "evidence": "2026-11-20 本机文件和安装来源已核对"
+      },
+      "install": {
+        "recipe": "A",
+        "command_powershell": null,
+        "instructions_zh": "使用 inventory/ads-layout.json 的固定提交和文件映射恢复所选目录；子项同时选择 ads。"
+      },
+      "dependencies": [
+        "Python 3.12，共用 ads 目录"
+      ],
+      "windows_status": "Windows 待样例验收",
+      "verification": "在独立环境中按文件映射校验 SHA256，再运行 python -m claude_ads_core --version（PYTHONPATH 指向 ads/scripts）。",
+      "duplicate_note": "",
+      "sha256": "b9927d1b497fd2c883fee05383f15745c8a7d437300f534d85ba2e86208743e8"
+    },
+    {
+      "id": "codex-ads-validate",
+      "name": "ads-validate",
+      "directory": "ads-validate",
+      "local_path": "~/.codex/skills/ads-validate/SKILL.md",
+      "category": "11 月新增",
+      "purpose_zh": "检查广告数据与分析结果的格式",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "AgriciDaniel/claude-ads",
+        "path": "skills/ads-validate",
+        "ref": "fc3908e786c318776df89a3a098333da377364be",
+        "url": "https://github.com/AgriciDaniel/claude-ads/tree/fc3908e786c318776df89a3a098333da377364be/skills/ads-validate",
+        "evidence": "2026-11-20 本机文件和安装来源已核对"
+      },
+      "install": {
+        "recipe": "A",
+        "command_powershell": null,
+        "instructions_zh": "使用 inventory/ads-layout.json 的固定提交和文件映射恢复所选目录；子项同时选择 ads。"
+      },
+      "dependencies": [
+        "Python 3.12，共用 ads 目录"
+      ],
+      "windows_status": "Windows 待样例验收",
+      "verification": "在独立环境中按文件映射校验 SHA256，再运行 python -m claude_ads_core --version（PYTHONPATH 指向 ads/scripts）。",
+      "duplicate_note": "",
+      "sha256": "a61da0abd3e6f95c25b4baa8f505b2685f33a113bd779445f83f2b9a7dec75ca"
+    },
+    {
+      "id": "codex-agent-desktop",
+      "name": "agent-desktop",
+      "directory": "agent-desktop",
+      "local_path": "~/.codex/skills/agent-desktop/SKILL.md",
+      "category": "11 月新增",
+      "purpose_zh": "用系统辅助功能读取与操作桌面应用",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "vercel-labs/agent-desktop",
+        "path": "skills/agent-desktop",
+        "ref": "b0b7277bea09b770ef9d1fb45aad667bc432cd57",
+        "url": "https://github.com/vercel-labs/agent-desktop/tree/b0b7277bea09b770ef9d1fb45aad667bc432cd57/skills/agent-desktop",
+        "evidence": "2026-11-20 本机文件和安装来源已核对"
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo vercel-labs/agent-desktop --path skills/agent-desktop --ref b0b7277bea09b770ef9d1fb45aad667bc432cd57 --dest \"$SkillRoot\"",
+        "instructions_zh": "先安装 agent-desktop，再用 S1 安装核心 Skill 和目标平台 Skill。"
+      },
+      "dependencies": [
+        "agent-desktop CLI、桌面访问权限"
+      ],
+      "windows_status": "上游提供 Windows 平台指南，目标机待读取界面验证",
+      "verification": "agent-desktop --version；agent-desktop skills get platform；在测试应用读取一次界面。",
+      "duplicate_note": "",
+      "sha256": "abd913be10552c028e461e0a45c20e3734a7a1e5251fc2f9ef6fd63fdd606a6e"
+    },
+    {
+      "id": "codex-agent-desktop-macos",
+      "name": "agent-desktop-macos",
+      "directory": "agent-desktop-macos",
+      "local_path": "~/.codex/skills/agent-desktop-macos/SKILL.md",
+      "category": "11 月新增",
+      "purpose_zh": "macOS 桌面自动化平台指南",
+      "local_version": null,
+      "source": {
+        "kind": "public_repository",
+        "repository": "vercel-labs/agent-desktop",
+        "path": "skills/agent-desktop-macos",
+        "ref": "b0b7277bea09b770ef9d1fb45aad667bc432cd57",
+        "url": "https://github.com/vercel-labs/agent-desktop/tree/b0b7277bea09b770ef9d1fb45aad667bc432cd57/skills/agent-desktop-macos",
+        "evidence": "2026-11-20 本机文件和安装来源已核对"
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": null,
+        "instructions_zh": "先安装 agent-desktop，再用 S1 安装核心 Skill 和目标平台 Skill。"
+      },
+      "dependencies": [
+        "agent-desktop CLI、桌面访问权限"
+      ],
+      "windows_status": "Windows 使用同版 skills/agent-desktop-windows，跳过本条 Mac 专项",
+      "verification": "agent-desktop --version；agent-desktop skills get platform；在测试应用读取一次界面。",
+      "duplicate_note": "",
+      "sha256": "a208c50fe894da9bc15ad75ee6f585df319c40e828ffc87e6d067397d2c351af"
+    },
+    {
+      "id": "codex-linyuan-certificate-authenticator",
+      "name": "linyuan-certificate-authenticator",
+      "directory": "linyuan-certificate-authenticator",
+      "local_path": "~/.codex/skills/linyuan-certificate-authenticator/SKILL.md",
+      "category": "11 月新增",
+      "purpose_zh": "内网工作台员工 HTTPS 首次接入指南",
+      "local_version": null,
+      "source": {
+        "kind": "private_repository",
+        "repository": "wujinyuan622-blip/linyuan-ai-studio",
+        "path": "skills/linyuan-certificate-authenticator",
+        "ref": "ce8452b4fd2f23d3f248a07761821aaed62fb46e",
+        "url": "https://github.com/wujinyuan622-blip/linyuan-ai-studio/tree/ce8452b4fd2f23d3f248a07761821aaed62fb46e/skills/linyuan-certificate-authenticator",
+        "evidence": "2026-11-20 本机文件和安装来源已核对"
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo wujinyuan622-blip/linyuan-ai-studio --path skills/linyuan-certificate-authenticator --ref ce8452b4fd2f23d3f248a07761821aaed62fb46e --method git --dest \"$SkillRoot\"",
+        "instructions_zh": "从有权访问的私有仓库取得固定提交，复制完整目录；已有 GitHub 登录时也可用下列 Git 方式。"
+      },
+      "dependencies": [
+        "私有 GitHub 仓库访问权；飞书或证书接入按目标项目配置"
+      ],
+      "windows_status": "说明/脚本可迁移，原项目中的示例路径请按目标项目替换",
+      "verification": "新会话能读出 Skill 和所有相对引用；用测试项目检查接入步骤。",
+      "duplicate_note": "",
+      "sha256": "2fc053acd992f9425f72610cc4b97c7ea98a5e29c23a03c567e6165289aa7610"
+    },
+    {
+      "id": "codex-linyuan-feishu-approval",
+      "name": "linyuan-feishu-approval",
+      "directory": "linyuan-feishu-approval",
+      "local_path": "~/.codex/skills/linyuan-feishu-approval/SKILL.md",
+      "category": "11 月新增",
+      "purpose_zh": "将员工注册审核、自助改密与通知流程接入项目",
+      "local_version": null,
+      "source": {
+        "kind": "private_repository",
+        "repository": "wujinyuan622-blip/linyuan-ai-studio",
+        "path": "skills/linyuan-feishu-approval",
+        "ref": "ce8452b4fd2f23d3f248a07761821aaed62fb46e",
+        "url": "https://github.com/wujinyuan622-blip/linyuan-ai-studio/tree/ce8452b4fd2f23d3f248a07761821aaed62fb46e/skills/linyuan-feishu-approval",
+        "evidence": "2026-11-20 本机文件和安装来源已核对"
+      },
+      "install": {
+        "recipe": "S1",
+        "command_powershell": "& \"$ToolboxPython\" \"$SkillInstaller\" --repo wujinyuan622-blip/linyuan-ai-studio --path skills/linyuan-feishu-approval --ref ce8452b4fd2f23d3f248a07761821aaed62fb46e --method git --dest \"$SkillRoot\"",
+        "instructions_zh": "从有权访问的私有仓库取得固定提交，复制完整目录；已有 GitHub 登录时也可用下列 Git 方式。"
+      },
+      "dependencies": [
+        "私有 GitHub 仓库访问权；飞书或证书接入按目标项目配置"
+      ],
+      "windows_status": "说明/脚本可迁移，原项目中的示例路径请按目标项目替换",
+      "verification": "新会话能读出 Skill 和所有相对引用；用测试项目检查接入步骤。",
+      "duplicate_note": "",
+      "sha256": "c6f22c534277ff4928870a9400c6acf2dafc00d2324359f3c607e26118be4582"
+    },
+    {
+      "id": "codex-linyuan-release-check",
+      "name": "linyuan-release-check",
+      "directory": "linyuan-release-check",
+      "local_path": "~/.codex/skills/linyuan-release-check/SKILL.md",
+      "category": "11 月新增",
+      "purpose_zh": "验证公司工具改动的测试、发布和交付结果",
+      "local_version": null,
+      "source": {
+        "kind": "local_snapshot",
+        "repository": null,
+        "path": "custom/skills/linyuan-release-check",
+        "ref": null,
+        "url": "../custom/skills/linyuan-release-check/SKILL.md",
+        "evidence": "2026-11-20 本机文件和安装来源已核对"
+      },
+      "install": {
+        "recipe": "S2",
+        "command_powershell": null,
+        "instructions_zh": "按 S2 从本仓复制完整目录，已有同名项先核对。"
+      },
+      "dependencies": [
+        "无附加 CLI；按目标项目验收"
+      ],
+      "windows_status": "文字规则可迁移",
+      "verification": "对测试项目的改动生成交付检查项。",
+      "duplicate_note": "",
+      "sha256": "878f0e290284a0e511e9d3663729556858a8b990940d70769a9b4f86c18647bf"
     }
   ]
 }

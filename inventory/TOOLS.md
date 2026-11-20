@@ -1,6 +1,6 @@
 # CLI、运行环境与安装明细
 
-快照：2026-09-18，macOS ARM64。下表版本通过本机命令或包元数据读取；这些命令**没有在 Windows 上实测**。安装前检查已有项，只安装选中的工具，逐条运行并在非零退出时停止该项。不要把整页作为批处理运行。
+快照：2026-11-20，macOS ARM64。下表版本通过本机命令或包元数据读取；这些命令**没有在 Windows 上实测**。安装前检查已有项，只安装选中的工具，逐条运行并在非零退出时停止该项。不要把整页作为批处理运行。
 
 版本列用于识别当前配置，不强制新机锁到旧版本。表中未指定版本的安装命令获取上游当前版本，安装后记录实际版本。Node 工具按当前 `engines` 再核验；本机 agent-browser 和 mcporter 均要求 Node 24+。
 
@@ -60,9 +60,17 @@ agent-browser --session toolbox-check get title
 agent-browser --session toolbox-check close
 ```
 
+## 桌面、网盘和代码索引
+
+| 工具 | 本机证据 | Windows 恢复与验收 |
+|---|---|---|
+| agent-desktop | CLI 1.3.1，已装核心与 macOS 平台 Skill | 安装 `npm install -g agent-desktop@1.3.1`，按[同版上游](https://github.com/vercel-labs/agent-desktop/tree/v1.3.1/skills)选择核心和 agent-desktop-windows。运行 `agent-desktop skills get platform` 确认为 Windows，再读取一个测试窗口。 |
+| CodeGraph | CLI 1.6.2，配置中有 stdio MCP | 从[上游](https://github.com/colbymchenry/codegraph)安装 `npm install -g @colbymchenry/codegraph@1.6.2`。核对 `codegraph --version`，按该版帮助配置 MCP，在选定项目创建索引后查询一个符号。 |
+| LinkSwift | 11 月 16 日已验收浏览器脚本 1.1.3，本次核对本地安装包 | 在 Windows 浏览器按[官方说明](https://github.com/hmjz100/LinkSwift)安装用户脚本管理器和脚本。登录自己使用的网盘，用测试文件核对菜单与下载。 |
+
 ## 飞书办公
 
-本机 `lark-cli 1.0.56` 与 27 个 `lark-*` Skills 分别盘点；上游 Skills 数目与当前版本可能已变化，不以凑齐旧数量为验收标准。
+本机 `lark-cli 1.0.100` 与 27 个 `lark-*` Skills 分别盘点；上游 Skills 数目与当前版本可能已变化，不以凑齐旧数量为验收标准。
 
 按 [飞书 CLI 官方安装](https://github.com/larksuite/cli#installation--quick-start) 执行 `npx @larksuite/cli@latest install`。先检查 `lark-cli --version` 与 `lark-cli auth status`；需要配置时用 `lark-cli config init`，已有应用优先复用，只有明确需要新建时用 `--new`。登录运行 `lark-cli auth login`，按所选业务域授权。
 

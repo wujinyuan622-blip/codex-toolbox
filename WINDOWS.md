@@ -1,6 +1,8 @@
 # 在 Windows 上恢复 Codex 工具箱
 
-更新：2026-09-18。默认使用 Windows 原生桌面版和 PowerShell；需要 Linux 工具时再启用 WSL2。本指南已核对官方文档，**尚未在 Windows 实机验收**。
+更新：2026-11-20。默认使用 Windows 原生桌面版和 PowerShell；需要 Linux 工具时再启用 WSL2。本指南已核对官方文档，**尚未在 Windows 实机验收**。
+
+**最快方式**：Windows 浏览器登录 GitHub，在本私有仓库点 **Code → Download ZIP**，解压后在 Codex 中打开文件夹，直接使用第 3 节提示词。第 2 节供希望通过 Git 更新的人使用。
 
 ## 1. 先登录，再检查缺项
 
@@ -57,7 +59,7 @@ Set-Location -LiteralPath $ToolboxDir
 执行环境：Windows 原生 Codex + PowerShell；WSL2 暂不安装。
 
 1. 检查本机实际版本、当前可用工具、Plugins 的 Installed、Skills 来源和依赖。已有且可用的跳过；仅有缓存或配置不能算可用。
-2. 只处理本次选择及其必要依赖。系统自带的 6 个 Skills 无需重装；插件自带 Skills 随插件安装。独立 Skills 使用用户目录 .agents/skills，复制完整目录；同名或重复来源先比较并保留现有版本，不自动覆盖。
+2. 只处理本次选择及其必要依赖。系统自带的 Skills 无需重装；插件自带 Skills 随插件安装。独立 Skills 使用用户目录 .agents/skills，复制完整目录；同名或重复来源先比较并保留现有版本，不自动覆盖。
 3. 使用清单的官方来源。安装前检查平台支持；Mac 专用项跳过并说明 Windows 替代方式。遇到未知来源、缺少素材、需要改写的 Mac 路径，记录待处理项，不把复制成功当作安装成功。
 4. 登录和第三方授权在本机完成，不复制旧机器的 auth.json、密钥、Cookies、浏览器会话或整份 config.toml。现有配置按需增补，已有同名配置不覆盖。
 5. 逐项做最小验证：版本、Skill 被发现、插件工具可见、MCP 连通或对应只读健康检查；涉及发消息、发布、付款的工具不使用真实业务写操作验收。

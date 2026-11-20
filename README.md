@@ -2,9 +2,17 @@
 
 从 Mac 换到 Windows，或两台电脑同时使用时，按需要恢复工具。**选用途 → 检查已有 → 补装 → 登录 → 验证**。
 
-盘点日期：2026-09-18。仓库为私有。版本是本机快照，不代表最新版本；Windows 尚未实机验收。
+盘点日期：2026-11-20。仓库为私有。版本是本机快照，不代表最新版本；Windows 尚未实机验收。
 
-## 新电脑从这里开始
+## Windows 最快起步（无需先安装 Git）
+
+1. 在 Windows 上登录有权访问此私有仓库的 GitHub 账号，点击 **Code → Download ZIP**，解压到长期保留的位置。
+2. 在 Windows 版 Codex 中登录同一 ChatGPT 账号，打开刚解压的文件夹。选择下方任一用途包，或指定单个工具名称。
+3. 发送：**读取本仓库。请在 Windows 上恢复「飞书办公」和「文档与数据」，检查已有项，只补缺项和必要依赖。做一次只读验证，把可用、待登录、待适配的项目列给我。**
+
+以后经常更新工具箱，可以改用下列 Git 克隆方式。
+
+## 使用 Git 获取和更新
 
 1. 安装 [Windows 原生 Codex App](https://learn.chatgpt.com/docs/windows/windows-app)，登录自己的账号。
 2. 登录自己的 GitHub 账号，获取本仓库。在安装好 Git 和 GitHub CLI 的 PowerShell 中运行：
@@ -33,6 +41,9 @@
 | 文档与数据 | Word、Excel、PPT、PDF | [插件明细](inventory/PLUGINS.md) |
 | 开发与设计 | 编码、测试、Figma、部署、开发工作流 | [插件](inventory/PLUGINS.md) + [Skills](inventory/SKILLS.md) |
 | 视频制作 | 四阶段视频工作流、混剪、音视频工具 | [定制资源](custom/README.md) + [媒体 CLI](inventory/TOOLS.md#视频与音频) |
+| 广告分析 | Amazon 审计、报告与校验 | [广告与桌面等新增 Skills](inventory/SKILLS.md#november-skills) |
+| 桌面操作 | agent-desktop 与 Windows 平台指南 | [安装与验收](inventory/TOOLS.md#桌面网盘和代码索引) |
+| 麟源内部工具 | 飞书审核、证书接入、交付验收 | [三个自用 Skill 的恢复来源](inventory/SKILLS.md#november-skills) |
 | 专业 Agents | 按工作领域选择专业角色 | [角色指南](inventory/AGENTS.md) + [270 项 CSV](inventory/agents.csv) |
 
 工具包是推荐组合，不会自动全选。同样可以只说“安装 agent-browser”或“只恢复视频工作流”。
@@ -40,7 +51,7 @@
 ## 报告与资源
 
 - [工具箱总报告](TOOLBOX.md)：盘点口径、迁移重点与推荐组合。
-- [79 项本地 Skills](inventory/SKILLS.md) / [机器可读明细](inventory/skills.json)：包含 6 项系统自带，系统项通常不需要自行安装。
+- [87 项本地 Skills](inventory/SKILLS.md) / [机器可读明细](inventory/skills.json)：包含 5 项系统自带，系统项通常不需要自行安装。
 - [插件明细](inventory/PLUGINS.md)：配置显式启用与会话可见能力分开记录。
 - [CLI 与运行环境](inventory/TOOLS.md)、[MCP 与账号连接](inventory/MCP.md)。
 - [通用安装方法](docs/INSTALLATION.md)、[配置模板](config-examples/)、[定制资源](custom/README.md)。

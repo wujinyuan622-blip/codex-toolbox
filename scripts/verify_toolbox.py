@@ -64,16 +64,29 @@ def check():
                     errors.append(f'{relative}: missing relative link {target}')
 
     try:
-        data = json.loads((ROOT / 'inventory/skills.json').read_text())
+        data = json.loads((ROOT / 'inventory/skills.json').read_text(encoding='utf-8'))
         skills = data['skills']
-        if len(skills) != 79:
-            errors.append(f'inventory/skills.json: expected 79 snapshot entries, got {len(skills)}')
+        if len(skills) != data['counts']['files']:
+            errors.append(f'inventory/skills.json: declared count differs from snapshot entries, got {len(skills)}')
         if len({item['id'] for item in skills}) != len(skills):
             errors.append('inventory/skills.json: duplicate IDs')
         for item in skills:
             for field in ('name', 'source', 'install', 'dependencies', 'windows_status', 'verification'):
                 if field not in item:
                     errors.append(f"{item['id']}: missing {field}")
+        layout = json.loads((ROOT / 'inventory/ads-layout.json').read_text(encoding='utf-8'))
+        seen = set()
+        for entry in layout['files']:
+            target = Path(entry['destination'])
+            source = Path(entry['source'])
+            if (target in seen or target.is_absolute() or source.is_absolute()
+                    or '..' in (*target.parts, *source.parts)
+                    or target.parts[0] not in {'ads', 'ads-amazon', 'ads-report', 'ads-validate'}
+                    or not re.fullmatch(r'[a-f0-9]{64}', entry['sha256'])):
+                errors.append('invalid or duplicate ads layout entry')
+            seen.add(target)
+        if len(seen) != 124:
+            errors.append('ads layout does not match the selected 124-file snapshot')
         with (ROOT / 'inventory/agents.csv').open(newline='', encoding='utf-8-sig') as stream:
             agents = list(csv.DictReader(stream))
         if len(agents) != 270:
@@ -82,17 +95,17 @@ def check():
         errors.append(f'inventory read failed: {type(exc).__name__}')
 
     for skill in (ROOT / 'custom/skills').glob('*/SKILL.md'):
-        if not skill.read_text().startswith('---'):
+        if not skill.read_text(encoding='utf-8').startswith('---'):
             errors.append(f'{skill.relative_to(ROOT)}: missing Skill frontmatter')
     try:
         market_root = ROOT / 'custom'
-        market = json.loads((market_root / '.agents/plugins/marketplace.json').read_text())
+        market = json.loads((market_root / '.agents/plugins/marketplace.json').read_text(encoding='utf-8'))
         for plugin in market['plugins']:
             source = (market_root / plugin['source']['path']).resolve()
             if not source.is_relative_to(market_root):
                 errors.append('marketplace plugin path escapes custom root')
                 continue
-            manifest = json.loads((source / '.codex-plugin/plugin.json').read_text())
+            manifest = json.loads((source / '.codex-plugin/plugin.json').read_text(encoding='utf-8'))
             if manifest['name'] != plugin['name']:
                 errors.append('marketplace and plugin names disagree')
             for part in ('tiktok-script-builder', 'tiktok-material-standardizer', 'tiktok-audio-builder', 'tiktok-smart-remixer'):
@@ -105,7 +118,7 @@ def check():
         custom = ROOT / 'custom'
         checksums = custom / 'SHA256SUMS'
         listed = set()
-        for line in checksums.read_text().splitlines():
+        for line in checksums.read_text(encoding='utf-8').splitlines():
             digest, name = line.split('  ', 1)
             path = (custom / name).resolve()
             if not path.is_relative_to(custom) or not path.is_file():
@@ -123,7 +136,7 @@ def check():
     if errors:
         print('\n'.join(errors))
         return 1
-    print(f'PASS: {len(files)} files; 79 Skills; 270 Agents; JSON/TOML/Python syntax, guide links, marketplace, credential-pattern checks.')
+    print(f'PASS: {len(files)} files; {len(skills)} Skills; {len(agents)} Agents; JSON/TOML/Python syntax, guide links, marketplace, credential-pattern checks.')
     print('This is a static check, not a Windows runtime test or a complete secret scanner.')
     return 0
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "麟源工具交付验收"
+  short_description: "检查公司工具变更的测试、数据备份、部署边界与运行验收结果"
+  default_prompt: "使用 $linyuan-release-check 核对当前公司工具改动的测试、数据保护和部署状态，并在已有授权范围内完成交付验收。"

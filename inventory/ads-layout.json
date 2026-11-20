@@ -1,0 +1,626 @@
+{
+  "repository": "AgriciDaniel/claude-ads",
+  "commit": "fc3908e786c318776df89a3a098333da377364be",
+  "files": [
+    {
+      "source": "LICENSE",
+      "destination": "ads/LICENSE",
+      "sha256": "eb51636c927f0c448b248a326a1c80c5fe4b9f928af289877de3823d48988b78"
+    },
+    {
+      "source": "ads/SKILL.md",
+      "destination": "ads/SKILL.md",
+      "sha256": "72fecd78dbe7610d943fc29fbf55c11f951d67f61a9bd53efa30ab6a72d99b40"
+    },
+    {
+      "source": "THIRD_PARTY_NOTICES.md",
+      "destination": "ads/THIRD_PARTY_NOTICES.md",
+      "sha256": "16283036f1235d79fb3f0c69dd24d21258482f57470cf482b94be30d1778b88e"
+    },
+    {
+      "source": "ads/agents/openai.yaml",
+      "destination": "ads/agents/openai.yaml",
+      "sha256": "4a1c5ca363d7cfd2203b5aac30924dd55f37f54d086f5638822626bc1ea5ee5b"
+    },
+    {
+      "source": "control-plane/COCKPIT.md",
+      "destination": "ads/control-plane/COCKPIT.md",
+      "sha256": "438af138bf3026e75d728d6518a2f5527449a9b3bfa00dc5655ff22541744b21"
+    },
+    {
+      "source": "control-plane/PRODUCT_BOUNDARIES.md",
+      "destination": "ads/control-plane/PRODUCT_BOUNDARIES.md",
+      "sha256": "87483feb5951805d873c90844846ae4f4901e280b13af83ccb6263eecdbb6f7e"
+    },
+    {
+      "source": "control-plane/PUBLISHING_POLICY.md",
+      "destination": "ads/control-plane/PUBLISHING_POLICY.md",
+      "sha256": "69ebca85ede3d2c125cccadce220c75410d764a773346a4f63569740d27e86ff"
+    },
+    {
+      "source": "control-plane/README.md",
+      "destination": "ads/control-plane/README.md",
+      "sha256": "c69e0321ae9b11c928387174fdeed8f47a4a0a74820771a74e6db5ac66520bbe"
+    },
+    {
+      "source": "control-plane/RELEASE_REQUIREMENTS.md",
+      "destination": "ads/control-plane/RELEASE_REQUIREMENTS.md",
+      "sha256": "9521d04f1fe891fafd87325706ca07e5d087695a8134bfee9da006ac06ec587a"
+    },
+    {
+      "source": "control-plane/manifests/capability-manifest.json",
+      "destination": "ads/control-plane/manifests/capability-manifest.json",
+      "sha256": "df82f01c4ca67a09bfbe0ebe3f298d5c2f92ff4df6d10b0b0f39304fa50fc3a9"
+    },
+    {
+      "source": "control-plane/manifests/claim-ledger.json",
+      "destination": "ads/control-plane/manifests/claim-ledger.json",
+      "sha256": "9c8947d77ea10f77574ec453959896fdf6774052cdcc42374512ae8445dc041b"
+    },
+    {
+      "source": "control-plane/manifests/control-registry.json",
+      "destination": "ads/control-plane/manifests/control-registry.json",
+      "sha256": "42d66ce11ec6ab9cddd96cf9ac3556591310799af6f27ce83359bea09b9dbd6e"
+    },
+    {
+      "source": "control-plane/manifests/data-lifecycle-policy.json",
+      "destination": "ads/control-plane/manifests/data-lifecycle-policy.json",
+      "sha256": "a53d7a2c796788e208d5fc9d332df95f99b7e0bd640f9226a543723db7902d75"
+    },
+    {
+      "source": "control-plane/manifests/external-runtime-dependencies.json",
+      "destination": "ads/control-plane/manifests/external-runtime-dependencies.json",
+      "sha256": "c1a6e7a1a49e1a6f6662a37f3f731dc7c30bc4ac247f34496fb58d50d7f7d66b"
+    },
+    {
+      "source": "control-plane/manifests/maturity-status.json",
+      "destination": "ads/control-plane/manifests/maturity-status.json",
+      "sha256": "f74073454502aa885501ed4a53e494bc9e12043261f065e946df1854aebe2411"
+    },
+    {
+      "source": "control-plane/manifests/orchestration-policy.json",
+      "destination": "ads/control-plane/manifests/orchestration-policy.json",
+      "sha256": "d1c29d72baa70e5d611e327ea6ebc62b3f2a9c199812cd834970f055fb8a9038"
+    },
+    {
+      "source": "control-plane/manifests/product-manifest.json",
+      "destination": "ads/control-plane/manifests/product-manifest.json",
+      "sha256": "6704c201eb83536a45cda4dfeb0aa3d1bea9d2f83c18026971fa75e274115978"
+    },
+    {
+      "source": "control-plane/manifests/safety-policy.json",
+      "destination": "ads/control-plane/manifests/safety-policy.json",
+      "sha256": "f58444eecc66d09f846b96226b78b6b580dd504a0d322c0ccc30837e112a5431"
+    },
+    {
+      "source": "control-plane/manifests/scoring-profiles.json",
+      "destination": "ads/control-plane/manifests/scoring-profiles.json",
+      "sha256": "a567563ac3081da4df26b4785ade697c46383d3b6c782733a45731f2451f93e8"
+    },
+    {
+      "source": "control-plane/manifests/source-ledger.json",
+      "destination": "ads/control-plane/manifests/source-ledger.json",
+      "sha256": "cee50f3f06ca14ae5e98e71cb8216f457ff97c1dc19d241415c4779251549268"
+    },
+    {
+      "source": "control-plane/runtime-resources.txt",
+      "destination": "ads/control-plane/runtime-resources.txt",
+      "sha256": "23c372188fc2c0ee9a8d197a14a63e8a35aabe8ead0ff26f66f1f0e5c6e5af06"
+    },
+    {
+      "source": "control-plane/schemas/capability-manifest.schema.json",
+      "destination": "ads/control-plane/schemas/capability-manifest.schema.json",
+      "sha256": "19d6f7072a933a4597c18220c48465c3fb46593765183f4ed663e2053ff8bd3b"
+    },
+    {
+      "source": "control-plane/schemas/claim-ledger.schema.json",
+      "destination": "ads/control-plane/schemas/claim-ledger.schema.json",
+      "sha256": "b7262ec64da7af024d2599820e464de5cd187a8ba828e92df638a51a2a247a32"
+    },
+    {
+      "source": "control-plane/schemas/control-registry.schema.json",
+      "destination": "ads/control-plane/schemas/control-registry.schema.json",
+      "sha256": "3cf3a6d41a2b5094197b8de1e2027ed8ee859a91ed602be794275c6c6545a8a8"
+    },
+    {
+      "source": "control-plane/schemas/creative-worker-result.schema.json",
+      "destination": "ads/control-plane/schemas/creative-worker-result.schema.json",
+      "sha256": "6de13c2e1d8b0ac65c1bd6aade19bcf4bcc6d4c1df9066505606cf8121cb4ea0"
+    },
+    {
+      "source": "control-plane/schemas/data-lifecycle-policy.schema.json",
+      "destination": "ads/control-plane/schemas/data-lifecycle-policy.schema.json",
+      "sha256": "990c852dadd8ec53f2870a97a9d3ebdee75ba71fc79b4f1370d395be9b9213c0"
+    },
+    {
+      "source": "control-plane/schemas/maturity-status.schema.json",
+      "destination": "ads/control-plane/schemas/maturity-status.schema.json",
+      "sha256": "a1b33f90922293db4b758ce18d975ceda6b4ca82e5ee8e82fb1b65c1ac976d5d"
+    },
+    {
+      "source": "control-plane/schemas/orchestration-packet.schema.json",
+      "destination": "ads/control-plane/schemas/orchestration-packet.schema.json",
+      "sha256": "e7b9f2a7e58f0a821ea6c1c5bb4d7ee347b831c454c3de55eb9e936cb9b4dbae"
+    },
+    {
+      "source": "control-plane/schemas/product-status.schema.json",
+      "destination": "ads/control-plane/schemas/product-status.schema.json",
+      "sha256": "f8c2e0111cc410851cb60917537b1304c7814a2c0331b0ad444f5537dad2d522"
+    },
+    {
+      "source": "control-plane/schemas/release-gate-report.schema.json",
+      "destination": "ads/control-plane/schemas/release-gate-report.schema.json",
+      "sha256": "ef365fa3226c6bf9e103b106e9a0eb118e6127191fed7eb5d3353172f567ea98"
+    },
+    {
+      "source": "control-plane/schemas/release-gate-report.v1.schema.json",
+      "destination": "ads/control-plane/schemas/release-gate-report.v1.schema.json",
+      "sha256": "90998f7df68dd2f79bdfb1d5cd38f4dd2913edbf6dde4f4b2a485de385950375"
+    },
+    {
+      "source": "control-plane/schemas/safety-policy.schema.json",
+      "destination": "ads/control-plane/schemas/safety-policy.schema.json",
+      "sha256": "c6ec1949191e949e8c87ab8cec85805b18e0ad2d965267f5419222c6e8100d26"
+    },
+    {
+      "source": "control-plane/schemas/scoring-profiles.schema.json",
+      "destination": "ads/control-plane/schemas/scoring-profiles.schema.json",
+      "sha256": "8bd41c0e9598d3b0f3662e360144df787dc14ef83446d0a79bb054dcac7cc3e2"
+    },
+    {
+      "source": "control-plane/schemas/source-ledger.schema.json",
+      "destination": "ads/control-plane/schemas/source-ledger.schema.json",
+      "sha256": "9fef1bbc4b679ca8666bfb227533466830f6e46b2e6761e6f4b9570ed5af5023"
+    },
+    {
+      "source": "ads/references/additional-platforms.md",
+      "destination": "ads/references/additional-platforms.md",
+      "sha256": "0008ac1fa05a8a91a0db9877022603a7b4c33019c5ff01658612aadad06e1f33"
+    },
+    {
+      "source": "ads/references/amazon-audit.md",
+      "destination": "ads/references/amazon-audit.md",
+      "sha256": "14b321d2de9ad2562e573a8d0601161cd7394b5801a7eaf48f7cb88c03cd83c9"
+    },
+    {
+      "source": "ads/references/apple-audit.md",
+      "destination": "ads/references/apple-audit.md",
+      "sha256": "ee5e042a0202e6585cca0eafd33606138071c766cada89c350f2a6faf2532c83"
+    },
+    {
+      "source": "ads/references/automation-tier-classifier.md",
+      "destination": "ads/references/automation-tier-classifier.md",
+      "sha256": "acac058a3365556c17e18b503224b7d0adb0f706e23108cbd42c3e59b1da4d73"
+    },
+    {
+      "source": "ads/references/benchmarks.md",
+      "destination": "ads/references/benchmarks.md",
+      "sha256": "793ac2554ca74c79aefad49297ddb0c35de099aa0202ee43e5646b4214e90394"
+    },
+    {
+      "source": "ads/references/bidding-strategies.md",
+      "destination": "ads/references/bidding-strategies.md",
+      "sha256": "88388182a2fee9c7063bede946a0a5b91f50797a9e4b56cad9b95c09e0d213ef"
+    },
+    {
+      "source": "ads/references/budget-allocation.md",
+      "destination": "ads/references/budget-allocation.md",
+      "sha256": "db57270f15f26658210e2cd4992c083eb4fabadd74f7c81876f6824e48b89130"
+    },
+    {
+      "source": "ads/references/compliance-requirements.md",
+      "destination": "ads/references/compliance-requirements.md",
+      "sha256": "6d2b79258fef8e435a327fae889b78c9a29c240d5851646b34ab9f7f36d68791"
+    },
+    {
+      "source": "ads/references/compliance.md",
+      "destination": "ads/references/compliance.md",
+      "sha256": "4af68d24faca250512e4475fe8b9477eb23506de54a5605d356d2722daee64aa"
+    },
+    {
+      "source": "ads/references/conversion-tracking.md",
+      "destination": "ads/references/conversion-tracking.md",
+      "sha256": "1bb26ad7f495032edf0fd5d00ae11c1f8de73501ba79c35d4ccd7a59bdd946ef"
+    },
+    {
+      "source": "ads/references/copy-frameworks.md",
+      "destination": "ads/references/copy-frameworks.md",
+      "sha256": "f3acff06cc46703c7e819a70034d97ea62ca2c2690ddb571e5bca688c4474b60"
+    },
+    {
+      "source": "ads/references/creative-source-registry.md",
+      "destination": "ads/references/creative-source-registry.md",
+      "sha256": "028ae0f17379d7fa504964bc9222b73c30883811f1c9908f3fbfd821b3e097f8"
+    },
+    {
+      "source": "ads/references/gaql-notes.md",
+      "destination": "ads/references/gaql-notes.md",
+      "sha256": "10d6c07ffa570166aa9c6e3de12c7087d275e5ebfe1f6969df51efc33452649a"
+    },
+    {
+      "source": "ads/references/google-audit.md",
+      "destination": "ads/references/google-audit.md",
+      "sha256": "541ae6f3831c9fee0b00158a6f633a86008965e2f2e183f8fa664910e53fc346"
+    },
+    {
+      "source": "ads/references/google-creative-specs.md",
+      "destination": "ads/references/google-creative-specs.md",
+      "sha256": "19dc49b02cb5fb987e5dbc8fcfba45ab8266fd00d8328b6c1e9d03656b64b51e"
+    },
+    {
+      "source": "ads/references/image-providers.md",
+      "destination": "ads/references/image-providers.md",
+      "sha256": "3a750ef89d3407556adb6fd486b09be7f06b3a39bb6f0c53ca764dfb9221a607"
+    },
+    {
+      "source": "ads/references/linkedin-audit.md",
+      "destination": "ads/references/linkedin-audit.md",
+      "sha256": "cee128aaf8ae9a98e2f4357355d1336e7d5eb30d7e66adf565c7f71a615ef474"
+    },
+    {
+      "source": "ads/references/linkedin-creative-specs.md",
+      "destination": "ads/references/linkedin-creative-specs.md",
+      "sha256": "2d05a0979d5242ab4e5569b12298f8cd98e759061896c7d8e17a05c3958cd6b7"
+    },
+    {
+      "source": "ads/references/mcp-integration.md",
+      "destination": "ads/references/mcp-integration.md",
+      "sha256": "47a861e057207a52e10dac44e1d9817d47c4ed70c5201b1e8a9320f78cc1fdfe"
+    },
+    {
+      "source": "ads/references/meta-ai-stack.md",
+      "destination": "ads/references/meta-ai-stack.md",
+      "sha256": "65214adb30a9473920be38a37bd6e6178e45fb453eab369de9a1da45864f2c58"
+    },
+    {
+      "source": "ads/references/meta-audit.md",
+      "destination": "ads/references/meta-audit.md",
+      "sha256": "7381ccd5111f9ae453cbb8ff74f3ee55c4050809ec86b075b6d9645e195b1a80"
+    },
+    {
+      "source": "ads/references/meta-creative-specs.md",
+      "destination": "ads/references/meta-creative-specs.md",
+      "sha256": "8b32cbc92f9353686d2dd89e3e437971a7af65421b85ee40be13389cb24bb5c9"
+    },
+    {
+      "source": "ads/references/microsoft-audit.md",
+      "destination": "ads/references/microsoft-audit.md",
+      "sha256": "06b3bddef122c31a8775b8a572d523216d9c9d11eebb673b003b457924112a74"
+    },
+    {
+      "source": "ads/references/microsoft-creative-specs.md",
+      "destination": "ads/references/microsoft-creative-specs.md",
+      "sha256": "132f15475f6bd64a7f3819956429bafd0b45e3d1d04bf9a4ff2c355cafc423f0"
+    },
+    {
+      "source": "ads/references/pinterest-audit.md",
+      "destination": "ads/references/pinterest-audit.md",
+      "sha256": "bd840a3b4642294d4ac4bf7c666490ca08af463dcc987aaf32b80006e2ab7414"
+    },
+    {
+      "source": "ads/references/platform-specs.md",
+      "destination": "ads/references/platform-specs.md",
+      "sha256": "c80c1d67c41d2f220c8ea4d3bcf91b3ba82208e0024adc2b1b08f00ea0aedd58"
+    },
+    {
+      "source": "ads/references/prompt-patterns.md",
+      "destination": "ads/references/prompt-patterns.md",
+      "sha256": "46a543c20c930ec62b2f60257c12b27a56e8cf0c1c98cdb40a241827c813765c"
+    },
+    {
+      "source": "ads/references/reddit-audit.md",
+      "destination": "ads/references/reddit-audit.md",
+      "sha256": "46ed3720c513ad7549931dfb96d731b572ba849fa8d8b8dc09ab670b1a2ee58f"
+    },
+    {
+      "source": "ads/references/scoring-system.md",
+      "destination": "ads/references/scoring-system.md",
+      "sha256": "65830c4d54252d768450ec709e8a6480fb04db828dbc28bcee775ffaa9c510a2"
+    },
+    {
+      "source": "ads/references/snapchat-audit.md",
+      "destination": "ads/references/snapchat-audit.md",
+      "sha256": "a425ce1aa550ddeac9de86eda465fb0247160897dbeaf1106653b946b725035d"
+    },
+    {
+      "source": "ads/references/status-contract.md",
+      "destination": "ads/references/status-contract.md",
+      "sha256": "4563012dd531092d2e5f80cd0202b5e5c739d103f3c0330eae77613511aa5d62"
+    },
+    {
+      "source": "ads/references/thinking-framework.md",
+      "destination": "ads/references/thinking-framework.md",
+      "sha256": "dcf617715b2c807b84a52d076efc85c463e9ed3ed29ee8a02f07a8aaa5441bc6"
+    },
+    {
+      "source": "ads/references/tiktok-audit.md",
+      "destination": "ads/references/tiktok-audit.md",
+      "sha256": "af5478f2b301dd8531f70f0a5c3da7fe1d882b5b9bfba72eb522f159612593d5"
+    },
+    {
+      "source": "ads/references/tiktok-creative-specs.md",
+      "destination": "ads/references/tiktok-creative-specs.md",
+      "sha256": "860d1aa9b7cd93b4ad621a35d3784ca162bc5e5c87164e672850421112ad0b96"
+    },
+    {
+      "source": "ads/references/voice-to-style.md",
+      "destination": "ads/references/voice-to-style.md",
+      "sha256": "1ff93c3da63fb27278b7388c2de106163ed799be831399c6094463d0357aa8c5"
+    },
+    {
+      "source": "ads/references/x-audit.md",
+      "destination": "ads/references/x-audit.md",
+      "sha256": "13a52217ef911eed17b61d503aba8b56c9ce45a20d1e83f02e367f1979ec8035"
+    },
+    {
+      "source": "ads/references/youtube-audit.md",
+      "destination": "ads/references/youtube-audit.md",
+      "sha256": "4e43ee132eabfb01fdda79b4a9817eaf560a0e431cfc2a1b9fa45921e21b080c"
+    },
+    {
+      "source": "ads/references/youtube-creative-specs.md",
+      "destination": "ads/references/youtube-creative-specs.md",
+      "sha256": "698ac98fcd9ad7c6cc6a61d4ff6682efeeff5f9a68b05a82d0b030037bd14c66"
+    },
+    {
+      "source": "claude_ads_core/__init__.py",
+      "destination": "ads/scripts/claude_ads_core/__init__.py",
+      "sha256": "5192e1b8128d3bc871ac57bb9168085b2c4a07a4dd77faf8f940e373f06ca7ad"
+    },
+    {
+      "source": "claude_ads_core/__main__.py",
+      "destination": "ads/scripts/claude_ads_core/__main__.py",
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+    },
+    {
+      "source": "claude_ads_core/adapters/__init__.py",
+      "destination": "ads/scripts/claude_ads_core/adapters/__init__.py",
+      "sha256": "88445df2c19170b1b2cd62f2a70bc79ac639e6e2f4f48cec0964bfc092099cde"
+    },
+    {
+      "source": "claude_ads_core/adapters/base.py",
+      "destination": "ads/scripts/claude_ads_core/adapters/base.py",
+      "sha256": "c7ee5bd71896a0d7cd73021473cb713925173046787419a0810b0f9024925528"
+    },
+    {
+      "source": "claude_ads_core/adapters/csv_export.py",
+      "destination": "ads/scripts/claude_ads_core/adapters/csv_export.py",
+      "sha256": "b21b2b656d2163673afb5a6d38c34dfa6dd5c105dd8db366e14b186354c790c9"
+    },
+    {
+      "source": "claude_ads_core/adapters/mappings_v1.py",
+      "destination": "ads/scripts/claude_ads_core/adapters/mappings_v1.py",
+      "sha256": "c9037e30e781d6e7225f0445afa6ff256d3c61f5fbcb4120e883796de8affbeb"
+    },
+    {
+      "source": "claude_ads_core/adapters/native_export.py",
+      "destination": "ads/scripts/claude_ads_core/adapters/native_export.py",
+      "sha256": "5863b07bf5426d233d659208591f08c4cc6f529683a347f98d3ed046372a34a3"
+    },
+    {
+      "source": "claude_ads_core/cli.py",
+      "destination": "ads/scripts/claude_ads_core/cli.py",
+      "sha256": "6cdc0d4a84a1cd1c6aa53d9043648fde8ef63b17455de11804dba9c144514245"
+    },
+    {
+      "source": "claude_ads_core/cockpit.py",
+      "destination": "ads/scripts/claude_ads_core/cockpit.py",
+      "sha256": "fbbe68739e34cabb741fc0e3a9a743b04709cc692dc9c02c612bd93f436036a0"
+    },
+    {
+      "source": "claude_ads_core/cockpit_contracts.py",
+      "destination": "ads/scripts/claude_ads_core/cockpit_contracts.py",
+      "sha256": "cc86c9bc863412038f4c36c2b0b4436b76b1091c6fd259192f936ad5c992e4a5"
+    },
+    {
+      "source": "claude_ads_core/cockpit_demo.py",
+      "destination": "ads/scripts/claude_ads_core/cockpit_demo.py",
+      "sha256": "cc54d67d80230b24adfd5337777230d14f3684b31f9f88880efb7f339fad78bf"
+    },
+    {
+      "source": "claude_ads_core/cockpit_io.py",
+      "destination": "ads/scripts/claude_ads_core/cockpit_io.py",
+      "sha256": "24e96a6a9ecdecb20e351673a500772666a85ae61025e42bc112deb181683bae"
+    },
+    {
+      "source": "claude_ads_core/contracts.py",
+      "destination": "ads/scripts/claude_ads_core/contracts.py",
+      "sha256": "ab4e9a4ae952c5a41c2b0f13ef326eb7c12d999e257eb891d78b1b9c966311cd"
+    },
+    {
+      "source": "claude_ads_core/control_registry.py",
+      "destination": "ads/scripts/claude_ads_core/control_registry.py",
+      "sha256": "ed800b9042d290cfa5cc4dce8f002abe12df15eb6e9f5fbafa8afda0a3b3a203"
+    },
+    {
+      "source": "claude_ads_core/models.py",
+      "destination": "ads/scripts/claude_ads_core/models.py",
+      "sha256": "8839ff71a749cf6746fff8e949affdb9098102568b3c54d709d4bc4070ee31f0"
+    },
+    {
+      "source": "claude_ads_core/orchestration.py",
+      "destination": "ads/scripts/claude_ads_core/orchestration.py",
+      "sha256": "85360094e35ca420ac0d115d2ecde3fcf59e505658c62d36da56d2b05923c0c0"
+    },
+    {
+      "source": "claude_ads_core/policy_root.py",
+      "destination": "ads/scripts/claude_ads_core/policy_root.py",
+      "sha256": "deb917cc4ff4bc0a910f87afe3e171f6515455861ef7162e3fc9ebdc88b36f72"
+    },
+    {
+      "source": "claude_ads_core/product_status.py",
+      "destination": "ads/scripts/claude_ads_core/product_status.py",
+      "sha256": "02b4c32c16f9ca936ede8eaf4a10857f75117603004689964b11b02af2c1add7"
+    },
+    {
+      "source": "claude_ads_core/report_policy.py",
+      "destination": "ads/scripts/claude_ads_core/report_policy.py",
+      "sha256": "39f2f835e9c52d82f9f841f54ba42beb40dc04546823c056ba283da5dce91e14"
+    },
+    {
+      "source": "claude_ads_core/reporting.py",
+      "destination": "ads/scripts/claude_ads_core/reporting.py",
+      "sha256": "b70b07356fb9ea1708f71bf15451bf51894d96d36530aef29c9b14fe355dc20a"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/account-snapshot.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/account-snapshot.schema.json",
+      "sha256": "0808e05bb8bab567dbf05f85fd41c21ea94240d0ebac0d1f0b532a9425e1ed23"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/audit-worker-result.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/audit-worker-result.schema.json",
+      "sha256": "83b862e0d5d5e29ae0d9d8c35feb64e7473abdbfd651158a324085f5d795de73"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/brand-profile.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/brand-profile.schema.json",
+      "sha256": "0d0bad9901ce1b4f36933bbec2ee22f164edfafeda126fb077214a9d7267f967"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/cockpit-action-receipt.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/cockpit-action-receipt.schema.json",
+      "sha256": "0c84382ee610caed954c46ceeed848ff3bcdfc71dc0e9067853dfda93dd50c88"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/cockpit-index.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/cockpit-index.schema.json",
+      "sha256": "4708a15c58ea2d6bd3a294a650f2e39438d923d30b9101b989b4da918f5c40d0"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/cockpit-snapshot.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/cockpit-snapshot.schema.json",
+      "sha256": "e60d54979ad1783706c80dba3ca849f06c46545a3796d5ba355c825ae8e2bfce"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/control-definition.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/control-definition.schema.json",
+      "sha256": "653184c706fbbbdd11c2a4f9a57eeb26df6d1a8817e66887454b7e5d06783a89"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/creative-brief.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/creative-brief.schema.json",
+      "sha256": "fc8e4b8982636afc082eca5a2e6ed021b88198fc0eb337b67fabe1cceedd437e"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/data-lifecycle.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/data-lifecycle.schema.json",
+      "sha256": "cd2166b4dfef05e33dabde64357403186bd481cbde3cf96de06c48c94e92fa53"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/experiment-artifact.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/experiment-artifact.schema.json",
+      "sha256": "425f41289f4ee32d84c349e813c93d32f4e847e08c9b1b36a1ba42c10616282c"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/finding.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/finding.schema.json",
+      "sha256": "4fe791da2f37aa251f56a34dada3e879dc03a7711bd5235fd1e2220926d669d7"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/generation-manifest.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/generation-manifest.schema.json",
+      "sha256": "a474069bb82f8c5ece72bc9664c26096c652de03428ccfbc2d15e946e6ed1ab6"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/media-plan.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/media-plan.schema.json",
+      "sha256": "5c023d99705492515349be10e4aaf1bded7a5c5092b3da38447f4c64bad22bd7"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/monitoring-bundle.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/monitoring-bundle.schema.json",
+      "sha256": "95abe71e25107e981df2dae55a105d1f73300cddae04ac3a8cac432600ea0211"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/mutation-plan.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/mutation-plan.schema.json",
+      "sha256": "02d99083c8e17adc79075bfd42b5240f192d4ed015017da58116e6cc1c501821"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/orchestration-gate.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/orchestration-gate.schema.json",
+      "sha256": "0ff134d436a221bdf106c5b3f23fcd8d417ebbb7f6298f995fdba883ffe346ef"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/orchestration-result.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/orchestration-result.schema.json",
+      "sha256": "54154ae77b0661cc7a208705c4e9f2224f4ffe67d1a7b3f482be11a303122125"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/orchestration-run.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/orchestration-run.schema.json",
+      "sha256": "84235696b31294efa8c479f07a449ea8f2094250edf7a054c007f8eba45a6893"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/orchestration-task.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/orchestration-task.schema.json",
+      "sha256": "8aca6eb07bcdb82fb330c34c06ed4d304e078bff71265461916c6bcae992961a"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/report-bundle.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/report-bundle.schema.json",
+      "sha256": "9c27275fdaf0fcdbda9c21e854c8fdcc02165b2d654709bfab7012f2e2fd98f7"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/run-manifest.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/run-manifest.schema.json",
+      "sha256": "d21df638d17cb7e624c9816670f090712a49f36f8d345ad2f72b8b0234196c0a"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/setup-profile.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/setup-profile.schema.json",
+      "sha256": "5b4a3f48896b5aecd98dfb16e5b69b4e0aa2939622d4cc5a674f3052d8949891"
+    },
+    {
+      "source": "claude_ads_core/schemas/v1/workflow-common.schema.json",
+      "destination": "ads/scripts/claude_ads_core/schemas/v1/workflow-common.schema.json",
+      "sha256": "dc26803508e7ca1ec68ff146954c6585628a88f08a56308d0fb4b51dbf5a8012"
+    },
+    {
+      "source": "claude_ads_core/scoring.py",
+      "destination": "ads/scripts/claude_ads_core/scoring.py",
+      "sha256": "28a031764e46e5668a04e2a13a9b0920ac06083df0afa4721330747455a9d11f"
+    },
+    {
+      "source": "claude_ads_core/workflow_contracts.py",
+      "destination": "ads/scripts/claude_ads_core/workflow_contracts.py",
+      "sha256": "d03cf62ffdbb710fb5c2648d1fb92f5eaecd2b368fbf788b96810995f83da8b5"
+    },
+    {
+      "source": "claude_ads_core/workflow_models.py",
+      "destination": "ads/scripts/claude_ads_core/workflow_models.py",
+      "sha256": "e44dcc5763ae55efecc43cf4d69424923297a463e29237d17e0143b2d01e7397"
+    },
+    {
+      "source": "LICENSE",
+      "destination": "ads-amazon/LICENSE",
+      "sha256": "eb51636c927f0c448b248a326a1c80c5fe4b9f928af289877de3823d48988b78"
+    },
+    {
+      "source": "skills/ads-amazon/SKILL.md",
+      "destination": "ads-amazon/SKILL.md",
+      "sha256": "e1890c0cb3938472a426bb9e50e1740457d094ab5257d591a4804f0a5980bfc5"
+    },
+    {
+      "source": "LICENSE",
+      "destination": "ads-report/LICENSE",
+      "sha256": "eb51636c927f0c448b248a326a1c80c5fe4b9f928af289877de3823d48988b78"
+    },
+    {
+      "source": "skills/ads-report/SKILL.md",
+      "destination": "ads-report/SKILL.md",
+      "sha256": "b9927d1b497fd2c883fee05383f15745c8a7d437300f534d85ba2e86208743e8"
+    },
+    {
+      "source": "LICENSE",
+      "destination": "ads-validate/LICENSE",
+      "sha256": "eb51636c927f0c448b248a326a1c80c5fe4b9f928af289877de3823d48988b78"
+    },
+    {
+      "source": "skills/ads-validate/SKILL.md",
+      "destination": "ads-validate/SKILL.md",
+      "sha256": "a61da0abd3e6f95c25b4baa8f505b2685f33a113bd779445f83f2b9a7dec75ca"
+    }
+  ]
+}
