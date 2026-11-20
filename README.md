@@ -4,7 +4,15 @@
 
 盘点日期：2026-11-20。仓库为私有。版本是本机快照，不代表最新版本；Windows 尚未实机验收。
 
-## Windows 最快起步（无需先安装 Git）
+## 直接发给 Windows Codex
+
+在新电脑打开 Codex，复制下面这段。首批建议包括 Git/GitHub CLI、浏览器、飞书文档与表格、Office/PDF 插件。也可以把「已勾选项」改成具体名称。
+
+> 请读取我的私有仓库 https://github.com/wujinyuan622-blip/codex-toolbox 中的 WINDOWS-CHECKLIST.md，在这台 Windows 电脑安装已勾选项和必要依赖。已有可用项跳过，逐项验证，需要我登录时告诉我。
+
+查看或挑选项目请打开 [Windows 安装清单](WINDOWS-CHECKLIST.md)。若 Codex 暂时无法访问私有仓库，可在 Windows 完成 GitHub 授权，或用下面的 ZIP 方式。
+
+## 下载 ZIP 打开（无需先安装 Git）
 
 1. 在 Windows 上登录有权访问此私有仓库的 GitHub 账号，点击 **Code → Download ZIP**，解压到长期保留的位置。
 2. 在 Windows 版 Codex 中登录同一 ChatGPT 账号，打开刚解压的文件夹。选择下方任一用途包，或指定单个工具名称。

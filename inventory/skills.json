@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "snapshot_date": "2026-11-20",
-  "scope": "本机两个独立 Skill 根目录的 79 个 SKILL.md；不含插件附带 Skill",
+  "scope": "本机两个独立 Skill 根目录的 SKILL.md，数量见 counts.files；不含插件附带 Skill",
   "counts": {
     "files": 87,
     "system_files": 5,

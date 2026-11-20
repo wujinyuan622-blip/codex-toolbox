@@ -2,7 +2,7 @@
 
 更新：2026-11-20。默认使用 Windows 原生桌面版和 PowerShell；需要 Linux 工具时再启用 WSL2。本指南已核对官方文档，**尚未在 Windows 实机验收**。
 
-**最快方式**：Windows 浏览器登录 GitHub，在本私有仓库点 **Code → Download ZIP**，解压后在 Codex 中打开文件夹，直接使用第 3 节提示词。第 2 节供希望通过 Git 更新的人使用。
+新机首选在 Windows Codex 粘贴 [README 中的安装指令](README.md#直接发给-windows-codex)，让它按 [勾选清单](WINDOWS-CHECKLIST.md) 补装。也可在浏览器登录 GitHub，点 **Code → Download ZIP**，解压后在 Codex 中打开文件夹。第 2 节提供 Git 更新方法。
 
 ## 1. 先登录，再检查缺项
 
