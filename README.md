@@ -67,7 +67,7 @@
 
 ## 更新与两机共用
 
-在 Mac 上通过 Codex 新建个人 Skill 时，Codex 会在交付时将安装来源或可还原副本加入工具箱，更新 Windows 选装清单并推送到此私有仓库。新项默认未勾选。在 Windows 上也会创建 Skill 时，可对 Windows Codex 说「请把本仓 [用户指令模板](config-examples/AGENTS.md.example) 中的新建 Skill 自动收录约定合并到我的全局 AGENTS.md」。这样两台电脑各自创建的 Skill 都能从同一份清单选装。
+你决定哪些个人 Skill 加入工具箱。需要时对 Codex 说「把这个 Skill 加入工具箱」，它就会登记安装来源或可还原副本，更新 Windows 安装清单并上传此私有仓库。新项默认未勾选。
 
 工具发生变化时，把名称、来源、版本、依赖和新的验证日期更新到对应清单；定制脚本变化时更新归档及校验。常规更新先 `git status`，确认没有未提交修改后再 `git pull --ff-only`。
 

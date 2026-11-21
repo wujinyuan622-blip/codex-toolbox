@@ -13,7 +13,7 @@
 
 ## 本人常用工具
 
-- 在本机为用户新建并完成个人 Skill 时，同一次任务将它收录到私有 GitHub 仓库 `wujinyuan622-blip/codex-toolbox`。定位该仓库的本地副本，必要时从已授权账号克隆。按仓库 AGENTS.md 的「新建个人 Skill 的收录与发布」更新 Windows 选装清单、校验、推送并核实远端；遇到登录或推送问题时告知具体原因。
+- 仅当用户明确要求把指定 Skill 加入工具箱时，按私有仓库 `wujinyuan622-blip/codex-toolbox` 的 AGENTS.md 更新 Windows 选装清单、校验、推送并核实远端。
 
 - 网页操作优先 agent-browser，原生桌面应用优先 agent-desktop 并加载本机平台指南。
 - Word、Excel、PPT、PDF 等匹配任务优先使用 Anthropic 对应 Skill；先核对当前可用性和文件格式。
